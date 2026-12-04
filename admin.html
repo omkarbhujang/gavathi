@@ -1,0 +1,2058 @@
+<!doctype html>
+<html lang="mr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>गावठी शेतमाल — Admin Panel</title>
+  <link rel="icon" type="image/webp" href="https://gavathishetmal.com/assets/img_670175.webp">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #245b35;
+      --primary-dark: #173e23;
+      --primary-light: #317a48;
+      --primary-soft: #eaf4ec;
+      --accent: #d69b38;
+      --accent-soft: #fdf5e4;
+      --bg: #f3f6f2;
+      --surface: #ffffff;
+      --ink: #1b281e;
+      --muted: #647467;
+      --line: #dfe7dc;
+      --danger: #c0392b;
+      --danger-soft: #fdecea;
+      --warn: #b9770e;
+      --warn-soft: #fef5e7;
+      --info: #1f618d;
+      --info-soft: #eaf2f8;
+      --success: #1e8449;
+      --success-soft: #e9f7ef;
+      --shadow-sm: 0 2px 8px rgba(23, 62, 35, 0.05);
+      --shadow-md: 0 10px 28px rgba(23, 62, 35, 0.09);
+      --radius: 14px;
+      --sidebar-w: 256px;
+    }
+
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; background: var(--bg); color: var(--ink); font-family: 'Mukta', system-ui, -apple-system, sans-serif; line-height: 1.5; }
+    a { color: inherit; text-decoration: none; }
+    button, input, select, textarea { font-family: inherit; }
+
+    .hidden { display: none !important; }
+    .muted { color: var(--muted); font-size: 13px; }
+    .fw-700 { font-weight: 700; }
+    .text-right { text-align: right; }
+
+    /* ===== LOGIN VIEW ===== */
+    .login-shell {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: radial-gradient(circle at top right, #dff0e2 0%, #f3f6f2 55%, #eceae0 100%);
+    }
+    .login-card {
+      width: 100%;
+      max-width: 430px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: 32px 28px;
+      box-shadow: var(--shadow-md);
+    }
+    .login-brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+    .login-brand img {
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--primary);
+      background: #fff;
+    }
+    .login-brand h1 { margin: 0; font-size: 22px; color: var(--primary-dark); line-height: 1.15; }
+    .login-brand p { margin: 2px 0 0; font-size: 13px; color: var(--muted); }
+    .demo-box {
+      background: var(--accent-soft);
+      border: 1px solid #f0d7a7;
+      color: #6f4e13;
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 13px;
+      margin-top: 16px;
+      line-height: 1.55;
+    }
+    .demo-box code {
+      background: rgba(255,255,255,0.8);
+      padding: 1px 6px;
+      border-radius: 5px;
+      font-weight: 700;
+      color: var(--primary-dark);
+    }
+    .pw-wrap { position: relative; }
+    .pw-toggle {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      cursor: pointer;
+      padding: 6px;
+      font-size: 15px;
+    }
+
+    /* ===== FORM CONTROLS & BUTTONS ===== */
+    .form-group { margin-bottom: 14px; }
+    .form-group label {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      color: #304234;
+      margin-bottom: 5px;
+    }
+    .control {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #d4dfd0;
+      border-radius: 10px;
+      font-size: 14px;
+      background: #fff;
+      color: var(--ink);
+      transition: border-color .15s, box-shadow .15s;
+    }
+    .control:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(36, 91, 53, 0.12);
+    }
+    textarea.control { min-height: 84px; resize: vertical; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      border: 1px solid transparent;
+      background: var(--primary);
+      color: #fff;
+      padding: 9px 16px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background .15s, transform .1s, border-color .15s;
+      white-space: nowrap;
+    }
+    .btn:hover { background: var(--primary-light); }
+    .btn:active { transform: translateY(1px); }
+    .btn.secondary { background: var(--primary-soft); color: var(--primary-dark); border-color: #cde0d0; }
+    .btn.secondary:hover { background: #dcecdf; }
+    .btn.ghost { background: #fff; color: var(--ink); border-color: var(--line); }
+    .btn.ghost:hover { background: #f6f8f5; }
+    .btn.danger { background: var(--danger); color: #fff; }
+    .btn.danger:hover { background: #a93226; }
+    .btn.warn { background: var(--accent); color: #1d1505; }
+    .btn.sm { padding: 6px 10px; font-size: 12.5px; border-radius: 8px; }
+    .btn.icon-only { padding: 7px 10px; }
+
+    /* ===== ADMIN SHELL LAYOUT ===== */
+    .admin-shell {
+      display: flex;
+      min-height: 100vh;
+    }
+    .sidebar {
+      width: var(--sidebar-w);
+      background: #173a22;
+      color: #e9f3ec;
+      display: flex;
+      flex-direction: column;
+      position: fixed;
+      inset: 0 auto 0 0;
+      z-index: 1200;
+      transition: transform .25s ease;
+    }
+    .sidebar-head {
+      padding: 18px 18px 14px;
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+    .sidebar-head img {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid rgba(255,255,255,0.45);
+      background: #fff;
+    }
+    .sidebar-head .title { font-size: 17px; font-weight: 800; line-height: 1.15; color: #fff; }
+    .sidebar-head .sub { font-size: 11.5px; color: #a7cab1; }
+    .nav-list {
+      flex: 1;
+      overflow-y: auto;
+      padding: 12px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      width: 100%;
+      border: 0;
+      background: transparent;
+      color: #d6e7da;
+      padding: 10px 13px;
+      border-radius: 10px;
+      font-size: 14.5px;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: left;
+      transition: background .15s, color .15s;
+    }
+    .nav-item i { width: 18px; text-align: center; font-size: 15px; opacity: 0.9; }
+    .nav-item:hover { background: rgba(255,255,255,0.09); color: #fff; }
+    .nav-item.active { background: #fff; color: var(--primary-dark); font-weight: 800; box-shadow: 0 4px 12px rgba(0,0,0,0.14); }
+    .nav-badge {
+      margin-left: auto;
+      background: var(--accent);
+      color: #1c1503;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 1px 7px;
+      border-radius: 999px;
+    }
+    .nav-badge.danger { background: #e74c3c; color: #fff; }
+    .sidebar-foot {
+      padding: 12px 14px 16px;
+      border-top: 1px solid rgba(255,255,255,0.1);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .sidebar-foot a {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: rgba(255,255,255,0.12);
+      color: #fff;
+      padding: 9px 12px;
+      border-radius: 10px;
+      font-size: 13.5px;
+      font-weight: 700;
+    }
+    .sidebar-foot a:hover { background: rgba(255,255,255,0.2); }
+
+    .sidebar-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.5);
+      z-index: 1150;
+    }
+
+    .main-area {
+      flex: 1;
+      margin-left: var(--sidebar-w);
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+    }
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 900;
+      background: rgba(255,255,255,0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+      padding: 12px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .topbar-left { display: flex; align-items: center; gap: 12px; }
+    .mobile-menu-btn {
+      display: none;
+      border: 1px solid var(--line);
+      background: #fff;
+      color: var(--primary-dark);
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      font-size: 17px;
+      cursor: pointer;
+    }
+    .page-title { margin: 0; font-size: 20px; font-weight: 800; color: var(--primary-dark); line-height: 1.2; }
+    .topbar-right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .user-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .content { padding: 22px; max-width: 1380px; width: 100%; margin: 0 auto; }
+
+    /* ===== PANELS, CARDS & GRIDS ===== */
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 18px;
+    }
+    .panel-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--line);
+    }
+    .panel-head h2, .panel-head h3 { margin: 0; font-size: 17px; color: var(--primary-dark); display: flex; align-items: center; gap: 8px; }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .kpi-label { font-size: 13px; color: var(--muted); font-weight: 600; }
+    .kpi-val { font-size: 26px; font-weight: 800; color: var(--ink); line-height: 1.15; margin-top: 4px; }
+    .kpi-sub { font-size: 12px; color: var(--muted); margin-top: 4px; }
+    .kpi-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 18px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+
+    /* ===== TOOLBARS & FILTERS ===== */
+    .toolbar {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+    .search-box {
+      position: relative;
+      flex: 1;
+      min-width: 210px;
+    }
+    .search-box i {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--muted);
+      font-size: 14px;
+    }
+    .search-box input { padding-left: 35px; }
+    .toolbar select { width: auto; min-width: 150px; }
+
+    .pill-tabs { display: flex; gap: 7px; flex-wrap: wrap; margin-bottom: 14px; }
+    .pill-tab {
+      border: 1px solid var(--line);
+      background: #fff;
+      color: var(--muted);
+      padding: 6px 13px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .pill-tab.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+    /* ===== TABLES ===== */
+    .table-wrap { width: 100%; overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+    th {
+      text-align: left;
+      padding: 10px 10px;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--muted);
+      border-bottom: 2px solid var(--line);
+      white-space: nowrap;
+      background: #f9fbf8;
+    }
+    td {
+      padding: 11px 10px;
+      border-bottom: 1px solid var(--line);
+      vertical-align: middle;
+    }
+    tr:hover td { background: #fbfdfb; }
+
+    .thumb {
+      width: 46px;
+      height: 46px;
+      border-radius: 10px;
+      object-fit: cover;
+      background: #eef2ec;
+      border: 1px solid var(--line);
+      flex-shrink: 0;
+    }
+    .thumb-placeholder {
+      width: 46px;
+      height: 46px;
+      border-radius: 10px;
+      background: #eef2ec;
+      color: #9ba89c;
+      display: grid;
+      place-items: center;
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+    .prod-cell { display: flex; align-items: center; gap: 10px; min-width: 200px; }
+
+    /* ===== BADGES ===== */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .b-green { background: var(--success-soft); color: var(--success); }
+    .b-red { background: var(--danger-soft); color: var(--danger); }
+    .b-amber { background: var(--warn-soft); color: var(--warn); }
+    .b-blue { background: var(--info-soft); color: var(--info); }
+    .b-gray { background: #eef1ee; color: #546257; }
+
+    .star-btn {
+      border: 0;
+      background: transparent;
+      cursor: pointer;
+      font-size: 16px;
+      color: #c2cbc2;
+      padding: 4px;
+    }
+    .star-btn.on { color: #e29d18; }
+
+    /* ===== STATUS BARS / LISTS ===== */
+    .status-bar-row { margin-bottom: 10px; }
+    .status-bar-meta { display: flex; justify-content: space-between; font-size: 13px; font-weight: 600; margin-bottom: 4px; }
+    .status-track { height: 9px; background: #edf2ec; border-radius: 999px; overflow: hidden; }
+    .status-fill { height: 100%; border-radius: 999px; transition: width .3s; }
+
+    .feed-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 9px 0;
+      border-bottom: 1px solid var(--line);
+      font-size: 13.5px;
+    }
+    .feed-item:last-child { border-bottom: 0; }
+    .feed-dot {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      display: grid;
+      place-items: center;
+      font-size: 12px;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    /* ===== MODAL ===== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(16, 32, 20, 0.55);
+      backdrop-filter: blur(3px);
+      z-index: 2000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-card {
+      background: #fff;
+      width: 100%;
+      max-width: 720px;
+      max-height: 92vh;
+      border-radius: 18px;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.24);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      animation: popUp .18s ease-out;
+    }
+    @keyframes popUp { from { opacity: 0; transform: translateY(10px) scale(0.98); } to { opacity: 1; transform: none; } }
+    .modal-head {
+      padding: 15px 20px;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #fafcfa;
+    }
+    .modal-head h3 { margin: 0; font-size: 18px; color: var(--primary-dark); }
+    .modal-close {
+      border: 0;
+      background: #edf2ed;
+      color: var(--ink);
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      font-size: 18px;
+      cursor: pointer;
+    }
+    .modal-body { padding: 18px 20px; overflow-y: auto; flex: 1; }
+    .modal-foot {
+      padding: 13px 20px;
+      border-top: 1px solid var(--line);
+      background: #fafcfa;
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .img-preview-box {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-top: 8px;
+    }
+    .img-preview-box img {
+      width: 76px;
+      height: 76px;
+      object-fit: cover;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: #f5f7f4;
+    }
+
+    /* ===== TOAST ===== */
+    .toast-stack {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 3000;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-width: 360px;
+    }
+    .toast {
+      background: #1b3623;
+      color: #fff;
+      padding: 11px 16px;
+      border-radius: 12px;
+      font-size: 13.5px;
+      font-weight: 600;
+      box-shadow: 0 10px 26px rgba(0,0,0,0.22);
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      animation: slideIn .2s ease;
+    }
+    .toast.error { background: #9c271b; }
+    .toast.warn { background: #9a6006; }
+    @keyframes slideIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+
+    .banner-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      margin-bottom: 10px;
+      background: #fcfdfc;
+      flex-wrap: wrap;
+    }
+    .banner-row img { width: 110px; height: 62px; object-fit: cover; border-radius: 8px; background: #eee; }
+
+    @media (max-width: 960px) {
+      .sidebar { transform: translateX(-100%); }
+      .sidebar.open { transform: translateX(0); }
+      .sidebar-backdrop.open { display: block; }
+      .main-area { margin-left: 0; }
+      .mobile-menu-btn { display: grid; place-items: center; }
+    }
+    @media (max-width: 600px) {
+      .content { padding: 14px; }
+      .topbar { padding: 10px 14px; }
+      .panel { padding: 14px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ================= LOGIN VIEW ================= -->
+  <section id="loginView" class="login-shell">
+    <div class="login-card">
+      <div class="login-brand">
+        <img src="https://gavathishetmal.com/assets/img_670175.webp" alt="Gavathi Shetmal">
+        <div>
+          <h1>गावठी शेतमाल</h1>
+          <p>Store Admin &amp; Inventory Panel</p>
+        </div>
+      </div>
+
+      <form id="loginForm" onsubmit="return handleLogin(event)">
+        <div class="form-group">
+          <label for="loginUser">Username (युजरनेम)</label>
+          <input id="loginUser" class="control" type="text" placeholder="युजरनेम टाका" autocomplete="username" required>
+        </div>
+        <div class="form-group">
+          <label for="loginPass">Password / PIN</label>
+          <div class="pw-wrap">
+            <input id="loginPass" class="control" type="password" placeholder="पासवर्ड टाका" autocomplete="current-password" required style="padding-right:40px;">
+            <button type="button" class="pw-toggle" onclick="togglePw('loginPass', this)" aria-label="Show password">
+              <i class="fas fa-eye"></i>
+            </button>
+          </div>
+        </div>
+        <div id="loginError" class="badge b-red hidden" style="width:100%; justify-content:center; padding:8px; margin-bottom:12px;"></div>
+        <button type="submit" class="btn" style="width:100%; padding:12px;">
+          <i class="fas fa-sign-in-alt"></i> लॉगिन करा (Sign In)
+        </button>
+      </form>
+
+      <div style="text-align:center; margin-top:16px;">
+        <a href="index.html" class="muted" style="font-weight:700; color:var(--primary);">← स्टोअरफ्रंट पहा (View Store)</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= ADMIN DASHBOARD SHELL ================= -->
+  <div id="appShell" class="admin-shell hidden">
+    <div id="sidebarBackdrop" class="sidebar-backdrop" onclick="toggleSidebar(false)"></div>
+
+    <aside id="sidebar" class="sidebar">
+      <div class="sidebar-head">
+        <img id="sbLogo" src="https://gavathishetmal.com/assets/img_670175.webp" alt="Logo">
+        <div>
+          <div id="sbBizName" class="title">गावठी शेतमाल</div>
+          <div class="sub">E-Commerce Admin</div>
+        </div>
+      </div>
+
+      <nav class="nav-list" id="navList">
+        <button type="button" class="nav-item active" data-tab="dashboard"><i class="fas fa-chart-line"></i> डॅशबोर्ड (Dashboard)</button>
+        <button type="button" class="nav-item" data-tab="orders"><i class="fas fa-shopping-bag"></i> ऑर्डर्स (Orders) <span id="navBadgeOrders" class="nav-badge hidden">0</span></button>
+        <button type="button" class="nav-item" data-tab="products"><i class="fas fa-box-open"></i> उत्पादने (Products)</button>
+        <button type="button" class="nav-item" data-tab="categories"><i class="fas fa-tags"></i> श्रेण्या (Categories)</button>
+        <button type="button" class="nav-item" data-tab="inventory"><i class="fas fa-warehouse"></i> स्टॉक (Inventory) <span id="navBadgeStock" class="nav-badge danger hidden">0</span></button>
+        <button type="button" class="nav-item" data-tab="coupons"><i class="fas fa-ticket-alt"></i> कूपन्स व सूट (Offers)</button>
+        <button type="button" class="nav-item" data-tab="customers"><i class="fas fa-users"></i> ग्राहक (Customers)</button>
+        <button type="button" class="nav-item" data-tab="content"><i class="fas fa-palette"></i> वेबसाइट मजकूर (CMS)</button>
+        <button type="button" class="nav-item" data-tab="settings"><i class="fas fa-cog"></i> सेटिंग्ज व बॅकअप</button>
+      </nav>
+
+      <div class="sidebar-foot">
+        <a href="index.html" target="_blank" rel="noopener noreferrer"><i class="fas fa-external-link-alt"></i> वेबसाइट उघडा</a>
+        <button type="button" class="btn danger sm" onclick="handleLogout()" style="width:100%;"><i class="fas fa-sign-out-alt"></i> Logout</button>
+      </div>
+    </aside>
+
+    <div class="main-area">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" class="mobile-menu-btn" onclick="toggleSidebar(true)" aria-label="Menu">
+            <i class="fas fa-bars"></i>
+          </button>
+          <div>
+            <h1 id="topbarTitle" class="page-title">डॅशबोर्ड</h1>
+            <div id="topbarSub" class="muted">स्टोअरची सद्यस्थिती आणि सारांश</div>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <button type="button" class="btn secondary sm" onclick="openProductModal()">
+            <i class="fas fa-plus"></i> नवीन उत्पादन
+          </button>
+          <button type="button" class="btn ghost sm" onclick="switchTab('inventory')" title="Low Stock Alerts">
+            <i class="fas fa-bell" style="color:var(--warn);"></i>
+            <span id="topAlertCount">0</span> Alerts
+          </button>
+          <span class="user-pill"><i class="fas fa-user-shield"></i> <span id="topUserName">admin</span></span>
+        </div>
+      </header>
+
+      <main id="mainContent" class="content"></main>
+    </div>
+  </div>
+
+  <!-- ================= MODAL ================= -->
+  <div id="modalBackdrop" class="modal-backdrop" onclick="if(event.target===this) closeModal()">
+    <div class="modal-card" role="dialog" aria-modal="true">
+      <div class="modal-head">
+        <h3 id="modalTitle">Modal</h3>
+        <button type="button" class="modal-close" onclick="closeModal()" aria-label="Close">&times;</button>
+      </div>
+      <div id="modalBody" class="modal-body"></div>
+      <div id="modalFoot" class="modal-foot"></div>
+    </div>
+  </div>
+
+  <!-- ================= TOASTS ================= -->
+  <div id="toastStack" class="toast-stack"></div>
+
+  <script src="gs-store.js"></script>
+  <script>
+    (function () {
+      'use strict';
+
+      if (!window.GSStore) {
+        document.body.innerHTML = '<div style="padding:30px;font-family:sans-serif;color:#b83232;"><h2>Error: gs-store.js failed to load.</h2></div>';
+        return;
+      }
+
+      var S = window.GSStore;
+      var esc = S.escapeHtml;
+      var activeTab = 'dashboard';
+
+      var TAB_META = {
+        dashboard: { title: 'डॅशबोर्ड (Dashboard)', sub: 'स्टोअरची विक्री, ऑर्डर्स आणि स्टॉक सारांश' },
+        orders: { title: 'ऑर्डर व्यवस्थापन (Orders)', sub: 'ग्राहक ऑर्डर्स, पेमेंट स्थिती आणि बिल' },
+        products: { title: 'उत्पादन व्यवस्थापन (Products)', sub: 'उत्पादने जोडा, किंमत व फोटो संपादित करा' },
+        categories: { title: 'श्रेणी व्यवस्थापन (Categories)', sub: 'उत्पादनांच्या श्रेण्या आणि मांडणी' },
+        inventory: { title: 'स्टॉक व इन्व्हेंटरी (Inventory)', sub: 'स्टॉक अपडेट आणि हालचालींची नोंद' },
+        coupons: { title: 'कूपन्स व सवलत ऑफर्स (Offers)', sub: 'प्रोमो कोड आणि श्रेणीनिहाय सूट' },
+        customers: { title: 'ग्राहक यादी (Customers)', sub: 'ग्राहक संपर्क आणि खरेदी इतिहास' },
+        content: { title: 'वेबसाइट मजकूर (CMS)', sub: 'बॅनर, पॉपअप ऑफर, आमच्याबद्दल व संपर्क' },
+        settings: { title: 'सेटिंग्ज व बॅकअप (Settings)', sub: 'पासवर्ड बदला, JSON बॅकअप आणि रिस्टोअर' }
+      };
+
+      var uiFilters = {
+        productSearch: '',
+        productCategory: 'all',
+        productStatus: 'all',
+        productStock: 'all',
+        orderStatus: 'all',
+        orderSearch: '',
+        inventoryFilter: 'all',
+        customerSearch: ''
+      };
+
+      /* ================= HELPERS ================= */
+      function showToast(msg, type) {
+        var stack = document.getElementById('toastStack');
+        var el = document.createElement('div');
+        el.className = 'toast' + (type ? ' ' + type : '');
+        var icon = type === 'error' ? 'fa-exclamation-circle' : (type === 'warn' ? 'fa-exclamation-triangle' : 'fa-check-circle');
+        el.innerHTML = '<i class="fas ' + icon + '"></i><span>' + esc(msg) + '</span>';
+        stack.appendChild(el);
+        setTimeout(function () {
+          el.style.opacity = '0';
+          setTimeout(function () { if (el.parentNode) el.parentNode.removeChild(el); }, 250);
+        }, 2800);
+      }
+
+      window.togglePw = function (inputId, btn) {
+        var inp = document.getElementById(inputId);
+        if (!inp) return;
+        var isPw = inp.type === 'password';
+        inp.type = isPw ? 'text' : 'password';
+        btn.innerHTML = isPw ? '<i class="fas fa-eye-slash"></i>' : '<i class="fas fa-eye"></i>';
+      };
+
+      window.toggleSidebar = function (open) {
+        document.getElementById('sidebar').classList.toggle('open', open);
+        document.getElementById('sidebarBackdrop').classList.toggle('open', open);
+      };
+
+      function openModal(title, bodyHtml, footHtml) {
+        document.getElementById('modalTitle').textContent = title;
+        document.getElementById('modalBody').innerHTML = bodyHtml;
+        document.getElementById('modalFoot').innerHTML = footHtml || '';
+        document.getElementById('modalBackdrop').classList.add('open');
+      }
+      window.closeModal = function () {
+        document.getElementById('modalBackdrop').classList.remove('open');
+      };
+
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') window.closeModal();
+      });
+
+      function formatCurrency(num) {
+        return '₹' + Number(num || 0).toLocaleString('en-IN');
+      }
+
+      function formatDate(iso) {
+        if (!iso) return '-';
+        try {
+          var d = new Date(iso);
+          return d.toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' });
+        } catch (e) { return iso; }
+      }
+
+      function formatDateTime(iso) {
+        if (!iso) return '-';
+        try {
+          var d = new Date(iso);
+          return d.toLocaleString('en-IN', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' });
+        } catch (e) { return iso; }
+      }
+
+      function statusBadgeClass(st) {
+        if (st === 'Delivered' || st === 'Paid' || st === 'Active') return 'b-green';
+        if (st === 'Cancelled' || st === 'Failed' || st === 'Inactive') return 'b-red';
+        if (st === 'Pending' || st === 'Refunded' || st === 'Verification Pending') return 'b-amber';
+        if (st === 'Shipped' || st === 'Confirmed' || st === 'Processing') return 'b-blue';
+        return 'b-gray';
+      }
+
+      function getCategoryMap(state) {
+        var map = {};
+        (state.categories || []).forEach(function (c) { map[c.id] = c; });
+        return map;
+      }
+
+      function getLowStockThreshold(state, prod) {
+        return (prod && prod.lowStockThreshold) || (state.settings && state.settings.lowStockThreshold) || 5;
+      }
+
+      /* ================= AUTH ================= */
+      window.handleLogin = function (e) {
+        e.preventDefault();
+        var u = document.getElementById('loginUser').value.trim();
+        var p = document.getElementById('loginPass').value;
+        var res = S.authenticate(u, p);
+        var errEl = document.getElementById('loginError');
+        if (!res.ok) {
+          errEl.textContent = res.error === 'MISSING_FIELDS'
+            ? 'कृपया युजरनेम आणि पासवर्ड भरा.'
+            : 'युजरनेम किंवा पासवर्ड चुकीचा आहे.';
+          errEl.classList.remove('hidden');
+          return false;
+        }
+        errEl.classList.add('hidden');
+        document.getElementById('loginPass').value = '';
+        enterApp();
+        showToast('स्वागत आहे! लॉगिन यशस्वी.');
+        return false;
+      };
+
+      window.handleLogout = function () {
+        S.logout();
+        document.getElementById('appShell').classList.add('hidden');
+        document.getElementById('loginView').classList.remove('hidden');
+      };
+
+      function enterApp() {
+        document.getElementById('loginView').classList.add('hidden');
+        document.getElementById('appShell').classList.remove('hidden');
+        var sess = S.getSession();
+        if (sess && sess.username) {
+          document.getElementById('topUserName').textContent = sess.username;
+        }
+        renderApp();
+      }
+
+      /* ================= NAVIGATION ================= */
+      window.switchTab = function (tab) {
+        if (!TAB_META[tab]) tab = 'dashboard';
+        activeTab = tab;
+        document.querySelectorAll('#navList .nav-item').forEach(function (btn) {
+          btn.classList.toggle('active', btn.getAttribute('data-tab') === tab);
+        });
+        window.toggleSidebar(false);
+        renderApp();
+      };
+
+      document.getElementById('navList').addEventListener('click', function (e) {
+        var btn = e.target.closest('.nav-item');
+        if (!btn) return;
+        window.switchTab(btn.getAttribute('data-tab'));
+      });
+
+      function updateChrome(state) {
+        var meta = TAB_META[activeTab] || TAB_META.dashboard;
+        document.getElementById('topbarTitle').textContent = meta.title;
+        document.getElementById('topbarSub').textContent = meta.sub;
+
+        var site = state.siteContent || {};
+        if (site.basicInfo) {
+          if (site.basicInfo.businessName) document.getElementById('sbBizName').textContent = site.basicInfo.businessName;
+          if (site.basicInfo.logo) document.getElementById('sbLogo').src = site.basicInfo.logo;
+        }
+
+        var pendingOrders = (state.orders || []).filter(function (o) { return o.orderStatus === 'Pending'; }).length;
+        var lowStockCount = (state.products || []).filter(function (p) {
+          return p.status === 'Active' && (Number(p.stock) || 0) <= getLowStockThreshold(state, p);
+        }).length;
+
+        var ob = document.getElementById('navBadgeOrders');
+        ob.textContent = pendingOrders;
+        ob.classList.toggle('hidden', pendingOrders === 0);
+
+        var sb = document.getElementById('navBadgeStock');
+        sb.textContent = lowStockCount;
+        sb.classList.toggle('hidden', lowStockCount === 0);
+
+        document.getElementById('topAlertCount').textContent = lowStockCount;
+      }
+
+      function renderApp() {
+        if (!S.isAuthenticated()) {
+          window.handleLogout();
+          return;
+        }
+        var state = S.getState();
+        updateChrome(state);
+        var root = document.getElementById('mainContent');
+
+        var activeId = document.activeElement && document.activeElement.id;
+        var selStart = activeId && typeof document.activeElement.selectionStart === 'number' ? document.activeElement.selectionStart : null;
+        var selEnd = activeId && typeof document.activeElement.selectionEnd === 'number' ? document.activeElement.selectionEnd : null;
+
+        if (activeTab === 'dashboard') root.innerHTML = renderDashboard(state);
+        else if (activeTab === 'orders') root.innerHTML = renderOrders(state);
+        else if (activeTab === 'products') root.innerHTML = renderProducts(state);
+        else if (activeTab === 'categories') root.innerHTML = renderCategories(state);
+        else if (activeTab === 'inventory') root.innerHTML = renderInventory(state);
+        else if (activeTab === 'coupons') root.innerHTML = renderCoupons(state);
+        else if (activeTab === 'customers') root.innerHTML = renderCustomers(state);
+        else if (activeTab === 'content') root.innerHTML = renderSiteContent(state);
+        else if (activeTab === 'settings') root.innerHTML = renderSettings(state);
+
+        if (activeId) {
+          var el = document.getElementById(activeId);
+          if (el) {
+            el.focus();
+            if (selStart !== null && typeof el.setSelectionRange === 'function') {
+              try { el.setSelectionRange(selStart, selEnd); } catch (e) {}
+            }
+          }
+        }
+      }
+
+      /* ================= 1. DASHBOARD ================= */
+      function renderDashboard(state) {
+        var orders = state.orders || [];
+        var products = state.products || [];
+        var customers = state.customers || [];
+        var coupons = state.coupons || [];
+
+        var validOrders = orders.filter(function (o) { return o.orderStatus !== 'Cancelled'; });
+        var revenue = validOrders.reduce(function (s, o) { return s + (Number(o.totalAmount) || 0); }, 0);
+        var pendingOrders = orders.filter(function (o) { return o.orderStatus === 'Pending'; }).length;
+        var activeProds = products.filter(function (p) { return p.status === 'Active'; }).length;
+        var lowProds = products.filter(function (p) { return (Number(p.stock) || 0) <= getLowStockThreshold(state, p); });
+        var activeCoupons = coupons.filter(function (c) { return S.isCouponCurrentlyValid(c).valid; }).length;
+
+        var statusCounts = {};
+        S.ORDER_STATUSES.forEach(function (st) { statusCounts[st] = 0; });
+        orders.forEach(function (o) { statusCounts[o.orderStatus] = (statusCounts[o.orderStatus] || 0) + 1; });
+
+        var statusColors = {
+          Pending: '#d69b38',
+          Confirmed: '#2e86c1',
+          Processing: '#8e44ad',
+          Shipped: '#16a085',
+          Delivered: '#1e8449',
+          Cancelled: '#c0392b'
+        };
+
+        var totalOrderCount = Math.max(1, orders.length);
+        var statusBars = S.ORDER_STATUSES.map(function (st) {
+          var cnt = statusCounts[st] || 0;
+          var pct = Math.round((cnt / totalOrderCount) * 100);
+          return '<div class="status-bar-row">' +
+            '<div class="status-bar-meta"><span>' + esc(st) + '</span><span>' + cnt + ' (' + pct + '%)</span></div>' +
+            '<div class="status-track"><div class="status-fill" style="width:' + pct + '%;background:' + (statusColors[st] || '#245b35') + ';"></div></div>' +
+            '</div>';
+        }).join('');
+
+        var topProducts = products.slice().sort(function (a, b) { return (b.salesCount || 0) - (a.salesCount || 0); }).slice(0, 5);
+        var topProdsHtml = topProducts.map(function (p) {
+          return '<div class="feed-item">' +
+            (p.images && p.images[0]
+              ? '<img class="thumb" src="' + esc(p.images[0]) + '" alt="" onerror="this.style.display=\'none\'">'
+              : '<div class="thumb-placeholder"><i class="fas fa-seedling"></i></div>') +
+            '<div style="flex:1;min-width:0;">' +
+              '<div class="fw-700">' + esc(p.nameMr) + '</div>' +
+              '<div class="muted">' + esc(p.sku) + ' · ' + formatCurrency(S.computeEffectivePrice(p)) + '</div>' +
+            '</div>' +
+            '<span class="badge b-green">' + (p.salesCount || 0) + ' विक्री</span>' +
+            '</div>';
+        }).join('');
+
+        var recentOrdersRows = orders.slice(0, 6).map(function (o) {
+          return '<tr>' +
+            '<td><a href="#" class="fw-700" style="color:var(--primary);" onclick="openOrderDetail(\'' + esc(o.id) + '\');return false;">' + esc(o.id) + '</a></td>' +
+            '<td><div>' + esc(o.customerName) + '</div><div class="muted">' + esc(o.customerPhone) + '</div></td>' +
+            '<td class="fw-700">' + formatCurrency(o.totalAmount) + '</td>' +
+            '<td><span class="badge ' + statusBadgeClass(o.paymentStatus) + '">' + esc(o.paymentMethod) + ' · ' + esc(o.paymentStatus) + '</span></td>' +
+            '<td><span class="badge ' + statusBadgeClass(o.orderStatus) + '">' + esc(o.orderStatus) + '</span></td>' +
+            '<td><button type="button" class="btn ghost sm" onclick="openOrderDetail(\'' + esc(o.id) + '\')">पहा</button></td>' +
+            '</tr>';
+        }).join('') || '<tr><td colspan="6" class="muted">अजून एकही ऑर्डर नाही.</td></tr>';
+
+        var lowStockHtml = lowProds.slice(0, 6).map(function (p) {
+          var stk = Number(p.stock) || 0;
+          return '<div class="feed-item">' +
+            '<div style="flex:1;min-width:0;">' +
+              '<div class="fw-700">' + esc(p.nameMr) + ' <span class="muted">(' + esc(p.sku) + ')</span></div>' +
+              '<div class="muted">उर्वरित स्टॉक: <b style="color:' + (stk === 0 ? 'var(--danger)' : 'var(--warn)') + ';">' + stk + '</b></div>' +
+            '</div>' +
+            '<button type="button" class="btn secondary sm" onclick="openStockModal(\'' + esc(p.id) + '\')">+ स्टॉक भरा</button>' +
+            '</div>';
+        }).join('') || '<div class="muted">सर्व उत्पादनांचा स्टॉक पुरेसा आहे!</div>';
+
+        var activitiesHtml = (state.activities || []).slice(0, 7).map(function (a) {
+          var bg = a.type === 'order' ? 'var(--info-soft);color:var(--info)' :
+                   a.type === 'stock' ? 'var(--warn-soft);color:var(--warn)' :
+                   a.type === 'security' ? 'var(--danger-soft);color:var(--danger)' :
+                   'var(--success-soft);color:var(--success)';
+          var ic = a.type === 'order' ? 'fa-shopping-bag' :
+                   a.type === 'stock' ? 'fa-boxes' :
+                   a.type === 'security' ? 'fa-shield-alt' : 'fa-check';
+          return '<div class="feed-item">' +
+            '<div class="feed-dot" style="background:' + bg + ';"><i class="fas ' + ic + '"></i></div>' +
+            '<div style="flex:1;">' +
+              '<div>' + esc(a.messageMr) + '</div>' +
+              '<div class="muted">' + formatDateTime(a.createdAt) + '</div>' +
+            '</div>' +
+            '</div>';
+        }).join('') || '<div class="muted">अलीकडील नोंदी नाहीत.</div>';
+
+        return '' +
+          '<div class="kpi-grid">' +
+            '<div class="kpi-card"><div><div class="kpi-label">एकूण विक्री (Revenue)</div><div class="kpi-val">' + formatCurrency(revenue) + '</div><div class="kpi-sub">' + validOrders.length + ' वैध ऑर्डर्स</div></div><div class="kpi-icon" style="background:var(--success-soft);color:var(--success);"><i class="fas fa-rupee-sign"></i></div></div>' +
+            '<div class="kpi-card"><div><div class="kpi-label">एकूण ऑर्डर्स</div><div class="kpi-val">' + orders.length + '</div><div class="kpi-sub">' + pendingOrders + ' Pending ऑर्डर्स</div></div><div class="kpi-icon" style="background:var(--info-soft);color:var(--info);"><i class="fas fa-shopping-bag"></i></div></div>' +
+            '<div class="kpi-card"><div><div class="kpi-label">सक्रिय उत्पादने</div><div class="kpi-val">' + activeProds + '</div><div class="kpi-sub">एकूण ' + products.length + ' उत्पादने</div></div><div class="kpi-icon" style="background:var(--primary-soft);color:var(--primary);"><i class="fas fa-seedling"></i></div></div>' +
+            '<div class="kpi-card"><div><div class="kpi-label">कमी स्टॉक अलर्ट</div><div class="kpi-val" style="color:' + (lowProds.length ? 'var(--danger)' : 'var(--success)') + ';">' + lowProds.length + '</div><div class="kpi-sub">तात्काळ तपासणी आवश्यक</div></div><div class="kpi-icon" style="background:var(--warn-soft);color:var(--warn);"><i class="fas fa-exclamation-triangle"></i></div></div>' +
+            '<div class="kpi-card"><div><div class="kpi-label">नोंदणीकृत ग्राहक</div><div class="kpi-val">' + customers.length + '</div><div class="kpi-sub">' + activeCoupons + ' सक्रिय कूपन्स</div></div><div class="kpi-icon" style="background:#f3e8ff;color:#6f42c1;"><i class="fas fa-users"></i></div></div>' +
+          '</div>' +
+
+          '<div class="grid-2">' +
+            '<div class="panel">' +
+              '<div class="panel-head"><h3><i class="fas fa-chart-pie"></i> ऑर्डर स्थिती विश्लेषण</h3><button type="button" class="btn ghost sm" onclick="switchTab(\'orders\')">सर्व पहा</button></div>' +
+              statusBars +
+            '</div>' +
+            '<div class="panel">' +
+              '<div class="panel-head"><h3><i class="fas fa-fire"></i> सर्वाधिक विक्री होणारी उत्पादने</h3><button type="button" class="btn ghost sm" onclick="switchTab(\'products\')">कॅटलॉग</button></div>' +
+              topProdsHtml +
+            '</div>' +
+          '</div>' +
+
+          '<div class="panel">' +
+            '<div class="panel-head"><h3><i class="fas fa-clock"></i> अलीकडील ऑर्डर्स</h3><div style="display:flex;gap:8px;"><button type="button" class="btn secondary sm" onclick="openManualOrderModal()">+ नवीन ऑर्डर</button><button type="button" class="btn ghost sm" onclick="switchTab(\'orders\')">सर्व ऑर्डर्स</button></div></div>' +
+            '<div class="table-wrap"><table><thead><tr><th>Order ID</th><th>ग्राहक</th><th>रक्कम</th><th>पेमेंट</th><th>स्थिती</th><th>क्रिया</th></tr></thead><tbody>' + recentOrdersRows + '</tbody></table></div>' +
+          '</div>' +
+
+          '<div class="grid-2">' +
+            '<div class="panel"><div class="panel-head"><h3><i class="fas fa-boxes"></i> कमी स्टॉक असलेली उत्पादने</h3><button type="button" class="btn ghost sm" onclick="switchTab(\'inventory\')">इन्व्हेंटरी</button></div>' + lowStockHtml + '</div>' +
+            '<div class="panel"><div class="panel-head"><h3><i class="fas fa-history"></i> अलीकडील हालचाली</h3></div>' + activitiesHtml + '</div>' +
+          '</div>';
+      }
+
+      /* ================= 2. ORDERS ================= */
+      function renderOrders(state) {
+        var orders = state.orders || [];
+        var q = uiFilters.orderSearch.toLowerCase();
+        var filtered = orders.filter(function (o) {
+          var matchStatus = uiFilters.orderStatus === 'all' || o.orderStatus === uiFilters.orderStatus;
+          var text = [o.id, o.customerName, o.customerPhone, o.customerEmail, o.couponCode].join(' ').toLowerCase();
+          var matchQ = !q || text.indexOf(q) !== -1;
+          return matchStatus && matchQ;
+        });
+
+        var tabs = ['all'].concat(S.ORDER_STATUSES).map(function (st) {
+          var cnt = st === 'all' ? orders.length : orders.filter(function (o) { return o.orderStatus === st; }).length;
+          return '<button type="button" class="pill-tab ' + (uiFilters.orderStatus === st ? 'active' : '') + '" onclick="setOrderFilter(\'' + esc(st) + '\')">' +
+            (st === 'all' ? 'सर्व' : esc(st)) + ' (' + cnt + ')</button>';
+        }).join('');
+
+        var rows = filtered.map(function (o) {
+          var itemsTxt = (o.items || []).map(function (i) { return esc(i.name) + ' × ' + i.qty; }).join(', ');
+          var statusOpts = S.ORDER_STATUSES.map(function (st) {
+            return '<option value="' + esc(st) + '"' + (o.orderStatus === st ? ' selected' : '') + '>' + esc(st) + '</option>';
+          }).join('');
+          var payOpts = S.PAYMENT_STATUSES.map(function (st) {
+            return '<option value="' + esc(st) + '"' + (o.paymentStatus === st ? ' selected' : '') + '>' + esc(st) + '</option>';
+          }).join('');
+
+          return '<tr>' +
+            '<td><a href="#" class="fw-700" style="color:var(--primary);" onclick="openOrderDetail(\'' + esc(o.id) + '\');return false;">' + esc(o.id) + '</a><div class="muted">' + formatDateTime(o.createdAt) + '</div></td>' +
+            '<td><div class="fw-700">' + esc(o.customerName) + '</div><div class="muted">' + esc(o.customerPhone) + '</div></td>' +
+            '<td style="max-width:230px;"><div style="font-size:13px;">' + itemsTxt + '</div>' + (o.couponCode ? '<span class="badge b-blue">Code: ' + esc(o.couponCode) + ' (-' + formatCurrency(o.discountAmount) + ')</span>' : '') + '</td>' +
+            '<td class="fw-700">' + formatCurrency(o.totalAmount) + '<div class="muted">' + esc(o.paymentMethod) + '</div>' + (o.paymentId && o.paymentId !== '-' ? '<div class="muted" style="font-size:11.5px;color:var(--info);">Ref: ' + esc(o.paymentId) + '</div>' : '') + '</td>' +
+            '<td><select class="control" style="padding:5px 8px;font-size:12.5px;min-width:105px;" onchange="quickUpdateOrder(\'' + esc(o.id) + '\', null, this.value)">' + payOpts + '</select></td>' +
+            '<td><select class="control" style="padding:5px 8px;font-size:12.5px;min-width:120px;" onchange="quickUpdateOrder(\'' + esc(o.id) + '\', this.value, null)">' + statusOpts + '</select></td>' +
+            '<td><div style="display:flex;gap:6px;"><button type="button" class="btn secondary sm" onclick="openOrderDetail(\'' + esc(o.id) + '\')" title="View Details"><i class="fas fa-eye"></i></button><button type="button" class="btn danger sm" onclick="confirmDeleteOrder(\'' + esc(o.id) + '\')" title="Delete Order"><i class="fas fa-trash"></i></button></div></td>' +
+            '</tr>';
+        }).join('') || '<tr><td colspan="7" class="muted" style="text-align:center;padding:24px;">कोणतीही ऑर्डर सापडली नाही.</td></tr>';
+
+        return '<div class="panel">' +
+          '<div class="panel-head"><h2><i class="fas fa-shopping-bag"></i> ऑर्डर्स (' + filtered.length + ')</h2><button type="button" class="btn sm" onclick="openManualOrderModal()"><i class="fas fa-plus"></i> मॅन्युअल ऑर्डर तयार करा</button></div>' +
+          '<div class="pill-tabs">' + tabs + '</div>' +
+          '<div class="toolbar"><div class="search-box"><i class="fas fa-search"></i><input id="orderSearchInput" class="control" type="text" value="' + esc(uiFilters.orderSearch) + '" placeholder="Order ID, ग्राहक नाव किंवा मोबाईल शोधा..." oninput="setOrderSearch(this.value)"></div></div>' +
+          '<div class="table-wrap"><table><thead><tr><th>Order ID</th><th>ग्राहक</th><th>उत्पादने</th><th>रक्कम</th><th>पेमेंट स्थिती</th><th>ऑर्डर स्थिती</th><th>क्रिया</th></tr></thead><tbody>' + rows + '</tbody></table></div>' +
+          '</div>';
+      }
+
+      window.setOrderFilter = function (st) { uiFilters.orderStatus = st; renderApp(); };
+      window.setOrderSearch = function (val) { uiFilters.orderSearch = val; renderApp(); };
+
+      window.quickUpdateOrder = function (orderId, orderStatus, paymentStatus) {
+        var res = S.updateOrderStatus(orderId, orderStatus, paymentStatus);
+        if (res.ok) { showToast('ऑर्डर #' + orderId + ' अपडेट झाली.'); renderApp(); }
+        else showToast('अपडेट अयशस्वी: ' + res.error, 'error');
+      };
+
+      window.confirmDeleteOrder = function (orderId) {
+        if (!confirm('ऑर्डर #' + orderId + ' कायमची हटवायची का?')) return;
+        var res = S.deleteOrder(orderId);
+        if (res.ok) { showToast('ऑर्डर हटवली.'); renderApp(); }
+        else showToast('त्रुटी: ' + res.error, 'error');
+      };
+
+      window.openOrderDetail = function (orderId) {
+        var state = S.getState();
+        var o = state.orders.find(function (x) { return x.id === orderId; });
+        if (!o) return;
+        var itemsRows = (o.items || []).map(function (it) {
+          return '<tr><td>' + esc(it.name) + '<div class="muted">' + esc(it.sku) + '</div></td><td>' + it.qty + '</td><td>' + formatCurrency(it.unitPrice) + '</td><td class="text-right fw-700">' + formatCurrency(it.lineTotal) + '</td></tr>';
+        }).join('');
+
+        var body = '' +
+          '<div class="grid-2" style="margin-bottom:14px;">' +
+            '<div style="background:#f8fbf8;border:1px solid var(--line);border-radius:12px;padding:12px;">' +
+              '<div class="muted">ग्राहक माहिती</div>' +
+              '<div class="fw-700" style="font-size:16px;">' + esc(o.customerName) + '</div>' +
+              '<div><i class="fas fa-phone"></i> ' + esc(o.customerPhone) + '</div>' +
+              (o.customerEmail ? '<div><i class="fas fa-envelope"></i> ' + esc(o.customerEmail) + '</div>' : '') +
+              '<div style="margin-top:6px;"><i class="fas fa-map-marker-alt"></i> ' + esc(o.customerAddress) + '</div>' +
+            '</div>' +
+            '<div style="background:#f8fbf8;border:1px solid var(--line);border-radius:12px;padding:12px;">' +
+              '<div class="muted">ऑर्डर व पेमेंट तपशील</div>' +
+              '<div><b>तारीख:</b> ' + formatDateTime(o.createdAt) + '</div>' +
+              '<div><b>पेमेंट पद्धत:</b> ' + esc(o.paymentMethod) + ' (' + esc(o.paymentStatus) + ')</div>' +
+              '<div><b>Payment ID:</b> ' + esc(o.paymentId || '-') + '</div>' +
+              '<div><b>ऑर्डर स्थिती:</b> <span class="badge ' + statusBadgeClass(o.orderStatus) + '">' + esc(o.orderStatus) + '</span></div>' +
+              (o.notes ? '<div style="margin-top:6px;"><b>टीप:</b> ' + esc(o.notes) + '</div>' : '') +
+            '</div>' +
+          '</div>' +
+          '<div class="table-wrap"><table><thead><tr><th>उत्पादन</th><th>नग</th><th>दर</th><th class="text-right">एकूण</th></tr></thead><tbody>' + itemsRows + '</tbody></table></div>' +
+          '<div style="margin-top:12px;text-align:right;font-size:14px;">' +
+            '<div>उप-एकूण (Subtotal): <b>' + formatCurrency(o.subtotal) + '</b></div>' +
+            (o.discountAmount ? '<div style="color:var(--success);">सवलत (' + esc(o.couponCode) + '): <b>-' + formatCurrency(o.discountAmount) + '</b></div>' : '') +
+            '<div style="font-size:18px;color:var(--primary-dark);margin-top:4px;">एकूण देय रक्कम: <b>' + formatCurrency(o.totalAmount) + '</b></div>' +
+          '</div>';
+
+        var foot = '<button type="button" class="btn secondary" onclick="printOrderInvoice(\'' + esc(o.id) + '\')"><i class="fas fa-print"></i> पावती प्रिंट (Print)</button>' +
+                   '<button type="button" class="btn ghost" onclick="closeModal()">बंद करा</button>';
+        openModal('ऑर्डर तपशील — ' + o.id, body, foot);
+      };
+
+      window.printOrderInvoice = function (orderId) {
+        var state = S.getState();
+        var o = state.orders.find(function (x) { return x.id === orderId; });
+        if (!o) return;
+        var biz = (state.siteContent && state.siteContent.basicInfo && state.siteContent.basicInfo.businessName) || 'गावठी शेतमाल';
+        var rows = (o.items || []).map(function (it) {
+          return '<tr><td>' + esc(it.name) + '</td><td>' + it.qty + '</td><td>' + formatCurrency(it.unitPrice) + '</td><td style="text-align:right;">' + formatCurrency(it.lineTotal) + '</td></tr>';
+        }).join('');
+        var w = window.open('', '_blank', 'width=720,height=780');
+        if (!w) { showToast('Popup blocked. कृपया popup अनुमती द्या.', 'warn'); return; }
+        w.document.write('<!doctype html><html><head><meta charset="utf-8"><title>Invoice ' + esc(o.id) + '</title>' +
+          '<style>body{font-family:sans-serif;padding:28px;color:#222}h1{margin:0;color:#245b35}table{width:100%;border-collapse:collapse;margin-top:16px}th,td{border:1px solid #ddd;padding:8px;text-align:left}th{background:#f5f7f4}</style></head><body>' +
+          '<h1>' + esc(biz) + '</h1><p>Order Invoice: <b>' + esc(o.id) + '</b> · Date: ' + formatDateTime(o.createdAt) + '</p><hr>' +
+          '<p><b>Customer:</b> ' + esc(o.customerName) + ' (' + esc(o.customerPhone) + ')<br><b>Address:</b> ' + esc(o.customerAddress) + '</p>' +
+          '<table><thead><tr><th>Item</th><th>Qty</th><th>Rate</th><th style="text-align:right;">Total</th></tr></thead><tbody>' + rows + '</tbody></table>' +
+          '<h3 style="text-align:right;">Total: ' + formatCurrency(o.totalAmount) + ' (' + esc(o.paymentMethod) + ' - ' + esc(o.paymentStatus) + ')</h3>' +
+          '<scr' + 'ipt>window.onload=function(){window.print();};</scr' + 'ipt></body></html>');
+        w.document.close();
+      };
+
+      window.openManualOrderModal = function () {
+        var state = S.getState();
+        var prodOpts = (state.products || []).filter(function (p) { return p.status === 'Active'; }).map(function (p) {
+          var eff = S.computeEffectivePrice(p);
+          return '<option value="' + esc(p.id) + '" data-price="' + eff + '">' + esc(p.nameMr) + ' — ' + formatCurrency(eff) + ' (Stock: ' + (p.stock || 0) + ')</option>';
+        }).join('');
+
+        var body = '' +
+          '<form id="manualOrderForm" onsubmit="return saveManualOrder(event)">' +
+          '<div class="grid-2">' +
+            '<div class="form-group"><label>ग्राहकाचे नाव *</label><input id="moName" class="control" required placeholder="उदा. रमेश पाटील"></div>' +
+            '<div class="form-group"><label>मोबाईल नंबर *</label><input id="moPhone" class="control" required placeholder="10 अंकी नंबर"></div>' +
+          '</div>' +
+          '<div class="form-group"><label>पत्ता *</label><textarea id="moAddress" class="control" required placeholder="संपूर्ण डिलिव्हरी पत्ता"></textarea></div>' +
+          '<div class="grid-2">' +
+            '<div class="form-group"><label>उत्पादन निवडा *</label><select id="moProd" class="control">' + prodOpts + '</select></div>' +
+            '<div class="form-group"><label>प्रमाण (Qty) *</label><input id="moQty" class="control" type="number" min="1" value="1" required></div>' +
+          '</div>' +
+          '<div class="grid-3">' +
+            '<div class="form-group"><label>कूपन कोड (ऐच्छिक)</label><input id="moCoupon" class="control" placeholder="उदा. GAON10"></div>' +
+            '<div class="form-group"><label>पेमेंट पद्धत</label><select id="moPayMethod" class="control"><option value="COD">COD</option><option value="Online">Online</option><option value="Cash">Cash</option></select></div>' +
+            '<div class="form-group"><label>ऑर्डर स्थिती</label><select id="moStatus" class="control">' + S.ORDER_STATUSES.map(function (s) { return '<option value="' + s + '">' + s + '</option>'; }).join('') + '</select></div>' +
+          '</div>' +
+          '<div class="form-group"><label>टीप (Notes)</label><input id="moNotes" class="control" placeholder="ऐच्छिक नोंद"></div>' +
+          '</form>';
+        var foot = '<button type="button" class="btn ghost" onclick="closeModal()">रद्द करा</button><button type="submit" form="manualOrderForm" class="btn"><i class="fas fa-check"></i> ऑर्डर जतन करा</button>';
+        openModal('नवीन मॅन्युअल ऑर्डर तयार करा', body, foot);
+      };
+
+      window.saveManualOrder = function (e) {
+        e.preventDefault();
+        var state = S.getState();
+        var prodId = document.getElementById('moProd').value;
+        var prod = state.products.find(function (p) { return p.id === prodId; });
+        if (!prod) return false;
+        var qty = Math.max(1, parseInt(document.getElementById('moQty').value, 10) || 1);
+        var unitPrice = S.computeEffectivePrice(prod);
+        var subtotal = unitPrice * qty;
+        var couponCode = document.getElementById('moCoupon').value.trim().toUpperCase();
+        var discountAmount = 0;
+        if (couponCode) {
+          var cCheck = S.validateCouponCode(couponCode, subtotal);
+          if (!cCheck.valid) {
+            showToast('कूपन अमान्य आहे: ' + cCheck.reason, 'warn');
+            return false;
+          }
+          discountAmount = cCheck.discount;
+        }
+        var payMethod = document.getElementById('moPayMethod').value;
+        var res = S.createOrder({
+          customerName: document.getElementById('moName').value.trim(),
+          customerPhone: document.getElementById('moPhone').value.trim(),
+          customerAddress: document.getElementById('moAddress').value.trim(),
+          items: [{ productId: prod.id, sku: prod.sku, name: prod.nameMr, qty: qty, unitPrice: unitPrice }],
+          couponCode: couponCode,
+          discountAmount: discountAmount,
+          paymentMethod: payMethod,
+          paymentStatus: payMethod === 'Online' ? 'Paid' : 'Pending',
+          orderStatus: document.getElementById('moStatus').value,
+          notes: document.getElementById('moNotes').value.trim(),
+          source: 'Admin'
+        });
+        if (res.ok) {
+          closeModal();
+          showToast('ऑर्डर #' + res.order.id + ' तयार झाली!');
+          renderApp();
+        } else {
+          showToast('ऑर्डर जतन करण्यात त्रुटी: ' + res.error, 'error');
+        }
+        return false;
+      };
+
+      /* ================= 3. PRODUCTS ================= */
+      function renderProducts(state) {
+        var catMap = getCategoryMap(state);
+        var q = uiFilters.productSearch.toLowerCase();
+        var products = (state.products || []).filter(function (p) {
+          var matchCat = uiFilters.productCategory === 'all' || p.categoryId === uiFilters.productCategory;
+          var matchStatus = uiFilters.productStatus === 'all' || p.status === uiFilters.productStatus;
+          var stk = Number(p.stock) || 0;
+          var thr = getLowStockThreshold(state, p);
+          var matchStk = uiFilters.productStock === 'all' ||
+            (uiFilters.productStock === 'low' && stk > 0 && stk <= thr) ||
+            (uiFilters.productStock === 'out' && stk === 0) ||
+            (uiFilters.productStock === 'in' && stk > thr);
+          var matchQ = !q || [p.nameMr, p.nameEn, p.sku, p.description].join(' ').toLowerCase().indexOf(q) !== -1;
+          return matchCat && matchStatus && matchStk && matchQ;
+        });
+
+        var catOpts = '<option value="all">सर्व श्रेण्या</option>' + (state.categories || []).map(function (c) {
+          return '<option value="' + esc(c.id) + '"' + (uiFilters.productCategory === c.id ? ' selected' : '') + '>' + esc(c.nameMr) + '</option>';
+        }).join('');
+
+        var rows = products.map(function (p) {
+          var cat = catMap[p.categoryId];
+          var reg = Number(p.regularPrice) || 0;
+          var sale = S.computeEffectivePrice(p);
+          var stk = Number(p.stock) || 0;
+          var thr = getLowStockThreshold(state, p);
+          var stkClass = stk === 0 ? 'b-red' : (stk <= thr ? 'b-amber' : 'b-green');
+          var stkLabel = stk === 0 ? 'Out of Stock' : (stk + ' शिल्लक');
+
+          var priceHtml = sale > 0
+            ? '<div class="fw-700" style="color:var(--primary-dark);">' + formatCurrency(sale) + (p.priceUnit ? ' <span class="muted">/' + esc(p.priceUnit) + '</span>' : '') + '</div>' +
+              (reg > sale ? '<div class="muted"><del>' + formatCurrency(reg) + '</del> <span class="badge b-amber">-' + (p.discountPercent || 0) + '%</span></div>' : '')
+            : '<span class="badge b-gray">किंमत विचारणे</span>';
+
+          return '<tr>' +
+            '<td><div class="prod-cell">' +
+              (p.images && p.images[0]
+                ? '<img class="thumb" src="' + esc(p.images[0]) + '" alt="" onerror="this.style.display=\'none\'">'
+                : '<div class="thumb-placeholder"><i class="fas fa-image"></i></div>') +
+              '<div><div class="fw-700">' + esc(p.nameMr) + '</div><div class="muted">' + esc(p.nameEn) + ' · <b>' + esc(p.sku) + '</b></div></div>' +
+            '</div></td>' +
+            '<td><span class="badge b-gray">' + esc(cat ? cat.nameMr : 'इतर') + '</span></td>' +
+            '<td>' + priceHtml + '</td>' +
+            '<td><span class="badge ' + stkClass + '">' + stkLabel + '</span></td>' +
+            '<td><button type="button" class="star-btn ' + (p.featured ? 'on' : '') + '" onclick="toggleFeatured(\'' + esc(p.id) + '\')" title="Featured"><i class="fas fa-star"></i></button></td>' +
+            '<td><span class="badge ' + statusBadgeClass(p.status) + '">' + esc(p.status) + '</span></td>' +
+            '<td><div style="display:flex;gap:6px;"><button type="button" class="btn secondary sm" onclick="openProductModal(\'' + esc(p.id) + '\')"><i class="fas fa-edit"></i></button><button type="button" class="btn danger sm" onclick="confirmDeleteProduct(\'' + esc(p.id) + '\')"><i class="fas fa-trash"></i></button></div></td>' +
+            '</tr>';
+        }).join('') || '<tr><td colspan="7" class="muted" style="text-align:center;padding:24px;">कोणतेही उत्पादन सापडले नाही.</td></tr>';
+
+        return '<div class="panel">' +
+          '<div class="panel-head"><h2><i class="fas fa-box-open"></i> उत्पादने (' + products.length + ')</h2><button type="button" class="btn sm" onclick="openProductModal()"><i class="fas fa-plus"></i> नवीन उत्पादन जोडा</button></div>' +
+          '<div class="toolbar">' +
+            '<div class="search-box"><i class="fas fa-search"></i><input id="prodSearchInput" class="control" type="text" value="' + esc(uiFilters.productSearch) + '" placeholder="नाव किंवा SKU शोधा..." oninput="setProdFilter(\'productSearch\', this.value)"></div>' +
+            '<select class="control" onchange="setProdFilter(\'productCategory\', this.value)">' + catOpts + '</select>' +
+            '<select class="control" onchange="setProdFilter(\'productStatus\', this.value)">' +
+              '<option value="all"' + (uiFilters.productStatus === 'all' ? ' selected' : '') + '>सर्व Status</option>' +
+              '<option value="Active"' + (uiFilters.productStatus === 'Active' ? ' selected' : '') + '>Active</option>' +
+              '<option value="Inactive"' + (uiFilters.productStatus === 'Inactive' ? ' selected' : '') + '>Inactive</option>' +
+            '</select>' +
+            '<select class="control" onchange="setProdFilter(\'productStock\', this.value)">' +
+              '<option value="all"' + (uiFilters.productStock === 'all' ? ' selected' : '') + '>सर्व स्टॉक</option>' +
+              '<option value="in"' + (uiFilters.productStock === 'in' ? ' selected' : '') + '>In Stock</option>' +
+              '<option value="low"' + (uiFilters.productStock === 'low' ? ' selected' : '') + '>Low Stock</option>' +
+              '<option value="out"' + (uiFilters.productStock === 'out' ? ' selected' : '') + '>Out of Stock</option>' +
+            '</select>' +
+          '</div>' +
+          '<div class="table-wrap"><table><thead><tr><th>उत्पादन</th><th>श्रेणी</th><th>किंमत</th><th>स्टॉक</th><th>खास</th><th>स्थिती</th><th>क्रिया</th></tr></thead><tbody>' + rows + '</tbody></table></div>' +
+          '</div>';
+      }
+
+      window.setProdFilter = function (key, val) { uiFilters[key] = val; renderApp(); };
+
+      window.toggleFeatured = function (prodId) {
+        var state = S.getState();
+        var p = state.products.find(function (x) { return x.id === prodId; });
+        if (!p) return;
+        var cloneProd = Object.assign({}, p, { featured: !p.featured });
+        var res = S.saveProduct(cloneProd);
+        if (res.ok) { showToast(cloneProd.featured ? 'खास उत्पादनांमध्ये जोडले.' : 'खास मधून काढले.'); renderApp(); }
+      };
+
+      var modalUploadedImg = '';
+      window.openProductModal = function (prodId) {
+        var state = S.getState();
+        var p = prodId ? state.products.find(function (x) { return x.id === prodId; }) : null;
+        modalUploadedImg = (p && p.images && p.images[0]) ? p.images[0] : '';
+
+        var catOpts = (state.categories || []).map(function (c) {
+          return '<option value="' + esc(c.id) + '"' + (p && p.categoryId === c.id ? ' selected' : '') + '>' + esc(c.nameMr) + '</option>';
+        }).join('');
+
+        var body = '<form id="prodForm" onsubmit="return handleSaveProduct(event)">' +
+          '<input type="hidden" id="pfId" value="' + esc(p ? p.id : '') + '">' +
+          '<div class="grid-2">' +
+            '<div class="form-group"><label>उत्पादनाचे नाव (मराठी) *</label><input id="pfNameMr" class="control" required value="' + esc(p ? p.nameMr : '') + '" placeholder="उदा. आजरा घनसाळ"></div>' +
+            '<div class="form-group"><label>Product Name (English)</label><input id="pfNameEn" class="control" value="' + esc(p ? p.nameEn : '') + '" placeholder="e.g. Ajara Ghansal Rice"></div>' +
+          '</div>' +
+          '<div class="grid-3">' +
+            '<div class="form-group"><label>श्रेणी (Category) *</label><select id="pfCat" class="control">' + catOpts + '</select></div>' +
+            '<div class="form-group"><label>SKU कोड</label><input id="pfSku" class="control" value="' + esc(p ? p.sku : '') + '" placeholder="ऑटो तयार होईल"></div>' +
+            '<div class="form-group"><label>स्थिती (Status)</label><select id="pfStatus" class="control"><option value="Active"' + (!p || p.status === 'Active' ? ' selected' : '') + '>Active</option><option value="Inactive"' + (p && p.status === 'Inactive' ? ' selected' : '') + '>Inactive</option></select></div>' +
+          '</div>' +
+          '<div class="grid-3">' +
+            '<div class="form-group"><label>मूळ किंमत (Regular ₹)</label><input id="pfRegPrice" class="control" type="number" min="0" value="' + (p ? (p.regularPrice || 0) : 0) + '" oninput="syncProductPrice(\'reg\')"></div>' +
+            '<div class="form-group"><label>सवलत % (Discount)</label><input id="pfDisc" class="control" type="number" min="0" max="95" value="' + (p ? (p.discountPercent || 0) : 0) + '" oninput="syncProductPrice(\'disc\')"></div>' +
+            '<div class="form-group"><label>विक्री किंमत (Sale ₹)</label><input id="pfSalePrice" class="control" type="number" min="0" value="' + (p ? (p.salePrice || 0) : 0) + '" oninput="syncProductPrice(\'sale\')"></div>' +
+          '</div>' +
+          '<div class="grid-3">' +
+            '<div class="form-group"><label>एकक (Unit)</label><input id="pfUnit" class="control" value="' + esc(p ? p.priceUnit : 'किलो') + '" placeholder="किलो / नग / लिटर"></div>' +
+            '<div class="form-group"><label>सध्याचा स्टॉक (Stock)</label><input id="pfStock" class="control" type="number" min="0" value="' + (p ? (p.stock || 0) : 20) + '"></div>' +
+            '<div class="form-group"><label>Low Stock अलर्ट सीमा</label><input id="pfLowThr" class="control" type="number" min="1" value="' + (p ? (p.lowStockThreshold || 5) : 5) + '"></div>' +
+          '</div>' +
+          '<div class="grid-2">' +
+            '<div class="form-group"><label>फोटोची URL</label><input id="pfImgUrl" class="control" value="' + esc(modalUploadedImg && !modalUploadedImg.startsWith('data:') ? modalUploadedImg : '') + '" placeholder="https://..." oninput="previewModalUrl(this.value)"></div>' +
+            '<div class="form-group"><label>किंवा फोटो Upload करा (ऑटो कॉम्प्रेस)</label><input id="pfImgFile" class="control" type="file" accept="image/*" onchange="handleProdFile(this)"></div>' +
+          '</div>' +
+          '<div class="img-preview-box">' +
+            '<img id="pfPreview" src="' + esc(modalUploadedImg) + '" class="' + (modalUploadedImg ? '' : 'hidden') + '" alt="Preview">' +
+            '<button type="button" class="btn ghost sm ' + (modalUploadedImg ? '' : 'hidden') + '" id="pfClearImg" onclick="clearProdImg()">फोटो काढा</button>' +
+          '</div>' +
+          '<div class="form-group" style="margin-top:10px;"><label>वर्णन (Description)</label><textarea id="pfDesc" class="control" placeholder="उत्पादनाबद्दल सविस्तर माहिती...">' + esc(p ? p.description : '') + '</textarea></div>' +
+          '<label style="display:flex;align-items:center;gap:8px;font-weight:700;cursor:pointer;"><input type="checkbox" id="pfFeatured"' + (p && p.featured ? ' checked' : '') + '> मुख्य पानावर "खास निवडक उत्पादने" मध्ये दाखवा</label>' +
+          '</form>';
+
+        var foot = '<button type="button" class="btn ghost" onclick="closeModal()">रद्द करा</button><button type="submit" form="prodForm" class="btn"><i class="fas fa-save"></i> उत्पादन सेव्ह करा</button>';
+        openModal(p ? 'उत्पादन संपादित करा' : 'नवीन उत्पादन जोडा', body, foot);
+      };
+
+      window.syncProductPrice = function (source) {
+        var regEl = document.getElementById('pfRegPrice');
+        var discEl = document.getElementById('pfDisc');
+        var saleEl = document.getElementById('pfSalePrice');
+        var reg = Math.max(0, Number(regEl.value) || 0);
+        if (source === 'reg' || source === 'disc') {
+          var d = Math.max(0, Math.min(95, Number(discEl.value) || 0));
+          saleEl.value = reg > 0 ? Math.max(0, Math.round(reg * (1 - d / 100))) : 0;
+        } else if (source === 'sale') {
+          var s = Math.max(0, Number(saleEl.value) || 0);
+          discEl.value = (reg > 0 && s < reg) ? Math.round(((reg - s) / reg) * 100) : 0;
+        }
+      };
+
+      window.previewModalUrl = function (url) {
+        var pr = document.getElementById('pfPreview');
+        var clr = document.getElementById('pfClearImg');
+        modalUploadedImg = url.trim();
+        if (modalUploadedImg) { pr.src = modalUploadedImg; pr.classList.remove('hidden'); clr.classList.remove('hidden'); }
+        else { pr.classList.add('hidden'); clr.classList.add('hidden'); }
+      };
+
+      window.clearProdImg = function () {
+        modalUploadedImg = '';
+        document.getElementById('pfImgUrl').value = '';
+        document.getElementById('pfImgFile').value = '';
+        document.getElementById('pfPreview').classList.add('hidden');
+        document.getElementById('pfClearImg').classList.add('hidden');
+      };
+
+      window.handleProdFile = function (input) {
+        var f = input.files && input.files[0];
+        if (!f) return;
+        S.processImageFile(f).then(function (dataUrl) {
+          modalUploadedImg = dataUrl;
+          var pr = document.getElementById('pfPreview');
+          pr.src = dataUrl;
+          pr.classList.remove('hidden');
+          document.getElementById('pfClearImg').classList.remove('hidden');
+          showToast('फोटो यशस्वीरित्या कॉम्प्रेस झाला.');
+        }).catch(function (err) {
+          showToast('फोटो त्रुटी: ' + err.message, 'error');
+          input.value = '';
+        });
+      };
+
+      window.handleSaveProduct = function (e) {
+        e.preventDefault();
+        var imgUrl = document.getElementById('pfImgUrl').value.trim();
+        var finalImg = (modalUploadedImg && modalUploadedImg.startsWith('data:')) ? modalUploadedImg : (imgUrl || modalUploadedImg);
+        var res = S.saveProduct({
+          id: document.getElementById('pfId').value || undefined,
+          nameMr: document.getElementById('pfNameMr').value.trim(),
+          nameEn: document.getElementById('pfNameEn').value.trim(),
+          categoryId: document.getElementById('pfCat').value,
+          sku: document.getElementById('pfSku').value.trim(),
+          status: document.getElementById('pfStatus').value,
+          regularPrice: document.getElementById('pfRegPrice').value,
+          discountPercent: document.getElementById('pfDisc').value,
+          salePrice: document.getElementById('pfSalePrice').value,
+          priceUnit: document.getElementById('pfUnit').value.trim(),
+          stock: document.getElementById('pfStock').value,
+          lowStockThreshold: document.getElementById('pfLowThr').value,
+          description: document.getElementById('pfDesc').value.trim(),
+          images: finalImg ? [finalImg] : [],
+          featured: document.getElementById('pfFeatured').checked
+        });
+        if (res.ok) {
+          closeModal();
+          showToast('उत्पादन सेव्ह केले गेले!');
+          renderApp();
+        } else {
+          showToast(res.error === 'QUOTA_EXCEEDED' ? 'Browser Storage भरले आहे! लहान फोटो वापरा.' : ('त्रुटी: ' + res.error), 'error');
+        }
+        return false;
+      };
+
+      window.confirmDeleteProduct = function (prodId) {
+        if (!confirm('हे उत्पादन कायमचे हटवायचे का?')) return;
+        var res = S.deleteProduct(prodId);
+        if (res.ok) { showToast('उत्पादन हटवले.'); renderApp(); }
+        else showToast('त्रुटी: ' + res.error, 'error');
+      };
+
+      /* ================= 4. CATEGORIES ================= */
+      function renderCategories(state) {
+        var counts = {};
+        (state.products || []).forEach(function (p) { counts[p.categoryId] = (counts[p.categoryId] || 0) + 1; });
+        var rows = (state.categories || []).slice().sort(function (a, b) { return (a.sortOrder || 99) - (b.sortOrder || 99); }).map(function (c) {
+          return '<tr>' +
+            '<td><div class="prod-cell">' +
+              (c.image ? '<img class="thumb" src="' + esc(c.image) + '" alt="" onerror="this.style.display=\'none\'">' : '<div class="thumb-placeholder"><i class="fas fa-tag"></i></div>') +
+              '<div><div class="fw-700">' + esc(c.nameMr) + '</div><div class="muted">' + esc(c.nameEn) + '</div></div>' +
+            '</div></td>' +
+            '<td style="max-width:260px;"><div class="muted">' + esc(c.description || '-') + '</div></td>' +
+            '<td><span class="badge b-blue">' + (counts[c.id] || 0) + ' उत्पादने</span></td>' +
+            '<td><span class="badge ' + (c.showOnHome !== false ? 'b-green' : 'b-gray') + '">' + (c.showOnHome !== false ? 'होय' : 'नाही') + '</span></td>' +
+            '<td><span class="badge ' + statusBadgeClass(c.status) + '">' + esc(c.status) + '</span></td>' +
+            '<td><div style="display:flex;gap:6px;"><button type="button" class="btn secondary sm" onclick="openCategoryModal(\'' + esc(c.id) + '\')"><i class="fas fa-edit"></i></button><button type="button" class="btn danger sm" onclick="confirmDeleteCategory(\'' + esc(c.id) + '\')"><i class="fas fa-trash"></i></button></div></td>' +
+            '</tr>';
+        }).join('');
+
+        return '<div class="panel">' +
+          '<div class="panel-head"><h2><i class="fas fa-tags"></i> श्रेण्या (' + (state.categories || []).length + ')</h2><button type="button" class="btn sm" onclick="openCategoryModal()"><i class="fas fa-plus"></i> नवीन श्रेणी जोडा</button></div>' +
+          '<div class="table-wrap"><table><thead><tr><th>श्रेणी</th><th>वर्णन</th><th>उत्पादने</th><th>मुख्य पान</th><th>स्थिती</th><th>क्रिया</th></tr></thead><tbody>' + rows + '</tbody></table></div>' +
+          '</div>';
+      }
+
+      window.openCategoryModal = function (catId) {
+        var state = S.getState();
+        var c = catId ? state.categories.find(function (x) { return x.id === catId; }) : null;
+        var body = '<form id="catForm" onsubmit="return handleSaveCategory(event)">' +
+          '<input type="hidden" id="cfId" value="' + esc(c ? c.id : '') + '">' +
+          '<div class="grid-2">' +
+            '<div class="form-group"><label>श्रेणी नाव (मराठी) *</label><input id="cfNameMr" class="control" required value="' + esc(c ? c.nameMr : '') + '"></div>' +
+            '<div class="form-group"><label>Category Name (English)</label><input id="cfNameEn" class="control" value="' + esc(c ? c.nameEn : '') + '"></div>' +
+          '</div>' +
+          '<div class="grid-2">' +
+            '<div class="form-group"><label>फोटोची URL</label><input id="cfImg" class="control" value="' + esc(c ? c.image : '') + '" placeholder="https://..."></div>' +
+            '<div class="form-group"><label>स्थिती</label><select id="cfStatus" class="control"><option value="Active"' + (!c || c.status === 'Active' ? ' selected' : '') + '>Active</option><option value="Inactive"' + (c && c.status === 'Inactive' ? ' selected' : '') + '>Inactive</option></select></div>' +
+          '</div>' +
+          '<div class="form-group"><label>वर्णन</label><textarea id="cfDesc" class="control">' + esc(c ? c.description : '') + '</textarea></div>' +
+          '<label style="display:flex;align-items:center;gap:8px;font-weight:700;"><input type="checkbox" id="cfShow"' + (!c || c.showOnHome !== false ? ' checked' : '') + '> मुख्य पानावर दाखवा</label>' +
+          '</form>';
+        var foot = '<button type="button" class="btn ghost" onclick="closeModal()">रद्द करा</button><button type="submit" form="catForm" class="btn"><i class="fas fa-save"></i> सेव्ह करा</button>';
+        openModal(c ? 'श्रेणी संपादित करा' : 'नवीन श्रेणी जोडा', body, foot);
+      };
+
+      window.handleSaveCategory = function (e) {
+        e.preventDefault();
+        var res = S.saveCategory({
+          id: document.getElementById('cfId').value || undefined,
+          nameMr: document.getElementById('cfNameMr').value.trim(),
+          nameEn: document.getElementById('cfNameEn').value.trim(),
+          image: document.getElementById('cfImg').value.trim(),
+          status: document.getElementById('cfStatus').value,
+          description: document.getElementById('cfDesc').value.trim(),
+          showOnHome: document.getElementById('cfShow').checked
+        });
+        if (res.ok) { closeModal(); showToast('श्रेणी सेव्ह झाली.'); renderApp(); }
+        else showToast('त्रुटी: ' + res.error, 'error');
+        return false;
+      };
+
+      window.confirmDeleteCategory = function (catId) {
+        var state = S.getState();
+        var count = (state.products || []).filter(function (p) { return p.categoryId === catId; }).length;
+        if (!confirm('ही श्रेणी हटवायची का?' + (count ? ' यातील ' + count + ' उत्पादने "इतर उत्पादने" मध्ये हलवली जातील.' : ''))) return;
+        var res = S.deleteCategory(catId, 'cat_other');
+        if (res.ok) { showToast('श्रेणी हटवली.'); renderApp(); }
+        else showToast('त्रुटी: ' + res.error, 'error');
+      };
+
+      /* ================= 5. INVENTORY ================= */
+      function renderInventory(state) {
+        var products = state.products || [];
+        var lowList = products.filter(function (p) { var s = Number(p.stock) || 0; return s > 0 && s <= getLowStockThreshold(state, p); });
+        var outList = products.filter(function (p) { return (Number(p.stock) || 0) === 0; });
+        var totalUnits = products.reduce(function (s, p) { return s + (Number(p.stock) || 0); }, 0);
+
+        var shown = products.filter(function (p) {
+          var s = Number(p.stock) || 0;
+          var t = getLowStockThreshold(state, p);
+          if (uiFilters.inventoryFilter === 'low') return s > 0 && s <= t;
+          if (uiFilters.inventoryFilter === 'out') return s === 0;
+          return true;
+        });
+
+        var invRows = shown.map(function (p) {
+          var s = Number(p.stock) || 0;
+          var t = getLowStockThreshold(state, p);
+          var cls = s === 0 ? 'b-red' : (s <= t ? 'b-amber' : 'b-green');
+          return '<tr>' +
+            '<td><div class="fw-700">' + esc(p.nameMr) + '</div><div class="muted">' + esc(p.sku) + '</div></td>' +
+            '<td><span class="badge ' + cls + '">' + s + '</span></td>' +
+            '<td class="muted">' + t + '</td>' +
+            '<td><div style="display:flex;gap:6px;align-items:center;">' +
+              '<button type="button" class="btn ghost sm" onclick="quickDeltaStock(\'' + esc(p.id) + '\', -1)">-1</button>' +
+              '<button type="button" class="btn ghost sm" onclick="quickDeltaStock(\'' + esc(p.id) + '\', 5)">+5</button>' +
+              '<button type="button" class="btn secondary sm" onclick="openStockModal(\'' + esc(p.id) + '\')">Edit</button>' +
+            '</div></td>' +
+            '</tr>';
+        }).join('');
+
+        var histRows = (state.stockHistory || []).slice(0, 25).map(function (h) {
+          var deltaCls = h.delta >= 0 ? 'b-green' : 'b-red';
+          var deltaTxt = (h.delta >= 0 ? '+' : '') + h.delta;
+          return '<tr>' +
+            '<td class="muted">' + formatDateTime(h.createdAt) + '</td>' +
+            '<td><div class="fw-700">' + esc(h.productName) + '</div><div class="muted">' + esc(h.sku) + '</div></td>' +
+            '<td><span class="badge ' + deltaCls + '">' + deltaTxt + '</span></td>' +
+            '<td>' + h.oldStock + ' → <b>' + h.newStock + '</b></td>' +
+            '<td>' + esc(h.reason) + '</td>' +
+            '<td class="muted">' + esc(h.actor) + '</td>' +
+            '</tr>';
+        }).join('');
+
+        return '<div class="kpi-grid">' +
+          '<div class="kpi-card"><div><div class="kpi-label">एकूण स्टॉक युनिट्स</div><div class="kpi-val">' + totalUnits + '</div></div><div class="kpi-icon" style="background:var(--primary-soft);color:var(--primary);"><i class="fas fa-cubes"></i></div></div>' +
+          '<div class="kpi-card"><div><div class="kpi-label">कमी स्टॉक (Low Stock)</div><div class="kpi-val" style="color:var(--warn);">' + lowList.length + '</div></div><div class="kpi-icon" style="background:var(--warn-soft);color:var(--warn);"><i class="fas fa-exclamation"></i></div></div>' +
+          '<div class="kpi-card"><div><div class="kpi-label">स्टॉक संपला (Out of Stock)</div><div class="kpi-val" style="color:var(--danger);">' + outList.length + '</div></div><div class="kpi-icon" style="background:var(--danger-soft);color:var(--danger);"><i class="fas fa-times-circle"></i></div></div>' +
+          '</div>' +
+          '<div class="panel">' +
+            '<div class="panel-head"><h2><i class="fas fa-warehouse"></i> स्टॉक नियंत्रण</h2></div>' +
+            '<div class="pill-tabs">' +
+              '<button type="button" class="pill-tab ' + (uiFilters.inventoryFilter === 'all' ? 'active' : '') + '" onclick="setInvFilter(\'all\')">सर्व (' + products.length + ')</button>' +
+              '<button type="button" class="pill-tab ' + (uiFilters.inventoryFilter === 'low' ? 'active' : '') + '" onclick="setInvFilter(\'low\')">Low Stock (' + lowList.length + ')</button>' +
+              '<button type="button" class="pill-tab ' + (uiFilters.inventoryFilter === 'out' ? 'active' : '') + '" onclick="setInvFilter(\'out\')">Out of Stock (' + outList.length + ')</button>' +
+            '</div>' +
+            '<div class="table-wrap"><table><thead><tr><th>उत्पादन</th><th>सध्याचा स्टॉक</th><th>अलर्ट सीमा</th><th>त्वरित बदल</th></tr></thead><tbody>' + invRows + '</tbody></table></div>' +
+          '</div>' +
+          '<div class="panel">' +
+            '<div class="panel-head"><h3><i class="fas fa-history"></i> स्टॉक हालचालींची नोंद (Stock History)</h3></div>' +
+            '<div class="table-wrap"><table><thead><tr><th>वेळ</th><th>उत्पादन</th><th>बदल</th><th>जुना → नवीन</th><th>कारण</th><th>कोणी केले</th></tr></thead><tbody>' + histRows + '</tbody></table></div>' +
+          '</div>';
+      }
+
+      window.setInvFilter = function (f) { uiFilters.inventoryFilter = f; renderApp(); };
+
+      window.quickDeltaStock = function (prodId, delta) {
+        var state = S.getState();
+        var p = state.products.find(function (x) { return x.id === prodId; });
+        if (!p) return;
+        var next = Math.max(0, (Number(p.stock) || 0) + delta);
+        var res = S.adjustStock(prodId, next, delta > 0 ? 'Quick Restock' : 'Quick Adjustment');
+        if (res.ok) { showToast(p.nameMr + ' स्टॉक: ' + next); renderApp(); }
+      };
+
+      window.openStockModal = function (prodId) {
+        var state = S.getState();
+        var p = state.products.find(function (x) { return x.id === prodId; });
+        if (!p) return;
+        var body = '<form id="stkForm" onsubmit="return handleSaveStock(event)">' +
+          '<input type="hidden" id="sfProdId" value="' + esc(p.id) + '">' +
+          '<p><b>' + esc(p.nameMr) + '</b> (' + esc(p.sku) + ') — सध्याचा स्टॉक: <b>' + (p.stock || 0) + '</b></p>' +
+          '<div class="form-group"><label>नवीन स्टॉक संख्या *</label><input id="sfNewStock" class="control" type="number" min="0" value="' + (p.stock || 0) + '" required></div>' +
+          '<div class="form-group"><label>कारण (Reason)</label><input id="sfReason" class="control" value="Fresh Farm Harvest Restock" placeholder="उदा. नवीन माल आला"></div>' +
+          '</form>';
+        var foot = '<button type="button" class="btn ghost" onclick="closeModal()">रद्द करा</button><button type="submit" form="stkForm" class="btn">स्टॉक अपडेट करा</button>';
+        openModal('स्टॉक अपडेट करा', body, foot);
+      };
+
+      window.handleSaveStock = function (e) {
+        e.preventDefault();
+        var res = S.adjustStock(
+          document.getElementById('sfProdId').value,
+          document.getElementById('sfNewStock').value,
+          document.getElementById('sfReason').value.trim()
+        );
+        if (res.ok) { closeModal(); showToast('स्टॉक अपडेट झाला!'); renderApp(); }
+        else showToast('त्रुटी: ' + res.error, 'error');
+        return false;
+      };
+
+      /* ================= 6. COUPONS & OFFERS ================= */
+      function renderCoupons(state) {
+        var catOpts = (state.categories || []).map(function (c) {
+          return '<option value="' + esc(c.id) + '">' + esc(c.nameMr) + '</option>';
+        }).join('');
+        var prodOpts = (state.products || []).map(function (p) {
+          return '<option value="' + esc(p.id) + '">' + esc(p.nameMr) + ' (' + esc(p.sku) + ')</option>';
+        }).join('');
+
+        var couponRows = (state.coupons || []).map(function (c) {
+          var v = S.isCouponCurrentlyValid(c);
+          var badge = v.valid ? '<span class="badge b-green">Valid</span>' :
+                      v.reason === 'EXPIRED' ? '<span class="badge b-red">Expired</span>' :
+                      v.reason === 'NOT_STARTED' ? '<span class="badge b-blue">Scheduled</span>' :
+                      '<span class="badge b-gray">Inactive</span>';
+          var valTxt = c.discountType === 'percent' ? (c.value + '% (Max ₹' + (c.maxDiscount || '∞') + ')') : ('₹' + c.value + ' Flat');
+          return '<tr>' +
+            '<td><span class="badge b-blue" style="font-size:13px;">' + esc(c.code) + '</span><div class="muted">' + esc(c.titleMr) + '</div></td>' +
+            '<td class="fw-700">' + esc(valTxt) + '<div class="muted">किमान ऑर्डर: ₹' + (c.minOrder || 0) + '</div></td>' +
+            '<td class="muted">' + esc(c.startDate) + ' ते ' + esc(c.endDate) + '</td>' +
+            '<td><b>' + (c.usageCount || 0) + '</b> वेळा</td>' +
+            '<td>' + badge + '</td>' +
+            '<td><div style="display:flex;gap:6px;"><button type="button" class="btn secondary sm" onclick="openCouponModal(\'' + esc(c.id) + '\')"><i class="fas fa-edit"></i></button><button type="button" class="btn danger sm" onclick="confirmDeleteCoupon(\'' + esc(c.id) + '\')"><i class="fas fa-trash"></i></button></div></td>' +
+            '</tr>';
+        }).join('') || '<tr><td colspan="6" class="muted">अजून एकही कूपन नाही.</td></tr>';
+
+        return '' +
+          '<div class="panel">' +
+            '<div class="panel-head"><h3><i class="fas fa-percentage"></i> बल्क सवलत ऑफर (Bulk Discount Tool)</h3></div>' +
+            '<div class="grid-3">' +
+              '<div class="form-group"><label>सूट लागू करण्याचे क्षेत्र</label><select id="bulkScope" class="control" onchange="toggleBulkTarget()"><option value="all">सर्व उत्पादने (All Products)</option><option value="category">विशिष्ट श्रेणी (Category)</option><option value="product">विशिष्ट उत्पादन (Product)</option></select></div>' +
+              '<div class="form-group hidden" id="bulkCatWrap"><label>श्रेणी निवडा</label><select id="bulkCatId" class="control">' + catOpts + '</select></div>' +
+              '<div class="form-group hidden" id="bulkProdWrap"><label>उत्पादन निवडा</label><select id="bulkProdId" class="control">' + prodOpts + '</select></div>' +
+              '<div class="form-group"><label>सूट टक्केवारी (0-90%)</label><input id="bulkPct" class="control" type="number" min="0" max="90" value="10"></div>' +
+            '</div>' +
+            '<div style="display:flex;gap:10px;flex-wrap:wrap;"><button type="button" class="btn" onclick="applyBulkDiscount()"><i class="fas fa-bolt"></i> सूट लागू करा</button><button type="button" class="btn ghost" onclick="applyBulkDiscount(0)">सर्व सूट काढून टाका (0%)</button></div>' +
+          '</div>' +
+          '<div class="panel">' +
+            '<div class="panel-head"><h2><i class="fas fa-ticket-alt"></i> सवलत कूपन्स (Coupons)</h2><button type="button" class="btn sm" onclick="openCouponModal()"><i class="fas fa-plus"></i> नवीन कूपन</button></div>' +
+            '<div class="table-wrap"><table><thead><tr><th>कोड</th><th>सवलत</th><th>कालावधी</th><th>वापर</th><th>स्थिती</th><th>क्रिया</th></tr></thead><tbody>' + couponRows + '</tbody></table></div>' +
+          '</div>';
+      }
+
+      window.toggleBulkTarget = function () {
+        var sc = document.getElementById('bulkScope').value;
+        document.getElementById('bulkCatWrap').classList.toggle('hidden', sc !== 'category');
+        document.getElementById('bulkProdWrap').classList.toggle('hidden', sc !== 'product');
+      };
+
+      window.applyBulkDiscount = function (overridePct) {
+        var scope = overridePct === 0 ? 'all' : document.getElementById('bulkScope').value;
+        var targetId = scope === 'category' ? document.getElementById('bulkCatId').value : (scope === 'product' ? document.getElementById('bulkProdId').value : '');
+        var pct = overridePct != null ? overridePct : Number(document.getElementById('bulkPct').value);
+        var res = S.applyDiscountOffer(scope, targetId, pct);
+        if (res.ok) { showToast(res.updatedCount + ' उत्पादनांवर ' + pct + '% सूट लागू झाली!'); renderApp(); }
+        else showToast('त्रुटी: ' + res.error, 'error');
+      };
+
+      window.openCouponModal = function (cpnId) {
+        var state = S.getState();
+        var c = cpnId ? state.coupons.find(function (x) { return x.id === cpnId; }) : null;
+        var body = '<form id="cpnForm" onsubmit="return handleSaveCoupon(event)">' +
+          '<input type="hidden" id="cpId" value="' + esc(c ? c.id : '') + '">' +
+          '<div class="grid-2">' +
+            '<div class="form-group"><label>कूपन कोड *</label><input id="cpCode" class="control" required style="text-transform:uppercase;" value="' + esc(c ? c.code : '') + '" placeholder="उदा. DIWALI15"></div>' +
+            '<div class="form-group"><label>शीर्षक (मराठी)</label><input id="cpTitle" class="control" value="' + esc(c ? c.titleMr : '') + '" placeholder="उदा. दिवाळी खास सूट"></div>' +
+          '</div>' +
+          '<div class="grid-3">' +
+            '<div class="form-group"><label>प्रकार</label><select id="cpType" class="control"><option value="percent"' + (!c || c.discountType === 'percent' ? ' selected' : '') + '>Percentage (%)</option><option value="flat"' + (c && c.discountType === 'flat' ? ' selected' : '') + '>Flat Amount (₹)</option></select></div>' +
+            '<div class="form-group"><label>मूल्य (Value) *</label><input id="cpVal" class="control" type="number" min="1" required value="' + (c ? c.value : 10) + '"></div>' +
+            '<div class="form-group"><label>कमाल सवलत (Max ₹)</label><input id="cpMax" class="control" type="number" min="0" value="' + (c ? (c.maxDiscount || 0) : 200) + '"></div>' +
+          '</div>' +
+          '<div class="grid-3">' +
+            '<div class="form-group"><label>किमान ऑर्डर (Min ₹)</label><input id="cpMin" class="control" type="number" min="0" value="' + (c ? (c.minOrder || 0) : 200) + '"></div>' +
+            '<div class="form-group"><label>सुरू तारीख</label><input id="cpStart" class="control" type="date" value="' + esc(c ? c.startDate : S.formatDateYmd()) + '"></div>' +
+            '<div class="form-group"><label>शेवट तारीख</label><input id="cpEnd" class="control" type="date" value="' + esc(c ? c.endDate : '2027-12-31') + '"></div>' +
+          '</div>' +
+          '<div class="form-group"><label>वर्णन</label><input id="cpDesc" class="control" value="' + esc(c ? c.description : '') + '"></div>' +
+          '<label style="display:flex;align-items:center;gap:8px;font-weight:700;"><input type="checkbox" id="cpActive"' + (!c || c.active !== false ? ' checked' : '') + '> कूपन सक्रिय ठेवा (Active)</label>' +
+          '</form>';
+        var foot = '<button type="button" class="btn ghost" onclick="closeModal()">रद्द करा</button><button type="submit" form="cpnForm" class="btn">कूपन सेव्ह करा</button>';
+        openModal(c ? 'कूपन संपादित करा' : 'नवीन कूपन तयार करा', body, foot);
+      };
+
+      window.handleSaveCoupon = function (e) {
+        e.preventDefault();
+        var res = S.saveCoupon({
+          id: document.getElementById('cpId').value || undefined,
+          code: document.getElementById('cpCode').value.trim().toUpperCase(),
+          titleMr: document.getElementById('cpTitle').value.trim(),
+          discountType: document.getElementById('cpType').value,
+          value: document.getElementById('cpVal').value,
+          maxDiscount: document.getElementById('cpMax').value,
+          minOrder: document.getElementById('cpMin').value,
+          startDate: document.getElementById('cpStart').value,
+          endDate: document.getElementById('cpEnd').value,
+          description: document.getElementById('cpDesc').value.trim(),
+          active: document.getElementById('cpActive').checked
+        });
+        if (res.ok) { closeModal(); showToast('कूपन सेव्ह झाले!'); renderApp(); }
+        else showToast('त्रुटी: ' + res.error, 'error');
+        return false;
+      };
+
+      window.confirmDeleteCoupon = function (cpnId) {
+        if (!confirm('हे कूपन हटवायचे का?')) return;
+        var res = S.deleteCoupon(cpnId);
+        if (res.ok) { showToast('कूपन हटवले.'); renderApp(); }
+      };
+
+      /* ================= 7. CUSTOMERS ================= */
+      function renderCustomers(state) {
+        var orders = state.orders || [];
+        var q = uiFilters.customerSearch.toLowerCase();
+        var list = (state.customers || []).filter(function (c) {
+          return !q || [c.name, c.phone, c.email, c.address].join(' ').toLowerCase().indexOf(q) !== -1;
+        });
+
+        var rows = list.map(function (c) {
+          var cOrders = orders.filter(function (o) { return o.customerId === c.id || (c.phone && o.customerPhone === c.phone); });
+          var spent = cOrders.filter(function (o) { return o.orderStatus !== 'Cancelled'; }).reduce(function (s, o) { return s + (Number(o.totalAmount) || 0); }, 0);
+          return '<tr>' +
+            '<td><div class="fw-700">' + esc(c.name) + '</div><div class="muted">' + esc(c.email || '-') + '</div></td>' +
+            '<td class="fw-700">' + esc(c.phone) + '</td>' +
+            '<td style="max-width:260px;"><div class="muted">' + esc(c.address || '-') + '</div></td>' +
+            '<td><span class="badge b-blue">' + cOrders.length + ' ऑर्डर्स</span></td>' +
+            '<td class="fw-700">' + formatCurrency(spent) + '</td>' +
+            '<td class="muted">' + formatDate(c.createdAt) + '</td>' +
+            '</tr>';
+        }).join('') || '<tr><td colspan="6" class="muted" style="text-align:center;padding:24px;">कोणताही ग्राहक सापडला नाही.</td></tr>';
+
+        return '<div class="panel">' +
+          '<div class="panel-head"><h2><i class="fas fa-users"></i> ग्राहक यादी (' + list.length + ')</h2></div>' +
+          '<div class="toolbar"><div class="search-box"><i class="fas fa-search"></i><input id="custSearchInput" class="control" type="text" value="' + esc(uiFilters.customerSearch) + '" placeholder="ग्राहकाचे नाव, मोबाईल किंवा पत्ता शोधा..." oninput="setCustSearch(this.value)"></div></div>' +
+          '<div class="table-wrap"><table><thead><tr><th>ग्राहक</th><th>मोबाईल</th><th>पत्ता</th><th>ऑर्डर्स</th><th>एकूण खरेदी</th><th>नोंदणी</th></tr></thead><tbody>' + rows + '</tbody></table></div>' +
+          '</div>';
+      }
+      window.setCustSearch = function (val) { uiFilters.customerSearch = val; renderApp(); };
+
+      /* ================= 8. WEBSITE CONTENT (CMS) ================= */
+      var cmsBanners = [];
+      function renderSiteContent(state) {
+        var sc = state.siteContent || {};
+        var bi = sc.basicInfo || {};
+        var po = sc.promoOffer || {};
+        var fs = sc.featuredSection || {};
+        var ab = sc.about || {};
+        var ct = sc.contact || {};
+        var py = sc.payment || { upiPhone: '9552694772', upiId: '', upiName: 'Gavathi Shetmal', codEnabled: true, upiEnabled: true, onlineEnabled: true };
+        cmsBanners = (sc.banners || []).map(function (b) { return Object.assign({}, b); });
+
+        var bannerHtml = cmsBanners.map(function (b, idx) {
+          return '<div class="banner-row">' +
+            '<img src="' + esc(b.image) + '" alt="" onerror="this.style.opacity=0.2">' +
+            '<div style="flex:1;min-width:220px;">' +
+              '<input class="control" style="margin-bottom:6px;" value="' + esc(b.title || '') + '" placeholder="बॅनर शीर्षक" onchange="updateBannerField(' + idx + ',\'title\',this.value)">' +
+              '<input class="control" value="' + esc(b.image || '') + '" placeholder="बॅनर फोटो URL" onchange="updateBannerField(' + idx + ',\'image\',this.value)">' +
+            '</div>' +
+            '<label style="display:flex;align-items:center;gap:6px;font-weight:700;"><input type="checkbox"' + (b.active !== false ? ' checked' : '') + ' onchange="updateBannerField(' + idx + ',\'active\',this.checked)"> Active</label>' +
+            '<button type="button" class="btn danger sm" onclick="removeBanner(' + idx + ')"><i class="fas fa-trash"></i></button>' +
+            '</div>';
+        }).join('');
+
+        return '<form onsubmit="return saveSiteCms(event)">' +
+          '<div class="panel">' +
+            '<div class="panel-head"><h3><i class="fas fa-store"></i> मुख्य व्यवसाय माहिती</h3><button type="submit" class="btn sm"><i class="fas fa-save"></i> सर्व बदल सेव्ह करा</button></div>' +
+            '<div class="grid-3">' +
+              '<div class="form-group"><label>व्यवसायाचे नाव (मराठी)</label><input id="cmsBizMr" class="control" value="' + esc(bi.businessName || '') + '"></div>' +
+              '<div class="form-group"><label>Business Name (English)</label><input id="cmsBizEn" class="control" value="' + esc(bi.englishName || '') + '"></div>' +
+              '<div class="form-group"><label>टॅगलाइन (Slogan)</label><input id="cmsSlogan" class="control" value="' + esc(bi.slogan || '') + '"></div>' +
+            '</div>' +
+            '<div class="grid-2">' +
+              '<div class="form-group"><label>WhatsApp नंबर</label><input id="cmsWa" class="control" value="' + esc(bi.whatsappNo || '') + '"></div>' +
+              '<div class="form-group"><label>लोगो फोटो URL</label><input id="cmsLogo" class="control" value="' + esc(bi.logo || '') + '"></div>' +
+            '</div>' +
+          '</div>' +
+
+          '<div class="panel">' +
+            '<div class="panel-head"><h3><i class="fas fa-images"></i> स्लायडर बॅनर्स (Homepage Banners)</h3><button type="button" class="btn secondary sm" onclick="addBannerRow()">+ नवीन बॅनर</button></div>' +
+            '<div id="cmsBannerList">' + (bannerHtml || '<p class="muted">एकही बॅनर नाही.</p>') + '</div>' +
+          '</div>' +
+
+          '<div class="panel">' +
+            '<div class="panel-head"><h3><i class="fas fa-bullhorn"></i> प्रोमो पट्टी आणि ऑफर पॉपअप</h3></div>' +
+            '<label style="display:flex;align-items:center;gap:8px;font-weight:700;margin-bottom:12px;"><input type="checkbox" id="cmsPromoActive"' + (po.active ? ' checked' : '') + '> वेबसाइटवर प्रोमो पट्टी व ऑफर पॉपअप दाखवा</label>' +
+            '<div class="form-group"><label>टॉप प्रोमो पट्टी मजकूर (Announcement Bar)</label><input id="cmsPromoBar" class="control" value="' + esc(po.bannerText || '') + '"></div>' +
+            '<div class="grid-2">' +
+              '<div class="form-group"><label>पॉपअप शीर्षक</label><input id="cmsPopTitle" class="control" value="' + esc(po.popupTitle || '') + '"></div>' +
+              '<div class="form-group"><label>खास उत्पादने विभाग शीर्षक</label><input id="cmsFeatTitle" class="control" value="' + esc(fs.titleMr || 'खास निवडक उत्पादने') + '"></div>' +
+            '</div>' +
+            '<div class="form-group"><label>पॉपअप संदेश</label><textarea id="cmsPopMsg" class="control">' + esc(po.popupMessage || '') + '</textarea></div>' +
+            '<label style="display:flex;align-items:center;gap:8px;font-weight:700;"><input type="checkbox" id="cmsFeatEnabled"' + (fs.enabled !== false ? ' checked' : '') + '> मुख्य पानावर "खास निवडक उत्पादने" विभाग दाखवा</label>' +
+          '</div>' +
+
+          '<div class="panel">' +
+            '<div class="panel-head"><h3><i class="fas fa-wallet"></i> पेमेंट सेटिंग्ज (Payment Options &amp; UPI)</h3></div>' +
+            '<div class="grid-3">' +
+              '<div class="form-group"><label>UPI / GPay / PhonePe मोबाईल नंबर</label><input id="cmsUpiPhone" class="control" value="' + esc(py.upiPhone || '9552694772') + '" placeholder="9552694772"></div>' +
+              '<div class="form-group"><label>UPI ID (ऐच्छिक - App Link साठी)</label><input id="cmsUpiId" class="control" value="' + esc(py.upiId || '') + '" placeholder="name@okicici"></div>' +
+              '<div class="form-group"><label>Account / Business Name</label><input id="cmsUpiName" class="control" value="' + esc(py.upiName || 'Gavathi Shetmal') + '"></div>' +
+            '</div>' +
+            '<div style="display:flex;gap:18px;flex-wrap:wrap;margin-top:6px;">' +
+              '<label style="display:flex;align-items:center;gap:7px;font-weight:700;"><input type="checkbox" id="cmsCodOn"' + (py.codEnabled !== false ? ' checked' : '') + '> Cash on Delivery (COD)</label>' +
+              '<label style="display:flex;align-items:center;gap:7px;font-weight:700;"><input type="checkbox" id="cmsUpiOn"' + (py.upiEnabled !== false ? ' checked' : '') + '> UPI / GPay / PhonePe / Paytm</label>' +
+              '<label style="display:flex;align-items:center;gap:7px;font-weight:700;"><input type="checkbox" id="cmsOnlineOn"' + (py.onlineEnabled !== false ? ' checked' : '') + '> Online Gateway (Razorpay)</label>' +
+            '</div>' +
+          '</div>' +
+
+          '<div class="panel">' +
+            '<div class="panel-head"><h3><i class="fas fa-address-book"></i> आमच्याबद्दल व संपर्क माहिती</h3></div>' +
+            '<div class="form-group"><label>आमच्याबद्दल मजकूर (About Us)</label><textarea id="cmsAboutDesc" class="control">' + esc(ab.description || '') + '</textarea></div>' +
+            '<div class="grid-2">' +
+              '<div class="form-group"><label>संस्थापक / CEO नाव</label><input id="cmsOwner" class="control" value="' + esc(ab.ownerName || '') + '"></div>' +
+              '<div class="form-group"><label>पत्ता</label><input id="cmsAddr" class="control" value="' + esc(ct.address || '') + '"></div>' +
+            '</div>' +
+            '<div class="grid-2">' +
+              '<div class="form-group"><label>संपर्क फोन</label><input id="cmsPhone" class="control" value="' + esc(ct.phone || '') + '"></div>' +
+              '<div class="form-group"><label>ईमेल</label><input id="cmsEmail" class="control" value="' + esc(ct.email || '') + '"></div>' +
+            '</div>' +
+            '<div class="grid-3">' +
+              '<div class="form-group"><label>Facebook URL</label><input id="cmsFb" class="control" value="' + esc(ct.facebook || '') + '"></div>' +
+              '<div class="form-group"><label>Instagram URL</label><input id="cmsIg" class="control" value="' + esc(ct.instagram || '') + '"></div>' +
+              '<div class="form-group"><label>YouTube URL</label><input id="cmsYt" class="control" value="' + esc(ct.youtube || '') + '"></div>' +
+            '</div>' +
+            '<button type="submit" class="btn"><i class="fas fa-save"></i> वेबसाइट मजकूर सेव्ह करा</button>' +
+          '</div>' +
+        '</form>';
+      }
+
+      window.updateBannerField = function (idx, key, val) {
+        if (cmsBanners[idx]) cmsBanners[idx][key] = val;
+      };
+      window.addBannerRow = function () {
+        cmsBanners.push({ id: 'ban_' + Date.now(), image: '', title: 'नवीन बॅनर', active: true });
+        var cur = S.getState().siteContent || {};
+        cur.banners = cmsBanners;
+        S.updateSiteContent({ banners: cmsBanners });
+        renderApp();
+      };
+      window.removeBanner = function (idx) {
+        cmsBanners.splice(idx, 1);
+        S.updateSiteContent({ banners: cmsBanners });
+        renderApp();
+      };
+      window.saveSiteCms = function (e) {
+        e.preventDefault();
+        var res = S.updateSiteContent({
+          basicInfo: {
+            businessName: document.getElementById('cmsBizMr').value.trim(),
+            englishName: document.getElementById('cmsBizEn').value.trim(),
+            slogan: document.getElementById('cmsSlogan').value.trim(),
+            whatsappNo: document.getElementById('cmsWa').value.trim(),
+            logo: document.getElementById('cmsLogo').value.trim()
+          },
+          banners: cmsBanners,
+          promoOffer: {
+            active: document.getElementById('cmsPromoActive').checked,
+            bannerText: document.getElementById('cmsPromoBar').value.trim(),
+            popupTitle: document.getElementById('cmsPopTitle').value.trim(),
+            popupMessage: document.getElementById('cmsPopMsg').value.trim()
+          },
+          featuredSection: {
+            enabled: document.getElementById('cmsFeatEnabled').checked,
+            titleMr: document.getElementById('cmsFeatTitle').value.trim(),
+            titleEn: 'Featured Products'
+          },
+          about: {
+            description: document.getElementById('cmsAboutDesc').value.trim(),
+            ownerName: document.getElementById('cmsOwner').value.trim()
+          },
+          contact: {
+            address: document.getElementById('cmsAddr').value.trim(),
+            phone: document.getElementById('cmsPhone').value.trim(),
+            email: document.getElementById('cmsEmail').value.trim(),
+            facebook: document.getElementById('cmsFb').value.trim(),
+            instagram: document.getElementById('cmsIg').value.trim(),
+            youtube: document.getElementById('cmsYt').value.trim()
+          },
+          payment: {
+            upiPhone: document.getElementById('cmsUpiPhone').value.trim() || '9552694772',
+            upiId: document.getElementById('cmsUpiId').value.trim(),
+            upiName: document.getElementById('cmsUpiName').value.trim() || 'Gavathi Shetmal',
+            codEnabled: document.getElementById('cmsCodOn').checked,
+            upiEnabled: document.getElementById('cmsUpiOn').checked,
+            onlineEnabled: document.getElementById('cmsOnlineOn').checked
+          }
+        });
+        if (res.ok) { showToast('वेबसाइट मजकूर यशस्वीरित्या अपडेट झाला!'); renderApp(); }
+        else showToast('त्रुटी: ' + res.error, 'error');
+        return false;
+      };
+
+      /* ================= 9. SETTINGS & BACKUP ================= */
+      function renderSettings(state) {
+        var thr = (state.settings && state.settings.lowStockThreshold) || 5;
+        return '' +
+          '<div class="grid-2">' +
+            '<div class="panel">' +
+              '<div class="panel-head"><h3><i class="fas fa-sliders-h"></i> स्टोअर सेटिंग्ज</h3></div>' +
+              '<form onsubmit="return handleSaveSettings(event)">' +
+                '<div class="form-group"><label>Global Low Stock अलर्ट सीमा</label><input id="setLowThr" class="control" type="number" min="1" value="' + thr + '"></div>' +
+                '<button type="submit" class="btn"><i class="fas fa-save"></i> सेटिंग सेव्ह करा</button>' +
+              '</form>' +
+            '</div>' +
+            '<div class="panel">' +
+              '<div class="panel-head"><h3><i class="fas fa-key"></i> Admin पासवर्ड बदला</h3></div>' +
+              '<form onsubmit="return handleChangePassword(event)">' +
+                '<div class="form-group"><label>सध्याचा पासवर्ड *</label><input id="curPw" class="control" type="password" required></div>' +
+                '<div class="form-group"><label>नवीन पासवर्ड (किमान 6 अक्षरे) *</label><input id="newPw" class="control" type="password" minlength="6" required></div>' +
+                '<div class="form-group"><label>नवीन पासवर्ड पुन्हा टाका *</label><input id="confPw" class="control" type="password" minlength="6" required></div>' +
+                '<button type="submit" class="btn secondary"><i class="fas fa-lock"></i> पासवर्ड बदला</button>' +
+              '</form>' +
+            '</div>' +
+          '</div>' +
+          '<div class="panel">' +
+            '<div class="panel-head"><h3><i class="fas fa-database"></i> बॅकअप आणि रिस्टोअर (JSON Backup)</h3></div>' +
+            '<div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center;">' +
+              '<button type="button" class="btn" onclick="downloadBackup()"><i class="fas fa-download"></i> संपूर्ण बॅकअप डाउनलोड करा (.json)</button>' +
+              '<label class="btn secondary" style="cursor:pointer;"><i class="fas fa-upload"></i> बॅकअप रिस्टोअर करा<input type="file" accept=".json,application/json" style="display:none;" onchange="restoreBackup(this)"></label>' +
+              '<button type="button" class="btn danger" onclick="confirmResetStore()"><i class="fas fa-undo"></i> डिफॉल्ट डेटावर रीसेट करा</button>' +
+            '</div>' +
+            '<div class="demo-box" style="margin-top:16px;">सुरक्षा सूचना: हा static browser-based Admin Panel आहे (`localStorage` + salted SHA-256). उत्पादने, ऑर्डर्स व सेटिंग्ज एकाच ब्राउझरमध्ये `index.html` सोबत सिंक होतात.</div>' +
+          '</div>';
+      }
+
+      window.handleSaveSettings = function (e) {
+        e.preventDefault();
+        var thr = Math.max(1, parseInt(document.getElementById('setLowThr').value, 10) || 5);
+        var res = S.updateSettings({ lowStockThreshold: thr });
+        if (res.ok) { showToast('सेटिंग्ज सेव्ह झाल्या!'); renderApp(); }
+        return false;
+      };
+
+      window.handleChangePassword = function (e) {
+        e.preventDefault();
+        var cur = document.getElementById('curPw').value;
+        var nw = document.getElementById('newPw').value;
+        var cf = document.getElementById('confPw').value;
+        if (nw !== cf) { showToast('नवीन पासवर्ड जुळत नाहीत!', 'error'); return false; }
+        var res = S.changePassword(cur, nw);
+        if (res.ok) {
+          document.getElementById('curPw').value = '';
+          document.getElementById('newPw').value = '';
+          document.getElementById('confPw').value = '';
+          showToast('पासवर्ड सुरक्षितपणे बदलला गेला!');
+        } else {
+          showToast(res.error === 'WRONG_CURRENT_PASSWORD' ? 'सध्याचा पासवर्ड चुकीचा आहे.' : ('त्रुटी: ' + res.error), 'error');
+        }
+        return false;
+      };
+
+      window.downloadBackup = function () {
+        var blob = new Blob([S.exportBackupJson()], { type: 'application/json' });
+        var a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = 'gavathi-shetmal-backup-' + S.formatDateYmd() + '.json';
+        a.click();
+        URL.revokeObjectURL(a.href);
+        showToast('बॅकअप फाइल डाउनलोड झाली.');
+      };
+
+      window.restoreBackup = function (input) {
+        var f = input.files && input.files[0];
+        if (!f) return;
+        var r = new FileReader();
+        r.onload = function () {
+          var res = S.importBackupJson(r.result);
+          if (res.ok) { showToast('बॅकअप यशस्वीरित्या रिस्टोअर झाला!'); renderApp(); }
+          else showToast('अवैध बॅकअप फाइल: ' + res.error, 'error');
+          input.value = '';
+        };
+        r.readAsText(f);
+      };
+
+      window.confirmResetStore = function () {
+        if (!confirm('खात्री आहे का? सध्याची सर्व उत्पादने, ऑर्डर्स व बदल पुसून मूळ डिफॉल्ट डेटा परत येईल!')) return;
+        var res = S.resetToDefault();
+        if (res.ok) { showToast('स्टोअर डिफॉल्ट डेटावर रीसेट झाले.'); renderApp(); }
+      };
+
+      /* ================= INIT & LIVE SYNC ================= */
+      S.subscribe(function () {
+        if (S.isAuthenticated()) renderApp();
+      });
+
+      if (S.isAuthenticated()) {
+        enterApp();
+      }
+    })();
+  </script>
+</body>
+</html>

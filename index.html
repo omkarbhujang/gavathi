@@ -1,0 +1,2405 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1.0">
+ 
+ <title>गावठी शेतमाल | शेतातून थेट तुमच्या घरापर्यंत</title>
+ <meta name="description" content="आजरा, कोल्हापूर परिसरातील अस्सल गावठी शेतमाल, तांदूळ, कडधान्ये, मसाले आणि नैसर्गिक उत्पादने थेट तुमच्या घरापर्यंत.">
+ <meta name="keywords" content="गावठी शेतमाल, Gavathi Shetmal, Fresh Vegetables Mumbai, Ajara Ghansal Rice, Organic Products Kolhapur">
+ <meta name="theme-color" content="#28a745">
+
+ <link rel="icon" type="image/png" href="https://gavathishetmal.com/assets/img_670175.webp">
+ <link rel="apple-touch-icon" href="https://gavathishetmal.com/assets/img_670175.webp">
+ <meta property="og:title" content="गावठी शेतमाल">
+ <meta property="og:description" content="शेतातून थेट तुमच्या घरापर्यंत अस्सल गावठी शेतमाल.">
+ <meta property="og:type" content="website">
+ <meta property="og:image" content="https://gavathishetmal.com/assets/img_128735.webp">
+
+ <link rel="manifest" href="manifest.json">
+
+ <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+ <link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;700&amp;display=swap" rel="stylesheet">
+
+ <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+
+ <style>
+        :root {
+            --primary: #28a745;
+            --text-dark: #333;
+            --text-light: #666;
+            --card-bg: #ffffff;
+        }
+ 
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Mukta', sans-serif;}
+        body { background: #f0f2f5; color: var(--text-dark); line-height: 1.6; padding-bottom: 70px; overflow-x: hidden; }
+        a { text-decoration: none; color: inherit; scroll-behavior: smooth; }
+        .container { max-width: 1000px; margin: 0 auto; padding: 0 15px; }
+
+ 
+        .header { background: white; padding: 12px 0; position: sticky; top: 0; z-index: 500; box-shadow: 0 2px 10px rgba(0,0,0,0.08); border-bottom: 3px solid var(--primary); }
+        .header-content { display: flex; align-items: center; justify-content: space-between; padding: 0 15px; max-width: 1000px; margin: 0 auto; }
+        .header-left { display: flex; align-items: center; gap: 15px; }
+        .menu-btn { font-size: 24px; color: var(--primary); cursor: pointer; }
+        .brand { display: flex; align-items: center; gap: 10px; }
+        .brand img { width: 45px; height: 45px; border-radius: 50%; object-fit: cover; border: 2px solid var(--primary); }
+        .brand-text h1 { font-size: 18px; font-weight: 700; color: var(--primary); line-height: 1.1; }
+        .brand-text p { font-size: 12px; color: var(--text-light); margin-top:2px; }
+ 
+ 
+        .sidenav { height: 100%; width: 260px; position: fixed; z-index: 2000; top: 0; left: -260px; background-color: white; transition: 0.3s; box-shadow: 2px 0 15px rgba(0,0,0,0.2); padding-top: 20px; }
+        .sidenav .closebtn { position: absolute; top: 10px; right: 15px; font-size: 28px; color: #666; cursor: pointer; }
+        .sidenav-logo { text-align: center; padding-bottom: 15px; border-bottom: 1px solid #eee; margin-bottom: 10px; }
+        .sidenav-logo img { width: 70px; height: 70px; border-radius: 50%; border: 2px solid var(--primary); }
+        .sidenav a { padding: 12px 20px; text-decoration: none; font-size: 16px; color: #333; display: block; font-weight: 600; border-bottom: 1px solid #f5f5f5;}
+        .sidenav a i { width: 25px; color: var(--primary); }
+        #menuOverlay { position: fixed; display: none; width: 100%; height: 100%; top: 0; left: 0; background-color: rgba(0,0,0,0.6); z-index: 1500; cursor: pointer; }
+ 
+ 
+        .custom-pages-nav { display: flex; gap: 10px; overflow-x: auto; padding: 12px 0; scrollbar-width: none; margin-bottom: 5px;}
+        .custom-pages-nav::-webkit-scrollbar { display: none; }
+        .page-chip { background: white; color: var(--primary); border: 1px solid var(--primary); padding: 6px 15px; border-radius: 20px; font-size: 13px; font-weight: 600; white-space: nowrap; box-shadow: 0 2px 5px rgba(0,0,0,0.05); transition: 0.2s;}
+        .page-chip:hover { background: var(--primary); color: white; }
+
+ 
+        .search-container { position: relative; margin: 15px 0; }
+        .search-input { width: 100%; padding: 12px 15px 12px 40px; border: 1px solid #ddd; border-radius: 8px; font-size: 15px; box-sizing: border-box; box-shadow: 0 2px 5px rgba(0,0,0,0.02); }
+        .search-input:focus { outline: none; border-color: var(--primary); box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
+        .search-icon { position: absolute; left: 15px; top: 14px; color: #888; font-size: 16px; }
+
+ 
+        .section-card { background: var(--card-bg); border-radius: 12px; padding: 20px; margin-bottom: 20px; box-shadow: 0 2px 8px rgba(0,0,0,0.05); }
+        .section-title { font-size: 18px; font-weight: 700; margin-bottom: 15px; display: flex; align-items: center; gap: 10px; color: #222; border-bottom: 2px solid #f0f2f5; padding-bottom: 8px;}
+        .section-title i { color: var(--primary); }
+
+ 
+        .slider-container { width: 100%; margin: 15px auto; overflow: hidden; position: relative; border-radius: 12px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); background: white; }
+        .slides { display: flex; transition: transform 0.5s ease-in-out; width: 100%; }
+        .slide { min-width: 100%; flex-shrink: 0; }
+        .slide img { width: 100%; height: 200px; object-fit: cover; display: block; }
+        @media(min-width: 768px) { .slide img { height: 350px; } }
+
+ 
+        .features-row { display: flex; gap: 15px; overflow-x: auto; padding: 10px 0; margin-bottom: 20px; scrollbar-width: none; }
+        .features-row::-webkit-scrollbar { display: none; }
+        .feature-card { background: white; padding: 10px 15px; border-radius: 50px; display: flex; align-items: center; gap: 8px; white-space: nowrap; font-size: 14px; font-weight: 600; color: var(--primary); box-shadow: 0 2px 5px rgba(0,0,0,0.05); border: 1px solid #eee; }
+
+ 
+        .category-title { background: var(--primary); color: white; display: inline-block; padding: 5px 15px; border-radius: 8px 8px 0 0; font-size: 16px; margin-top: 10px; font-weight: bold; }
+        .products-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; background: white; padding: 15px; border-radius: 0 8px 8px 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.05); margin-bottom: 20px;}
+        @media(min-width: 768px) { .products-grid { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); } }
+        .product-card { border: 1px solid #eee; border-radius: 10px; overflow: hidden; background: #fff; display: flex; flex-direction: column; transition: 0.3s; }
+        .product-card:hover { box-shadow: 0 5px 15px rgba(0,0,0,0.1); }
+        .product-img { width: 100%; height: 140px; object-fit: cover; background: #f8f9fa; border-bottom: 1px solid #eee;}
+        .product-info { padding: 10px; flex: 1; display: flex; flex-direction: column; }
+        .product-name { font-size: 14px; font-weight: 700; color: #222; margin-bottom: 5px; }
+        .product-price { font-size: 15px; font-weight: 700; color: var(--primary); margin-bottom: 5px; }
+        .product-desc { font-size: 11px; color: var(--text-light); margin-bottom: 10px; flex: 1; }
+
+ 
+        .btn-add-to-cart { background: var(--primary); color: white; text-align: center; padding: 8px; border-radius: 6px; font-size: 13px; font-weight: 600; cursor: pointer; border: none; width: 100%; display: flex; align-items: center; justify-content: center; gap: 6px; transition: 0.2s;}
+        .btn-add-to-cart:hover { opacity: 0.9; }
+        .btn-submit { background: var(--primary); color: white; border: none; padding: 12px; width: 100%; border-radius: 6px; font-size: 16px; font-weight: bold; cursor: pointer; display: flex; justify-content: center; align-items: center; gap: 8px;}
+        .btn-submit:disabled { background: #ccc; cursor: not-allowed; }
+
+ 
+        .form-group { margin-bottom: 12px; }
+        .form-group label { display: block; font-size: 13px; margin-bottom: 5px; font-weight: 600; color: #444; }
+        .form-control { width: 100%; padding: 12px; border: 1px solid #ccc; border-radius: 6px; font-size: 14px; background: #fafafa; box-sizing: border-box; font-family: inherit;}
+        .form-control:focus { outline: none; border-color: var(--primary); background: white;}
+
+ 
+        details { background: #f8f9fa; margin-bottom: 10px; border-radius: 8px; border: 1px solid #eee; overflow: hidden; }
+        summary { padding: 15px; font-size: 15px; font-weight: 600; cursor: pointer; outline: none; list-style: none; display: flex; justify-content: space-between; align-items: center; }
+        summary::-webkit-details-marker { display: none; }
+        summary:after { content: '\f107'; font-family: "Font Awesome 6 Free"; font-weight: 900; transition: transform 0.3s; color: #888;}
+        details[open] summary:after { transform: rotate(180deg); color: var(--primary); }
+        details[open] summary { border-bottom: 1px solid #eee; color: var(--primary); }
+        .faq-content { padding: 15px; color: #555; font-size: 14px; background: white; line-height: 1.6; white-space: pre-wrap; }
+
+ 
+        .contact-item { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 15px; font-size: 15px; }
+        .contact-item i { color: var(--primary); font-size: 18px; margin-top: 3px; width: 20px; text-align: center;}
+        .social-links { display: flex; gap: 15px; margin-top: 20px; border-top: 1px solid #eee; padding-top: 15px;}
+        .social-links a { width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-size: 18px; }
+
+ 
+        .popup-modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.7); z-index: 3000; align-items: center; justify-content: center; padding: 15px;}
+        .popup-content { background: white; width: 100%; max-width: 350px; border-radius: 12px; text-align: center; position: relative; animation: popIn 0.3s ease-out;}
+        @keyframes popIn { from { transform: scale(0.8); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+        .popup-header { background: #d35400; color: white; padding: 20px 15px; font-size: 20px; font-weight: bold; border-radius: 12px 12px 0 0;}
+        .popup-body { padding: 25px 20px; font-size: 15px; color: #444; }
+        .popup-close { position: absolute; top: -10px; right: -10px; background: white; color: red; width: 30px; height: 30px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 18px; cursor: pointer; box-shadow: 0 2px 5px rgba(0,0,0,0.3); border: 1px solid #eee;}
+
+ 
+        .install-banner { position: fixed; bottom: 0; left: 0; width: 100%; background: #fff; padding: 12px 20px; display: none; align-items: center; justify-content: space-between; box-shadow: 0 -4px 15px rgba(0,0,0,0.1); z-index: 1000; border-top: 3px solid var(--primary); }
+        .install-btn { background: var(--primary); color: white; border: none; padding: 8px 15px; border-radius: 20px; font-size: 12px; font-weight: bold; cursor: pointer; }
+
+ 
+        #appInstallCard { background: linear-gradient(135deg, var(--primary) 0%, #1e7e34 100%); color: white; padding: 25px; border-radius: 15px; margin-top: 30px; text-align: center; box-shadow: 0 10px 20px rgba(0,0,0,0.15); display: block; }
+        .app-icon { width: 80px; height: 80px; border-radius: 18px; margin-bottom: 15px; background: white; padding: 5px; box-shadow: 0 4px 8px rgba(0,0,0,0.2); }
+        .app-features-list { text-align: left; display: inline-block; margin: 15px 0; font-size: 14px; }
+        .app-features-list div { margin-bottom: 5px; }
+        .app-features-list i { margin-right: 8px; color: #ffeb3b; }
+        .install-btn-large { background: #ffffff; color: var(--primary); border: none; padding: 12px 30px; border-radius: 30px; font-size: 16px; font-weight: 700; cursor: pointer; text-transform: uppercase; box-shadow: 0 4px 10px rgba(0,0,0,0.1); transition: 0.3s; }
+        .install-btn-large:hover { transform: scale(1.05); background: #f8f9fa; }
+
+ 
+        .floating-action { position: fixed; bottom: 20px; right: 20px; background: #25D366; color: white; width: 55px; height: 55px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 32px; box-shadow: 0 4px 10px rgba(37, 211, 102, 0.4); z-index: 900; }
+
+ 
+        .cart-item { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #eee; padding: 12px 0; font-size: 14px; }
+        .cart-item-details { flex: 1; }
+        .cart-item-name { font-weight: bold; color: #222; font-size: 15px; }
+        .cart-item-price { color: var(--primary); font-weight: bold; margin-top: 2px;}
+        .cart-item-qty-actions { display: flex; align-items: center; gap: 8px; margin-top: 6px; }
+        .qty-btn { background: #eee; border: none; width: 26px; height: 26px; border-radius: 4px; font-weight: bold; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 14px;}
+        .cart-item-remove { color: #dc3545; cursor: pointer; margin-left: 15px; font-size: 16px; padding: 5px;}
+ 
+/* ===== Gavathi Shetmal premium refresh (HTML + CSS + JavaScript) ===== */
+:root {
+  --primary:#287a3d; --primary-dark:#18552b; --primary-soft:#eaf4e9;
+  --accent:#d69b38; --ink:#20291f; --muted:#697467; --surface:#fff;
+  --page:#f6f7f1; --line:#e7ebdf; --shadow:0 12px 34px rgba(31,65,35,.09);
+}
+html { scroll-behavior:smooth; scroll-padding-top:100px; }
+body { background:var(--page); color:var(--ink); font-family:'Mukta',sans-serif; }
+.container { max-width:1180px; }
+.header { background:rgba(255,255,255,.96); backdrop-filter:blur(14px); border-bottom:1px solid #dce8d8; box-shadow:0 5px 24px rgba(25,55,28,.07); }
+.header-content { max-width:1180px; min-height:72px; }
+.brand img { width:48px;height:48px; }
+.brand-text h1 { color:var(--primary-dark);font-size:21px; }
+.menu-btn { width:42px;height:42px;display:grid;place-items:center;background:var(--primary-soft);border-radius:13px; }
+.section-card { border:1px solid var(--line); border-radius:18px; padding:clamp(17px,3vw,28px); box-shadow:var(--shadow); }
+.section-title { font-size:clamp(20px,2.4vw,25px); color:var(--primary-dark); border-bottom-color:var(--line); }
+.slider-container { border-radius:22px; margin-top:20px; box-shadow:0 18px 42px rgba(24,65,29,.14); }
+.slide { position:relative; }
+.slide img { height:clamp(230px,42vw,470px); object-fit:cover; }
+.slide:after { content:"";position:absolute;inset:35% 0 0;background:linear-gradient(transparent,rgba(12,30,14,.3));pointer-events:none; }
+.features-row { gap:12px; }
+.feature-card { border:1px solid #dfe9da; background:#fff; color:var(--primary-dark); padding:12px 18px; box-shadow:0 5px 16px rgba(30,70,35,.05); }
+.category-title { background:var(--primary-dark); border-radius:12px 12px 0 0; padding:9px 18px; }
+.products-grid { grid-template-columns:repeat(auto-fill,minmax(185px,1fr)); gap:16px; padding:17px; border:1px solid var(--line); border-radius:0 14px 14px 14px; }
+.product-card { border:1px solid #e8ece4; border-radius:15px; overflow:hidden; box-shadow:0 3px 14px rgba(31,65,35,.035); }
+.product-card:hover { transform:translateY(-4px); box-shadow:0 13px 28px rgba(31,65,35,.12); border-color:#c9ddc5; }
+.product-img { height:175px; background:#f1f4ec; transition:transform .35s; }
+.product-card:hover .product-img { transform:scale(1.025); }
+.product-info { padding:13px; }
+.product-name { font-size:16px; color:#273727; }
+.product-price { color:var(--primary-dark); font-size:16px; }
+.btn-add-to-cart,.btn-submit { background:linear-gradient(135deg,var(--primary),var(--primary-dark)); border-radius:9px; min-height:42px; }
+.btn-add-to-cart:hover,.btn-submit:hover { filter:brightness(1.07); transform:translateY(-1px); }
+.search-container { margin:18px 0 22px; }
+.search-input { min-height:50px; border:1px solid #dce5d8; border-radius:13px; padding-left:46px; background:#fff; }
+.search-input:focus { border-color:var(--primary); box-shadow:0 0 0 4px rgba(40,122,61,.10); }
+.page-chip { border-color:#cbdcc8; color:var(--primary-dark); padding:8px 17px; }
+.page-chip:hover,.page-chip.active { background:var(--primary-dark); color:#fff; }
+.form-control { border-radius:10px; border-color:#dce4d8; background:#fff; min-height:45px; }
+details { border-radius:12px; background:#fbfcf8; }
+summary { font-size:16px; }
+.faq-content { line-height:1.8; }
+.social-links a { transition:transform .2s; }
+.social-links a:hover { transform:translateY(-3px); }
+#appInstallCard { background:linear-gradient(135deg,#1e6634,#398b47); border-radius:20px; }
+.floating-action { bottom:24px; right:22px; width:58px;height:58px; box-shadow:0 8px 22px rgba(37,211,102,.3); }
+#cartSidebar { border-radius:20px 0 0 20px; }
+#cartSidebarOverlay { backdrop-filter:blur(3px); }
+#offerModal .popup-content { border-radius:18px; overflow:hidden; box-shadow:0 22px 60px rgba(0,0,0,.22); }
+#offerModal .popup-header { background:linear-gradient(135deg,#a84b13,#d8872e); }
+#gsBackTop { position:fixed;right:24px;bottom:94px;width:44px;height:44px;border:0;border-radius:50%;background:#fff;color:var(--primary-dark);box-shadow:0 5px 20px rgba(0,0,0,.14);z-index:850;display:none;cursor:pointer;font-size:18px; }
+#gsToast { position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#203b25;color:#fff;padding:11px 18px;border-radius:30px;z-index:5000;box-shadow:0 8px 25px #0002;transition:.25s;font-size:14px;max-width:90%;text-align:center; }
+#gsToast.show { opacity:1;transform:translate(-50%,0); }
+#gsNoResults { display:none;text-align:center;padding:28px;color:var(--muted);background:#fff;border:1px dashed #cbd9c6;border-radius:14px;margin:10px 0; }
+@media(max-width:700px) {
+ .header-content { padding:0 12px;min-height:64px;gap:8px; }
+ .header-left { gap:9px; }
+ .brand { gap:7px; }
+ .brand img { width:39px;height:39px; }
+ .brand-text h1 { font-size:17px; }
+ .brand-text p { font-size:10px; }
+ .products-grid { grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:10px; }
+ .product-img { height:132px; }
+ .product-info { padding:9px; }
+ .product-name { font-size:14px; }
+ .product-price { font-size:14px; }
+ .btn-add-to-cart { font-size:12px;padding:8px 5px; }
+ .section-card { margin-bottom:14px; }
+ .floating-action { width:52px;height:52px;right:14px;bottom:16px;font-size:27px; }
+ #gsBackTop { right:18px;bottom:78px; }
+}
+@media(max-width:360px) {
+ .products-grid { gap:8px;padding:8px; }
+ .product-img { height:112px; }
+ .brand-text h1 { font-size:15px; }
+}
+@media(prefers-reduced-motion:reduce) {
+ *,*:before,*:after { scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important; }
+}
+.s-fb { background:#1877F2; }
+.s-ig { background:linear-gradient(45deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888); }
+.s-yt { background:#FF0000; }
+.header-wa-btn { width:40px; height:40px; border-radius:50%; background:#e8f5e9; color:#25D366; display:flex; align-items:center; justify-content:center; font-size:20px; transition:transform .15s; }
+.header-wa-btn:hover { transform:scale(1.06); }
+#promoTopBar { background:linear-gradient(90deg,#18552b,#287a3d,#b87419); color:#fff; text-align:center; padding:8px 14px; font-size:13.5px; font-weight:700; display:none; }
+.slider-nav-btn { position:absolute; top:50%; transform:translateY(-50%); background:rgba(0,0,0,0.45); color:#fff; border:0; width:36px; height:36px; border-radius:50%; cursor:pointer; display:grid; place-items:center; z-index:5; font-size:15px; }
+.slider-nav-btn:hover { background:rgba(0,0,0,0.7); }
+.slider-nav-btn.prev { left:12px; }
+.slider-nav-btn.next { right:12px; }
+.slider-dots { position:absolute; bottom:10px; left:50%; transform:translateX(-50%); display:flex; gap:6px; z-index:5; }
+.slider-dot { width:8px; height:8px; border-radius:50%; background:rgba(255,255,255,0.55); border:0; padding:0; cursor:pointer; }
+.slider-dot.active { width:20px; border-radius:999px; background:#fff; }
+.product-card { position:relative; }
+.product-badges { position:absolute; top:8px; left:8px; right:8px; display:flex; justify-content:space-between; align-items:flex-start; pointer-events:none; gap:6px; z-index:2; }
+.prod-badge { padding:2px 8px; border-radius:999px; font-size:11px; font-weight:700; box-shadow:0 2px 6px rgba(0,0,0,0.12); }
+.prod-badge.disc { background:#d35400; color:#fff; }
+.prod-badge.feat { background:#f1c40f; color:#2b1f00; }
+.prod-badge.low { background:#fff3cd; color:#856404; border:1px solid #ffeeba; }
+.prod-badge.out { background:#f8d7da; color:#721c24; border:1px solid #f5c6cb; }
+.price-row { display:flex; align-items:baseline; gap:7px; flex-wrap:wrap; margin-bottom:5px; }
+.price-old { font-size:12.5px; color:#8a948a; text-decoration:line-through; font-weight:500; }
+.btn-enquiry-wa { background:#eef7f0; color:var(--primary-dark); border:1px solid #bdd9c2; text-align:center; padding:8px; border-radius:9px; font-size:13px; font-weight:700; cursor:pointer; width:100%; display:flex; align-items:center; justify-content:center; gap:6px; min-height:42px; text-decoration:none; }
+.btn-enquiry-wa:hover { background:#dff0e3; }
+.btn-add-to-cart:disabled { background:#b8c2ba; cursor:not-allowed; transform:none; filter:none; }
+.coupon-box { display:flex; gap:7px; margin-bottom:10px; }
+.coupon-box input { flex:1; padding:8px 10px; border:1px solid #d5ded2; border-radius:8px; font-size:13px; text-transform:uppercase; }
+.coupon-box button { background:var(--primary-dark); color:#fff; border:0; border-radius:8px; padding:0 13px; font-size:13px; font-weight:700; cursor:pointer; }
+.cp-modal-body { text-align:left; white-space:pre-wrap; font-size:14.5px; line-height:1.75; color:#333; max-height:60vh; overflow-y:auto; padding:18px 20px; }
+.header-track-btn { background:#eef7f0; color:var(--primary-dark); border:1px solid #c9e0cd; padding:6px 12px; border-radius:999px; font-size:12.5px; font-weight:700; display:inline-flex; align-items:center; gap:5px; white-space:nowrap; }
+.header-track-btn:hover { background:var(--primary-dark); color:#fff; }
+.upi-box { background:#f0f9f2; border:1.5px dashed var(--primary); border-radius:12px; padding:12px; margin-bottom:12px; font-size:13px; }
+.upi-num-row { display:flex; align-items:center; justify-content:space-between; gap:8px; background:#fff; border:1px solid #d5e5d8; border-radius:8px; padding:8px 10px; margin:7px 0; }
+.upi-num-val { font-size:16px; font-weight:800; color:var(--primary-dark); letter-spacing:0.5px; }
+.upi-copy-btn { border:0; background:var(--primary); color:#fff; padding:5px 10px; border-radius:6px; font-size:12px; font-weight:700; cursor:pointer; }
+.upi-apps { display:flex; gap:6px; flex-wrap:wrap; margin:6px 0 8px; }
+.upi-app-pill { background:#fff; border:1px solid #dce5dd; border-radius:999px; padding:2px 9px; font-size:11.5px; font-weight:700; color:#2b4730; }
+.track-search-row { display:flex; gap:8px; flex-wrap:wrap; }
+.track-search-row input { flex:1; min-width:210px; }
+.track-search-row button { width:auto; padding:0 20px; min-height:45px; }
+.track-card { border:1px solid #dce6d8; border-radius:14px; padding:16px; margin-top:14px; background:#fbfdfb; }
+.track-head { display:flex; justify-content:space-between; align-items:flex-start; gap:10px; flex-wrap:wrap; border-bottom:1px solid #e7eee4; padding-bottom:10px; margin-bottom:12px; }
+.track-badge { display:inline-flex; align-items:center; gap:4px; padding:3px 10px; border-radius:999px; font-size:12px; font-weight:700; }
+.tb-green { background:#e9f7ef; color:#1e8449; }
+.tb-amber { background:#fef5e7; color:#b9770e; }
+.tb-blue { background:#eaf2f8; color:#1f618d; }
+.tb-red { background:#fdecea; color:#c0392b; }
+.stepper { display:grid; grid-template-columns:repeat(5,1fr); gap:6px; margin:14px 0; }
+.step-item { text-align:center; position:relative; }
+.step-dot { width:28px; height:28px; border-radius:50%; margin:0 auto 5px; display:grid; place-items:center; font-size:12px; font-weight:700; background:#e5ece5; color:#728274; border:2px solid #d2ded3; }
+.step-item.done .step-dot { background:var(--primary); color:#fff; border-color:var(--primary); }
+.step-item.current .step-dot { background:#d69b38; color:#fff; border-color:#d69b38; box-shadow:0 0 0 4px rgba(214,155,56,0.22); }
+.step-label { font-size:11.5px; font-weight:700; color:#5e6c60; line-height:1.2; }
+.step-item.done .step-label, .step-item.current .step-label { color:var(--primary-dark); }
+@media(max-width:520px) { .header-track-btn span { display:none; } .stepper { gap:3px; } .step-label { font-size:10px; } }
+
+</style>
+</head>
+<body>
+
+ <div id="installBanner" class="install-banner">
+ <div style="display:flex; align-items:center; gap:10px;">
+ <img src="https://gavathishetmal.com/assets/img_670175.webp" style="width:30px; height:30px; border-radius:5px;"> 
+ <span style="font-size: 14px; font-weight: 600;">ॲप डाउनलोड करा</span>
+ </div>
+ <button class="install-btn" id="installBtn">Install</button>
+ </div>
+
+ 
+ <div id="promoTopBar"></div>
+
+ <div id="menuOverlay" onclick="closeNav()"></div>
+ <div id="sideMenu" class="sidenav">
+ <span class="closebtn" onclick="closeNav()">&times;</span>
+ <div class="sidenav-logo">
+ <img id="sideMenuLogo" src="https://gavathishetmal.com/assets/img_670175.webp" alt="Logo">
+ <h3 id="sideMenuTitle" style="margin-top:10px; color:var(--primary); font-size:16px;">Gavathi Shetmal</h3>
+ </div>
+ <a href="#home" onclick="closeNav()"><i class="fas fa-home"></i> होम (Home)</a>
+ <div style="padding: 10px 20px; font-size: 12px; font-weight: bold; color: #888; text-transform: uppercase; margin-top: 10px;">विशेष माहिती</div>
+ <a href="#organic-farming" onclick="openCustomPage('organic-farming'); closeNav(); return false;"><i class="fas fa-file-alt"></i> सेंद्रिय शेती</a>
+ <a href="#agro-tourism" onclick="openCustomPage('agro-tourism'); closeNav(); return false;"><i class="fas fa-file-alt"></i> ॲग्रो टुरिझम</a>
+ <a href="#gavathi-transport" onclick="openCustomPage('gavathi-transport'); closeNav(); return false;"><i class="fas fa-file-alt"></i> गावठी ट्रान्सपोर्ट</a>
+ <div style="border-bottom: 1px solid #eee; margin: 10px 0;"></div>
+ <a href="#about" onclick="closeNav()"><i class="fas fa-info-circle"></i> आमच्याबद्दल</a>
+ <a href="#products" onclick="closeNav()"><i class="fas fa-box-open"></i> उत्पादने (Products)</a>
+ <a href="#track-order" onclick="closeNav()"><i class="fas fa-shipping-fast"></i> ऑर्डर ट्रॅक करा</a>
+ <a href="#contact" onclick="closeNav()"><i class="fas fa-phone-alt"></i> संपर्क (Contact)</a>
+ <a href="#enquiry" onclick="closeNav()"><i class="fas fa-envelope-open-text"></i> ऑनलाइन चौकशी</a>
+ <a href="#faq" onclick="closeNav()"><i class="fas fa-question-circle"></i> महत्वाची माहिती</a>
+ </div>
+
+ <header class="header" id="home">
+ <div class="header-content">
+ <div class="header-left">
+ <div class="menu-btn" onclick="openNav()"><i class="fas fa-bars"></i></div>
+ <div class="brand">
+ <img id="headerLogo" src="https://gavathishetmal.com/assets/img_670175.webp" alt="Logo">
+ <div class="brand-text">
+ <h1 id="headerBizName">गावठी शेतमाल</h1>
+ <p id="headerEngName">Gavathi Shetmal</p>
+ </div>
+ </div>
+ </div>
+ 
+ <div class="header-actions" style="display: flex; gap: 10px; align-items: center;">
+ <a href="#track-order" class="header-track-btn" title="ऑर्डर ट्रॅक करा"><i class="fas fa-shipping-fast"></i> <span>ऑर्डर ट्रॅक</span></a>
+ <div onclick="toggleCart(true)" style="position: relative; cursor: pointer; background: #e8f5e9; color: var(--primary); width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 18px;" title="Shopping Cart">
+ <i class="fas fa-shopping-cart"></i>
+ <span id="cartBadge" style="position: absolute; top: -5px; right: -5px; background: red; color: white; border-radius: 50%; padding: 2px 6px; font-size: 11px; font-weight: bold; display: none;">0</span>
+ </div>
+ <a id="headerWaLink" class="header-wa-btn" href="https://wa.me/919011147755" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+ </div>
+ </div>
+ </header>
+
+ <div class="container">
+
+ <div class="slider-container">
+ <button type="button" class="slider-nav-btn prev" onclick="moveSlide(-1)" aria-label="Previous slide"><i class="fas fa-chevron-left"></i></button>
+ <div class="slides" id="slider">
+ <div class="slide"><img src="https://gavathishetmal.com/assets/img_128735.webp" alt="गावठी शेतमाल बॅनर 1"></div>
+ <div class="slide"><img src="https://gavathishetmal.com/assets/img_987838.webp" alt="गावठी शेतमाल बॅनर 2"></div>
+ </div>
+ <button type="button" class="slider-nav-btn next" onclick="moveSlide(1)" aria-label="Next slide"><i class="fas fa-chevron-right"></i></button>
+ <div class="slider-dots" id="sliderDots"></div>
+ </div>
+ 
+ <div class="section-card" id="about">
+ <h2 class="section-title"><i class="fas fa-address-card"></i> आमच्याबद्दल</h2>
+ <p id="aboutDesc" style="white-space: pre-wrap; font-size:14px;">अस्सल गावरान चव, थेट शेतकऱ्याच्या बांधावरून!
+&#39;गावठी शेतमाल&#39; हे केवळ एक नाव नसून, कोल्हापूरच्या मातीतील शुद्धता आणि आरोग्याची ती एक खात्री आहे. आजरा, भुदरगड, चंदगड आणि गडहिंग्लज या निसर्गरम्य परिसरातील शेतकऱ्यांच्या कष्टाने पिकलेला 100% नैसर्गिक आणि ताजा शेतमाल आम्ही थेट मुंबईत तुमच्या दारापर्यंत पोहोचवतो. </p>
+ <p id="aboutOwner" style="margin-top: 15px; font-weight:bold; color:var(--primary);">CEO : श्री. नितीन शिवाजी मळेकर </p>
+ </div>
+ 
+ <div class="features-row" id="features">
+ <div class="feature-card"><i class="fas fa-check-circle"></i> 100% नैसर्गिक व अस्सल शेतमाल</div>
+ <div class="feature-card"><i class="fas fa-check-circle"></i> थेट शेतातून ग्राहकांपर्यंत</div>
+ <div class="feature-card"><i class="fas fa-check-circle"></i> केमिकल फ्री व नैसर्गिकरीत्या पिकवलेली फळे व भाज्या</div>
+ </div>
+ 
+ <div class="search-container">
+ <i class="fas fa-search search-icon"></i>
+ <input type="text" id="searchInput" class="search-input" placeholder="Search for products (उदा. काजू, मटकी, rice)...">
+ </div>
+
+ <div class="custom-pages-nav">
+ <a href="#track-order" class="page-chip" style="border-color:#d69b38;color:#9b6710;"><i class="fas fa-shipping-fast"></i> ऑर्डर ट्रॅक करा</a>
+ <a href="#organic-farming" class="page-chip" onclick="openCustomPage('organic-farming'); return false;">सेंद्रिय शेती</a>
+ <a href="#agro-tourism" class="page-chip" onclick="openCustomPage('agro-tourism'); return false;">ॲग्रो टुरिझम</a>
+ <a href="#gavathi-transport" class="page-chip" onclick="openCustomPage('gavathi-transport'); return false;">गावठी ट्रान्सपोर्ट</a>
+ </div>
+
+ <div id="categoryFilterBar" class="custom-pages-nav" style="padding-top:2px;"></div>
+ 
+ <div id="products">
+ <div class="category-title">रानभाज्या</div>
+ <div class="products-grid">
+ <div class="product-card" data-name="फांद/फांग भाजी">
+ <img src="https://gavathishetmal.com/assets/img_461594.webp" class="product-img" loading="lazy">
+ <div class="product-info">
+ <div class="product-name">फांद/फांग भाजी</div>
+ <div class="product-price">50 रुपये </div>
+ <div class="product-desc">बांध, माळावर सपाट किंवा झुडपांवर वाढतात जुलै, ऑगस्ट दरम्यान चवदार लागतात. यात खनिजे, फॉस्फरस, तंतुमय घटक मोठ्या प्रमाणात असल्याने, भूक लागते, पोट साफ पित्तशामक असतात</div>
+ 
+ <button class="btn-add-to-cart" onclick="addToCart('फांद\/फांग भाजी', '50 रुपये ')">
+ <i class="fas fa-shopping-cart"></i> कार्टमध्ये जोडा
+ </button>
+ </div>
+ </div>
+ <div class="product-card" data-name="कर्टुले">
+ <img src="https://gavathishetmal.com/assets/img_209643.webp" class="product-img" loading="lazy">
+ <div class="product-info">
+ <div class="product-name">कर्टुले</div>
+ <div class="product-price">20 रुपये</div>
+ <div class="product-desc">चवीला उत्कृष्ट आणि औषधी गुणांचा खजिना असलेली ही दुर्मिळ रानभाजी शरीराची प्रतिकारशक्ती वाढवण्यासाठी सर्वोत्तम आहे!&#34;</div>
+ 
+ <button class="btn-add-to-cart" onclick="addToCart('कर्टुले', '20 रुपये')">
+ <i class="fas fa-shopping-cart"></i> कार्टमध्ये जोडा
+ </button>
+ </div>
+ </div>
+ <div class="product-card" data-name="तांदुळजा">
+ <img src="https://gavathishetmal.com/assets/img_483588.webp" class="product-img" loading="lazy">
+ <div class="product-info">
+ <div class="product-name">तांदुळजा</div>
+ <div class="product-desc">भाजी क जीवनसत्वाचा मोठा खजिना आहे. त्वचा उजळते, तापात उपयुक्त, विष नाशक, मुळव्याधावर गुणकारी, यकृत मजबूत करते. दारूच्या व्यसनी लोकांना महत्त्वाचे औषध आहे.</div>
+ 
+ <button class="btn-add-to-cart" onclick="addToCart('तांदुळजा', '')">
+ <i class="fas fa-shopping-cart"></i> कार्टमध्ये जोडा
+ </button>
+ </div>
+ </div>
+ <div class="product-card" data-name="पाथरी">
+ <img src="https://gavathishetmal.com/assets/img_699763.webp" class="product-img" loading="lazy">
+ <div class="product-info">
+ <div class="product-name">पाथरी</div>
+ <div class="product-desc">कमी पर्जन्यमान असलेल्या पठारावर, माळरानावर सर्वत्र उपलब्ध, करडईच्या पानासारखी दिसते. कफनाशक, स्तनदा मातांना, अशक्त व्यक्तींना उपयोग</div>
+ 
+ <button class="btn-add-to-cart" onclick="addToCart('पाथरी', '')">
+ <i class="fas fa-shopping-cart"></i> कार्टमध्ये जोडा
+ </button>
+ </div>
+ </div>
+ <div class="product-card" data-name="कुरडू">
+ <img src="https://gavathishetmal.com/assets/img_648427.webp" class="product-img" loading="lazy">
+ <div class="product-info">
+ <div class="product-name">कुरडू</div>
+ <div class="product-desc">पित्तशामक, पाचक, त्वचा विकार, चरबी कमी करण्यासाठी, मधुमेह नियंत्रणात आणण्यासाठी उपयोग. मुतखडा या आजारावर गुणकारी. सलग आठ दहा दिवस जेवणात वाटीभर असल्यास मुतखडा विरघळवते. खाल्ल्याने लघवी जास्त प्रमाणात होते. किडनी साफ करते.</div>
+ 
+ <button class="btn-add-to-cart" onclick="addToCart('कुरडू', '')">
+ <i class="fas fa-shopping-cart"></i> कार्टमध्ये जोडा
+ </button>
+ </div>
+ </div>
+ <div class="product-card" data-name="काटेरी/रान भेंडी">
+ <img src="https://gavathishetmal.com/assets/img_208428.webp" class="product-img" loading="lazy">
+ <div class="product-info">
+ <div class="product-name">काटेरी/रान भेंडी</div>
+ <div class="product-desc">&#34;हाडांच्या आरोग्यासाठी आणि सांधेदुखीवर अत्यंत गुणकारी असणारी पावसाळ्यातील दुर्मिळ व पौष्टिक औषधी रानभाजी!&#34;</div>
+ 
+ <button class="btn-add-to-cart" onclick="addToCart('काटेरी\/रान भेंडी', '')">
+ <i class="fas fa-shopping-cart"></i> कार्टमध्ये जोडा
+ </button>
+ </div>
+ </div>
+ <div class="product-card" data-name="चाई/जाईचा मोहर">
+ <img src="https://gavathishetmal.com/assets/img_313087.webp" class="product-img" loading="lazy">
+ <div class="product-info">
+ <div class="product-name">चाई/जाईचा मोहर</div>
+ <div class="product-desc"></div>
+ 
+ <button class="btn-add-to-cart" onclick="addToCart('चाई\/जाईचा मोहर', '')">
+ <i class="fas fa-shopping-cart"></i> कार्टमध्ये जोडा
+ </button>
+ </div>
+ </div>
+ </div>
+ <div class="category-title">फळे</div>
+ <div class="products-grid">
+ <div class="product-card" data-name="हापूस आंबा ">
+ <img src="https://gavathishetmal.com/assets/img_114202.webp" class="product-img" loading="lazy">
+ <div class="product-info">
+ <div class="product-name">हापूस आंबा </div>
+ <div class="product-desc"></div>
+ 
+ <button class="btn-add-to-cart" onclick="addToCart('हापूस आंबा ', '')">
+ <i class="fas fa-shopping-cart"></i> कार्टमध्ये जोडा
+ </button>
+ </div>
+ </div>
+ <div class="product-card" data-name="काजूगर ">
+ <img src="https://gavathishetmal.com/assets/img_458979.webp" class="product-img" loading="lazy">
+ <div class="product-info">
+ <div class="product-name">काजूगर </div>
+ <div class="product-desc">उत्तम प्रतीचे काजूगर </div>
+ 
+ <button class="btn-add-to-cart" onclick="addToCart('काजूगर ', '')">
+ <i class="fas fa-shopping-cart"></i> कार्टमध्ये जोडा
+ </button>
+ </div>
+ </div>
+ <div class="product-card" data-name="फणस ">
+ <img src="https://gavathishetmal.com/assets/img_939729.webp" class="product-img" loading="lazy">
+ <div class="product-info">
+ <div class="product-name">फणस </div>
+ <div class="product-price">300 रूपये </div>
+ <div class="product-desc"></div>
+ 
+ <button class="btn-add-to-cart" onclick="addToCart('फणस ', '300 रूपये ')">
+ <i class="fas fa-shopping-cart"></i> कार्टमध्ये जोडा
+ </button>
+ </div>
+ </div>
+ </div>
+ <div class="category-title"> तांदूळ (आजरा)</div>
+ <div class="products-grid">
+ <div class="product-card" data-name="आजरा घनसाळ">
+ <img src="https://gavathishetmal.com/assets/img_715259.webp" class="product-img" loading="lazy">
+ <div class="product-info">
+ <div class="product-name">आजरा घनसाळ</div>
+ <div class="product-price">180 रुपये (किलो)</div>
+ <div class="product-desc">आजरा घनसाळ हा कोल्हापूर परिसरातील प्रसिद्ध सुगंधी तांदूळ असून त्याची चव, सुगंध आणि मऊपणा यामुळे प्रत्येक जेवण खास बनते.</div>
+ 
+ <button class="btn-add-to-cart" onclick="addToCart('आजरा घनसाळ', '180 रुपये \(किलो\)')">
+ <i class="fas fa-shopping-cart"></i> कार्टमध्ये जोडा
+ </button>
+ </div>
+ </div>
+ <div class="product-card" data-name="काळ जिरगा ">
+ <div class="product-img" style="display:flex; align-items:center; justify-content:center; color:#ccc;"><i class="fas fa-image fa-3x"></i></div>
+ <div class="product-info">
+ <div class="product-name">काळ जिरगा </div>
+ <div class="product-price">180 रुपये (किलो)</div>
+ <div class="product-desc">काळा जिरगा तांदूळ हा पारंपरिक सुगंधी आणि बारीक दाण्याचा प्रीमियम तांदूळ आहे. उत्कृष्ट चव, नैसर्गिक सुगंध आणि मऊपणामुळे तो दैनंदिन जेवण तसेच खास पदार्थांसाठी उत्तम पर्याय आहे.</div>
+ 
+ <button class="btn-add-to-cart" onclick="addToCart('काळ जिरगा ', '180 रुपये \(किलो\)')">
+ <i class="fas fa-shopping-cart"></i> कार्टमध्ये जोडा
+ </button>
+ </div>
+ </div>
+ <div class="product-card" data-name="दफ्तरी ">
+ <img src="https://gavathishetmal.com/assets/img_103615.webp" class="product-img" loading="lazy">
+ <div class="product-info">
+ <div class="product-name">दफ्तरी </div>
+ <div class="product-price">90 रुपये </div>
+ <div class="product-desc">स्वच्छ दाणे, मऊपणा आणि रोजच्या जेवणासाठी उत्तम तांदूळ.</div>
+ 
+ <button class="btn-add-to-cart" onclick="addToCart('दफ्तरी ', '90 रुपये ')">
+ <i class="fas fa-shopping-cart"></i> कार्टमध्ये जोडा
+ </button>
+ </div>
+ </div>
+ <div class="product-card" data-name="सारथी ">
+ <img src="https://gavathishetmal.com/assets/img_853990.webp" class="product-img" loading="lazy">
+ <div class="product-info">
+ <div class="product-name">सारथी </div>
+ <div class="product-price">90  रुपये</div>
+ <div class="product-desc">लांब दाणे, मऊपणा आणि उत्कृष्ट गुणवत्तेमुळे रोजच्या वापरासाठी उत्तम तांदूळ</div>
+ 
+ <button class="btn-add-to-cart" onclick="addToCart('सारथी ', '90  रुपये')">
+ <i class="fas fa-shopping-cart"></i> कार्टमध्ये जोडा
+ </button>
+ </div>
+ </div>
+ <div class="product-card" data-name="आंबे मोहर ">
+ <img src="https://gavathishetmal.com/assets/img_155584.webp" class="product-img" loading="lazy">
+ <div class="product-info">
+ <div class="product-name">आंबे मोहर </div>
+ <div class="product-price">180  रुपये</div>
+ <div class="product-desc">नैसर्गिक सुगंध, मऊपणा आणि खास चवीसाठी प्रसिद्ध पारंपरिक तांदूळ.</div>
+ 
+ <button class="btn-add-to-cart" onclick="addToCart('आंबे मोहर ', '180  रुपये')">
+ <i class="fas fa-shopping-cart"></i> कार्टमध्ये जोडा
+ </button>
+ </div>
+ </div>
+ </div>
+ <div class="category-title">कडधान्य </div>
+ <div class="products-grid">
+ <div class="product-card" data-name="मूग ">
+ <img src="https://gavathishetmal.com/assets/img_135091.webp" class="product-img" loading="lazy">
+ <div class="product-info">
+ <div class="product-name">मूग </div>
+ <div class="product-price">160 रुपये किलो</div>
+ <div class="product-desc">&#34;आरोग्यासाठी अत्यंत पौष्टिक, चविष्ट आणि रोजच्या आहारात असायलाच हवेत असे अस्सल  मूग!&#34;</div>
+ 
+ <button class="btn-add-to-cart" onclick="addToCart('मूग ', '160 रुपये किलो')">
+ <i class="fas fa-shopping-cart"></i> कार्टमध्ये जोडा
+ </button>
+ </div>
+ </div>
+ <div class="product-card" data-name="लाल चवळी ">
+ <img src="https://gavathishetmal.com/assets/img_805124.webp" class="product-img" loading="lazy">
+ <div class="product-info">
+ <div class="product-name">लाल चवळी </div>
+ <div class="product-price"> 160रुपये किलो </div>
+ <div class="product-desc">रोजच्या जेवणात आरोग्याची आणि उत्तम चवीची हमी देणारी अस्सल गावरान लाल चवळी!&#34;</div>
+ 
+ <button class="btn-add-to-cart" onclick="addToCart('लाल चवळी ', ' 160रुपये किलो ')">
+ <i class="fas fa-shopping-cart"></i> कार्टमध्ये जोडा
+ </button>
+ </div>
+ </div>
+ <div class="product-card" data-name="मसूर डाळ">
+ <img src="https://gavathishetmal.com/assets/img_733606.webp" class="product-img" loading="lazy">
+ <div class="product-info">
+ <div class="product-name">मसूर डाळ</div>
+ <div class="product-price">140 रुपये किलो</div>
+ <div class="product-desc">कमी वेळेत शिजणारी, चविष्ट आणि आरोग्यासाठी अत्यंत हलकी व पौष्टिक प्रीमियम मसूर डाळ!&#34;</div>
+ 
+ <button class="btn-add-to-cart" onclick="addToCart('मसूर डाळ', '140 रुपये किलो')">
+ <i class="fas fa-shopping-cart"></i> कार्टमध्ये जोडा
+ </button>
+ </div>
+ </div>
+ <div class="product-card" data-name="हिरवा वाटाणा">
+ <img src="https://gavathishetmal.com/assets/img_167151.webp" class="product-img" loading="lazy">
+ <div class="product-info">
+ <div class="product-name">हिरवा वाटाणा</div>
+ <div class="product-price">180 रुपये</div>
+ <div class="product-desc">सकस आरोग्यासाठी आणि प्रत्येक भाजीची चव वाढवण्यासाठी नक्की खरेदी करा अस्सल हिरवा वाटाणा!&#34;</div>
+ 
+ <button class="btn-add-to-cart" onclick="addToCart('हिरवा वाटाणा', '180 रुपये')">
+ <i class="fas fa-shopping-cart"></i> कार्टमध्ये जोडा
+ </button>
+ </div>
+ </div>
+ <div class="product-card" data-name="पांढरा वाटाणा ">
+ <img src="https://gavathishetmal.com/assets/img_798426.webp" class="product-img" loading="lazy">
+ <div class="product-info">
+ <div class="product-name">पांढरा वाटाणा </div>
+ <div class="product-price">120 रुपये किलो </div>
+ <div class="product-desc">अस्सल घरगुती चवीचा रगडा आणि चविष्ट उसळ बनवण्यासाठी आजच खरेदी करा शुद्ध पांढरा वाटाणा!&#34;</div>
+ 
+ <button class="btn-add-to-cart" onclick="addToCart('पांढरा वाटाणा ', '120 रुपये किलो ')">
+ <i class="fas fa-shopping-cart"></i> कार्टमध्ये जोडा
+ </button>
+ </div>
+ </div>
+ <div class="product-card" data-name="छोले ">
+ <img src="https://gavathishetmal.com/assets/img_225338.webp" class="product-img" loading="lazy">
+ <div class="product-info">
+ <div class="product-name">छोले </div>
+ <div class="product-price">180 रुपये (किलो)</div>
+ <div class="product-desc">क्वालिटी: निवडक, स्वच्छ आणि मोठ्या टपोरी आकाराचे छोले.
+
+फायदा: १००% केमिकल-मुक्त आणि प्रोटीनने परिपूर्ण.
+
+वापर: छोले भटुरे, चणा मसाला आणि उसळीसाठी एकदम परफेक्ट.</div>
+ 
+ <button class="btn-add-to-cart" onclick="addToCart('छोले ', '180 रुपये \(किलो\)')">
+ <i class="fas fa-shopping-cart"></i> कार्टमध्ये जोडा
+ </button>
+ </div>
+ </div>
+ <div class="product-card" data-name="मटकी ">
+ <img src="https://gavathishetmal.com/assets/img_388112.webp" class="product-img" loading="lazy">
+ <div class="product-info">
+ <div class="product-name">मटकी </div>
+ <div class="product-price">200 रुपये किलो</div>
+ <div class="product-desc">क्वालिटी: निवडक, स्वच्छ आणि गावरान दर्जाची मटकी.
+
+फायदा: प्रोटीनने भरपूर आणि मोड (Sprouts) आणण्यासाठी सर्वोत्तम.
+
+वापर: चविष्ट मिसळ, मटकीची उसळ आणि सुकी भाजी बनवण्यासाठी परफेक्ट</div>
+ 
+ <button class="btn-add-to-cart" onclick="addToCart('मटकी ', '200 रुपये किलो')">
+ <i class="fas fa-shopping-cart"></i> कार्टमध्ये जोडा
+ </button>
+ </div>
+ </div>
+ <div class="product-card" data-name="हरभरा डाळ">
+ <img src="https://gavathishetmal.com/assets/img_894126.webp" class="product-img" loading="lazy">
+ <div class="product-info">
+ <div class="product-name">हरभरा डाळ</div>
+ <div class="product-price">120 रुपये किलो</div>
+ <div class="product-desc"></div>
+ 
+ <button class="btn-add-to-cart" onclick="addToCart('हरभरा डाळ', '120 रुपये किलो')">
+ <i class="fas fa-shopping-cart"></i> कार्टमध्ये जोडा
+ </button>
+ </div>
+ </div>
+ <div class="product-card" data-name="तूरडाळ ">
+ <img src="https://gavathishetmal.com/assets/img_779383.webp" class="product-img" loading="lazy">
+ <div class="product-info">
+ <div class="product-name">तूरडाळ </div>
+ <div class="product-price">160 रुपये किलो</div>
+ <div class="product-desc"></div>
+ 
+ <button class="btn-add-to-cart" onclick="addToCart('तूरडाळ ', '160 रुपये किलो')">
+ <i class="fas fa-shopping-cart"></i> कार्टमध्ये जोडा
+ </button>
+ </div>
+ </div>
+ <div class="product-card" data-name="ज्वारी">
+ <img src="https://gavathishetmal.com/assets/img_372346.webp" class="product-img" loading="lazy">
+ <div class="product-info">
+ <div class="product-name">ज्वारी</div>
+ <div class="product-price">70 रुपये किलो</div>
+ <div class="product-desc"></div>
+ 
+ <button class="btn-add-to-cart" onclick="addToCart('ज्वारी', '70 रुपये किलो')">
+ <i class="fas fa-shopping-cart"></i> कार्टमध्ये जोडा
+ </button>
+ </div>
+ </div>
+ <div class="product-card" data-name="ज्वारी">
+ <img src="https://gavathishetmal.com/assets/img_686677.webp" class="product-img" loading="lazy">
+ <div class="product-info">
+ <div class="product-name">ज्वारी</div>
+ <div class="product-price">80 रुपये किलो</div>
+ <div class="product-desc"></div>
+ 
+ <button class="btn-add-to-cart" onclick="addToCart('ज्वारी', '80 रुपये किलो')">
+ <i class="fas fa-shopping-cart"></i> कार्टमध्ये जोडा
+ </button>
+ </div>
+ </div>
+ <div class="product-card" data-name="गहू">
+ <img src="https://gavathishetmal.com/assets/img_476260.webp" class="product-img" loading="lazy">
+ <div class="product-info">
+ <div class="product-name">गहू</div>
+ <div class="product-price">50 रुपये किलो</div>
+ <div class="product-desc"></div>
+ 
+ <button class="btn-add-to-cart" onclick="addToCart('गहू', '50 रुपये किलो')">
+ <i class="fas fa-shopping-cart"></i> कार्टमध्ये जोडा
+ </button>
+ </div>
+ </div>
+ <div class="product-card" data-name="गहू">
+ <img src="https://gavathishetmal.com/assets/img_643594.webp" class="product-img" loading="lazy">
+ <div class="product-info">
+ <div class="product-name">गहू</div>
+ <div class="product-price">40 रुपये किलो</div>
+ <div class="product-desc"></div>
+ 
+ <button class="btn-add-to-cart" onclick="addToCart('गहू', '40 रुपये किलो')">
+ <i class="fas fa-shopping-cart"></i> कार्टमध्ये जोडा
+ </button>
+ </div>
+ </div>
+ <div class="product-card" data-name="खपली गहू">
+ <img src="https://gavathishetmal.com/assets/img_392938.webp" class="product-img" loading="lazy">
+ <div class="product-info">
+ <div class="product-name">खपली गहू</div>
+ <div class="product-price">120 रुपये किलो</div>
+ <div class="product-desc"></div>
+ 
+ <button class="btn-add-to-cart" onclick="addToCart('खपली गहू', '120 रुपये किलो')">
+ <i class="fas fa-shopping-cart"></i> कार्टमध्ये जोडा
+ </button>
+ </div>
+ </div>
+ <div class="product-card" data-name="खपली गहू">
+ <img src="https://gavathishetmal.com/assets/img_118084.webp" class="product-img" loading="lazy">
+ <div class="product-info">
+ <div class="product-name">खपली गहू</div>
+ <div class="product-price">110 रुपये किलो</div>
+ <div class="product-desc"></div>
+ 
+ <button class="btn-add-to-cart" onclick="addToCart('खपली गहू', '110 रुपये किलो')">
+ <i class="fas fa-shopping-cart"></i> कार्टमध्ये जोडा
+ </button>
+ </div>
+ </div>
+ <div class="product-card" data-name="नाचणी ">
+ <img src="https://gavathishetmal.com/assets/img_735031.webp" class="product-img" loading="lazy">
+ <div class="product-info">
+ <div class="product-name">नाचणी </div>
+ <div class="product-price">70 रुपये किलो</div>
+ <div class="product-desc"></div>
+ 
+ <button class="btn-add-to-cart" onclick="addToCart('नाचणी ', '70 रुपये किलो')">
+ <i class="fas fa-shopping-cart"></i> कार्टमध्ये जोडा
+ </button>
+ </div>
+ </div>
+ <div class="product-card" data-name="नाचणी ">
+ <img src="https://gavathishetmal.com/assets/img_894469.webp" class="product-img" loading="lazy">
+ <div class="product-info">
+ <div class="product-name">नाचणी </div>
+ <div class="product-price">80 रुपये किलो </div>
+ <div class="product-desc"></div>
+ 
+ <button class="btn-add-to-cart" onclick="addToCart('नाचणी ', '80 रुपये किलो ')">
+ <i class="fas fa-shopping-cart"></i> कार्टमध्ये जोडा
+ </button>
+ </div>
+ </div>
+ <div class="product-card" data-name="बाजरी ">
+ <img src="https://gavathishetmal.com/assets/img_688560.webp" class="product-img" loading="lazy">
+ <div class="product-info">
+ <div class="product-name">बाजरी </div>
+ <div class="product-price">60 रुपये किलो</div>
+ <div class="product-desc"></div>
+ 
+ <button class="btn-add-to-cart" onclick="addToCart('बाजरी ', '60 रुपये किलो')">
+ <i class="fas fa-shopping-cart"></i> कार्टमध्ये जोडा
+ </button>
+ </div>
+ </div>
+ <div class="product-card" data-name="बाजरी ">
+ <img src="https://gavathishetmal.com/assets/img_617568.webp" class="product-img" loading="lazy">
+ <div class="product-info">
+ <div class="product-name">बाजरी </div>
+ <div class="product-price">50 रुपये किलो</div>
+ <div class="product-desc"></div>
+ 
+ <button class="btn-add-to-cart" onclick="addToCart('बाजरी ', '50 रुपये किलो')">
+ <i class="fas fa-shopping-cart"></i> कार्टमध्ये जोडा
+ </button>
+ </div>
+ </div>
+ <div class="product-card" data-name="कडवे वाल ">
+ <img src="https://gavathishetmal.com/assets/img_578236.webp" class="product-img" loading="lazy">
+ <div class="product-info">
+ <div class="product-name">कडवे वाल </div>
+ <div class="product-desc"></div>
+ 
+ <button class="btn-add-to-cart" onclick="addToCart('कडवे वाल ', '')">
+ <i class="fas fa-shopping-cart"></i> कार्टमध्ये जोडा
+ </button>
+ </div>
+ </div>
+ <div class="product-card" data-name="भरडे  मूग ">
+ <img src="https://gavathishetmal.com/assets/img_324249.webp" class="product-img" loading="lazy">
+ <div class="product-info">
+ <div class="product-name">भरडे  मूग </div>
+ <div class="product-desc"></div>
+ 
+ <button class="btn-add-to-cart" onclick="addToCart('भरडे  मूग ', '')">
+ <i class="fas fa-shopping-cart"></i> कार्टमध्ये जोडा
+ </button>
+ </div>
+ </div>
+ <div class="product-card" data-name="हिरवा चना">
+ <img src="https://gavathishetmal.com/assets/img_120898.webp" class="product-img" loading="lazy">
+ <div class="product-info">
+ <div class="product-name">हिरवा चना</div>
+ <div class="product-desc"></div>
+ 
+ <button class="btn-add-to-cart" onclick="addToCart('हिरवा चना', '')">
+ <i class="fas fa-shopping-cart"></i> कार्टमध्ये जोडा
+ </button>
+ </div>
+ </div>
+ <div class="product-card" data-name="पापडी वाल">
+ <img src="https://gavathishetmal.com/assets/img_990408.webp" class="product-img" loading="lazy">
+ <div class="product-info">
+ <div class="product-name">पापडी वाल</div>
+ <div class="product-desc"></div>
+ 
+ <button class="btn-add-to-cart" onclick="addToCart('पापडी वाल', '')">
+ <i class="fas fa-shopping-cart"></i> कार्टमध्ये जोडा
+ </button>
+ </div>
+ </div>
+ <div class="product-card" data-name="उडीद डाळ">
+ <img src="https://gavathishetmal.com/assets/img_964535.webp" class="product-img" loading="lazy">
+ <div class="product-info">
+ <div class="product-name">उडीद डाळ</div>
+ <div class="product-desc"></div>
+ 
+ <button class="btn-add-to-cart" onclick="addToCart('उडीद डाळ', '')">
+ <i class="fas fa-shopping-cart"></i> कार्टमध्ये जोडा
+ </button>
+ </div>
+ </div>
+ </div>
+ <div class="category-title">ड्राय फ्रुटस </div>
+ <div class="products-grid">
+ <div class="product-card" data-name="जर्दाळू ">
+ <img src="https://gavathishetmal.com/assets/img_501849.webp" class="product-img" loading="lazy">
+ <div class="product-info">
+ <div class="product-name">जर्दाळू </div>
+ <div class="product-price">600 रुपये किलो</div>
+ <div class="product-desc"></div>
+ 
+ <button class="btn-add-to-cart" onclick="addToCart('जर्दाळू ', '600 रुपये किलो')">
+ <i class="fas fa-shopping-cart"></i> कार्टमध्ये जोडा
+ </button>
+ </div>
+ </div>
+ <div class="product-card" data-name="जर्दाळू ">
+ <img src="https://gavathishetmal.com/assets/img_334144.webp" class="product-img" loading="lazy">
+ <div class="product-info">
+ <div class="product-name">जर्दाळू </div>
+ <div class="product-price">700 रुपये किलो</div>
+ <div class="product-desc"></div>
+ 
+ <button class="btn-add-to-cart" onclick="addToCart('जर्दाळू ', '700 रुपये किलो')">
+ <i class="fas fa-shopping-cart"></i> कार्टमध्ये जोडा
+ </button>
+ </div>
+ </div>
+ <div class="product-card" data-name="काजू ">
+ <img src="https://gavathishetmal.com/assets/img_345766.webp" class="product-img" loading="lazy">
+ <div class="product-info">
+ <div class="product-name">काजू </div>
+ <div class="product-price">920 रुपये किलो</div>
+ <div class="product-desc"></div>
+ 
+ <button class="btn-add-to-cart" onclick="addToCart('काजू ', '920 रुपये किलो')">
+ <i class="fas fa-shopping-cart"></i> कार्टमध्ये जोडा
+ </button>
+ </div>
+ </div>
+ <div class="product-card" data-name="काजू ">
+ <img src="https://gavathishetmal.com/assets/img_330367.webp" class="product-img" loading="lazy">
+ <div class="product-info">
+ <div class="product-name">काजू </div>
+ <div class="product-price">880 रुपये किलो</div>
+ <div class="product-desc"></div>
+ 
+ <button class="btn-add-to-cart" onclick="addToCart('काजू ', '880 रुपये किलो')">
+ <i class="fas fa-shopping-cart"></i> कार्टमध्ये जोडा
+ </button>
+ </div>
+ </div>
+ <div class="product-card" data-name="बदाम ">
+ <img src="https://gavathishetmal.com/assets/img_748785.webp" class="product-img" loading="lazy">
+ <div class="product-info">
+ <div class="product-name">बदाम </div>
+ <div class="product-price">900 रुपये  किलो</div>
+ <div class="product-desc"></div>
+ 
+ <button class="btn-add-to-cart" onclick="addToCart('बदाम ', '900 रुपये  किलो')">
+ <i class="fas fa-shopping-cart"></i> कार्टमध्ये जोडा
+ </button>
+ </div>
+ </div>
+ <div class="product-card" data-name="भाजके बदाम">
+ <img src="https://gavathishetmal.com/assets/img_146585.webp" class="product-img" loading="lazy">
+ <div class="product-info">
+ <div class="product-name">भाजके बदाम</div>
+ <div class="product-price">1100 रुपये किलो</div>
+ <div class="product-desc"></div>
+ 
+ <button class="btn-add-to-cart" onclick="addToCart('भाजके बदाम', '1100 रुपये किलो')">
+ <i class="fas fa-shopping-cart"></i> कार्टमध्ये जोडा
+ </button>
+ </div>
+ </div>
+ <div class="product-card" data-name="भाजके बदाम">
+ <img src="https://gavathishetmal.com/assets/img_615798.webp" class="product-img" loading="lazy">
+ <div class="product-info">
+ <div class="product-name">भाजके बदाम</div>
+ <div class="product-price">1000 रुपये किलो</div>
+ <div class="product-desc"></div>
+ 
+ <button class="btn-add-to-cart" onclick="addToCart('भाजके बदाम', '1000 रुपये किलो')">
+ <i class="fas fa-shopping-cart"></i> कार्टमध्ये जोडा
+ </button>
+ </div>
+ </div>
+ <div class="product-card" data-name="अक्रोड">
+ <img src="https://gavathishetmal.com/assets/img_141414.webp" class="product-img" loading="lazy">
+ <div class="product-info">
+ <div class="product-name">अक्रोड</div>
+ <div class="product-price">1800 रुपये किलो</div>
+ <div class="product-desc"></div>
+ 
+ <button class="btn-add-to-cart" onclick="addToCart('अक्रोड', '1800 रुपये किलो')">
+ <i class="fas fa-shopping-cart"></i> कार्टमध्ये जोडा
+ </button>
+ </div>
+ </div>
+ <div class="product-card" data-name="अक्रोड ">
+ <img src="https://gavathishetmal.com/assets/img_161822.webp" class="product-img" loading="lazy">
+ <div class="product-info">
+ <div class="product-name">अक्रोड </div>
+ <div class="product-price">1700 रुपये किलो</div>
+ <div class="product-desc"></div>
+ 
+ <button class="btn-add-to-cart" onclick="addToCart('अक्रोड ', '1700 रुपये किलो')">
+ <i class="fas fa-shopping-cart"></i> कार्टमध्ये जोडा
+ </button>
+ </div>
+ </div>
+ <div class="product-card" data-name="मनुका">
+ <img src="https://gavathishetmal.com/assets/img_871502.webp" class="product-img" loading="lazy">
+ <div class="product-info">
+ <div class="product-name">मनुका</div>
+ <div class="product-price">600 रुपये किलो</div>
+ <div class="product-desc"></div>
+ 
+ <button class="btn-add-to-cart" onclick="addToCart('मनुका', '600 रुपये किलो')">
+ <i class="fas fa-shopping-cart"></i> कार्टमध्ये जोडा
+ </button>
+ </div>
+ </div>
+ <div class="product-card" data-name="काळा मनुका ">
+ <img src="https://gavathishetmal.com/assets/img_557957.webp" class="product-img" loading="lazy">
+ <div class="product-info">
+ <div class="product-name">काळा मनुका </div>
+ <div class="product-price">600 रुपये किलो</div>
+ <div class="product-desc"></div>
+ 
+ <button class="btn-add-to-cart" onclick="addToCart('काळा मनुका ', '600 रुपये किलो')">
+ <i class="fas fa-shopping-cart"></i> कार्टमध्ये जोडा
+ </button>
+ </div>
+ </div>
+ <div class="product-card" data-name="काजू कनी">
+ <img src="https://gavathishetmal.com/assets/img_291361.webp" class="product-img" loading="lazy">
+ <div class="product-info">
+ <div class="product-name">काजू कनी</div>
+ <div class="product-price">600 रुपये किलो</div>
+ <div class="product-desc"></div>
+ 
+ <button class="btn-add-to-cart" onclick="addToCart('काजू कनी', '600 रुपये किलो')">
+ <i class="fas fa-shopping-cart"></i> कार्टमध्ये जोडा
+ </button>
+ </div>
+ </div>
+ <div class="product-card" data-name="काजू तुकडा">
+ <img src="https://gavathishetmal.com/assets/img_374101.webp" class="product-img" loading="lazy">
+ <div class="product-info">
+ <div class="product-name">काजू तुकडा</div>
+ <div class="product-price">800 रुपये किलो</div>
+ <div class="product-desc"></div>
+ 
+ <button class="btn-add-to-cart" onclick="addToCart('काजू तुकडा', '800 रुपये किलो')">
+ <i class="fas fa-shopping-cart"></i> कार्टमध्ये जोडा
+ </button>
+ </div>
+ </div>
+ <div class="product-card" data-name="काजू कनी ">
+ <img src="https://gavathishetmal.com/assets/img_827545.webp" class="product-img" loading="lazy">
+ <div class="product-info">
+ <div class="product-name">काजू कनी </div>
+ <div class="product-price">580 रुपये किलो </div>
+ <div class="product-desc"></div>
+ 
+ <button class="btn-add-to-cart" onclick="addToCart('काजू कनी ', '580 रुपये किलो ')">
+ <i class="fas fa-shopping-cart"></i> कार्टमध्ये जोडा
+ </button>
+ </div>
+ </div>
+ <div class="product-card" data-name="काजू तुकडा ">
+ <img src="https://gavathishetmal.com/assets/img_894074.webp" class="product-img" loading="lazy">
+ <div class="product-info">
+ <div class="product-name">काजू तुकडा </div>
+ <div class="product-price">840 रुपये किलो </div>
+ <div class="product-desc"></div>
+ 
+ <button class="btn-add-to-cart" onclick="addToCart('काजू तुकडा ', '840 रुपये किलो ')">
+ <i class="fas fa-shopping-cart"></i> कार्टमध्ये जोडा
+ </button>
+ </div>
+ </div>
+ <div class="product-card" data-name="काजू पाकळी ">
+ <img src="https://gavathishetmal.com/assets/img_405828.webp" class="product-img" loading="lazy">
+ <div class="product-info">
+ <div class="product-name">काजू पाकळी </div>
+ <div class="product-price">900 रुपये किलो</div>
+ <div class="product-desc"></div>
+ 
+ <button class="btn-add-to-cart" onclick="addToCart('काजू पाकळी ', '900 रुपये किलो')">
+ <i class="fas fa-shopping-cart"></i> कार्टमध्ये जोडा
+ </button>
+ </div>
+ </div>
+ <div class="product-card" data-name="काजू पाकळी ">
+ <img src="https://gavathishetmal.com/assets/img_899971.webp" class="product-img" loading="lazy">
+ <div class="product-info">
+ <div class="product-name">काजू पाकळी </div>
+ <div class="product-price">850 रुपये किलो</div>
+ <div class="product-desc"></div>
+ 
+ <button class="btn-add-to-cart" onclick="addToCart('काजू पाकळी ', '850 रुपये किलो')">
+ <i class="fas fa-shopping-cart"></i> कार्टमध्ये जोडा
+ </button>
+ </div>
+ </div>
+ <div class="product-card" data-name="खारे काजू">
+ <img src="https://gavathishetmal.com/assets/img_468192.webp" class="product-img" loading="lazy">
+ <div class="product-info">
+ <div class="product-name">खारे काजू</div>
+ <div class="product-price">950 रूपये किलो</div>
+ <div class="product-desc"></div>
+ 
+ <button class="btn-add-to-cart" onclick="addToCart('खारे काजू', '950 रूपये किलो')">
+ <i class="fas fa-shopping-cart"></i> कार्टमध्ये जोडा
+ </button>
+ </div>
+ </div>
+ <div class="product-card" data-name="खारे काजू">
+ <img src="https://gavathishetmal.com/assets/img_175943.webp" class="product-img" loading="lazy">
+ <div class="product-info">
+ <div class="product-name">खारे काजू</div>
+ <div class="product-price">900 रुपये किलो </div>
+ <div class="product-desc"></div>
+ 
+ <button class="btn-add-to-cart" onclick="addToCart('खारे काजू', '900 रुपये किलो ')">
+ <i class="fas fa-shopping-cart"></i> कार्टमध्ये जोडा
+ </button>
+ </div>
+ </div>
+ <div class="product-card" data-name="लहान शेंगदाणे ">
+ <img src="https://gavathishetmal.com/assets/img_489912.webp" class="product-img" loading="lazy">
+ <div class="product-info">
+ <div class="product-name">लहान शेंगदाणे </div>
+ <div class="product-price">180 रुपये किलो</div>
+ <div class="product-desc"></div>
+ 
+ <button class="btn-add-to-cart" onclick="addToCart('लहान शेंगदाणे ', '180 रुपये किलो')">
+ <i class="fas fa-shopping-cart"></i> कार्टमध्ये जोडा
+ </button>
+ </div>
+ </div>
+ <div class="product-card" data-name="मोठे शेंगदाणे ">
+ <img src="https://gavathishetmal.com/assets/img_429046.webp" class="product-img" loading="lazy">
+ <div class="product-info">
+ <div class="product-name">मोठे शेंगदाणे </div>
+ <div class="product-price">180 रुपये किलो</div>
+ <div class="product-desc"></div>
+ 
+ <button class="btn-add-to-cart" onclick="addToCart('मोठे शेंगदाणे ', '180 रुपये किलो')">
+ <i class="fas fa-shopping-cart"></i> कार्टमध्ये जोडा
+ </button>
+ </div>
+ </div>
+ </div>
+ <div class="category-title">मसाले </div>
+ <div class="products-grid">
+ <div class="product-card" data-name="पांढरे तीळ ">
+ <img src="https://gavathishetmal.com/assets/img_139968.webp" class="product-img" loading="lazy">
+ <div class="product-info">
+ <div class="product-name">पांढरे तीळ </div>
+ <div class="product-price">240 रूपये किलो</div>
+ <div class="product-desc"></div>
+ 
+ <button class="btn-add-to-cart" onclick="addToCart('पांढरे तीळ ', '240 रूपये किलो')">
+ <i class="fas fa-shopping-cart"></i> कार्टमध्ये जोडा
+ </button>
+ </div>
+ </div>
+ <div class="product-card" data-name="जिरे ">
+ <img src="https://gavathishetmal.com/assets/img_646424.webp" class="product-img" loading="lazy">
+ <div class="product-info">
+ <div class="product-name">जिरे </div>
+ <div class="product-price">450 रुपये किलो</div>
+ <div class="product-desc"></div>
+ 
+ <button class="btn-add-to-cart" onclick="addToCart('जिरे ', '450 रुपये किलो')">
+ <i class="fas fa-shopping-cart"></i> कार्टमध्ये जोडा
+ </button>
+ </div>
+ </div>
+ <div class="product-card" data-name="मोहरी">
+ <img src="https://gavathishetmal.com/assets/img_388038.webp" class="product-img" loading="lazy">
+ <div class="product-info">
+ <div class="product-name">मोहरी</div>
+ <div class="product-price">180 रुपये किलो</div>
+ <div class="product-desc"></div>
+ 
+ <button class="btn-add-to-cart" onclick="addToCart('मोहरी', '180 रुपये किलो')">
+ <i class="fas fa-shopping-cart"></i> कार्टमध्ये जोडा
+ </button>
+ </div>
+ </div>
+ <div class="product-card" data-name="मोहरी">
+ <img src="https://gavathishetmal.com/assets/img_584990.webp" class="product-img" loading="lazy">
+ <div class="product-info">
+ <div class="product-name">मोहरी</div>
+ <div class="product-price">200 रुपये किलो</div>
+ <div class="product-desc"></div>
+ 
+ <button class="btn-add-to-cart" onclick="addToCart('मोहरी', '200 रुपये किलो')">
+ <i class="fas fa-shopping-cart"></i> कार्टमध्ये जोडा
+ </button>
+ </div>
+ </div>
+ </div>
+ </div>
+
+ <div class="section-card" id="track-order">
+ <h2 class="section-title"><i class="fas fa-shipping-fast"></i> तुमची ऑर्डर ट्रॅक करा (Track Order)</h2>
+ <p style="font-size:13.5px;color:var(--muted);margin-bottom:12px;">तुमचा <b>Order ID</b> (उदा. <code>ORD-2026-1003</code>) किंवा ऑर्डर करताना दिलेला <b>१० अंकी मोबाईल नंबर</b> टाकून ऑर्डरची सद्यस्थिती पहा.</p>
+ <div class="track-search-row">
+   <input type="text" id="trackOrderInput" class="form-control" placeholder="Order ID किंवा 10 अंकी मोबाईल नंबर टाका..." onkeydown="if(event.key==='Enter') handleTrackOrder()">
+   <button type="button" class="btn-submit" onclick="handleTrackOrder()"><i class="fas fa-search"></i> ट्रॅक करा</button>
+ </div>
+ <div id="trackOrderResults"></div>
+ </div>
+
+ <div class="section-card" id="contact">
+ <h2 class="section-title"><i class="fas fa-map-marker-alt"></i> संपर्क माहिती</h2>
+ 
+ <div class="contact-item"><i class="fas fa-home"></i> <div id="contactAddress">H No - 22/2, Harpavade, Ajara Tal: Ajara, Dist: Kolhapur Maharashtra</div></div>
+ 
+ <div class="contact-item"><i class="fas fa-phone-alt"></i> <div><a id="contactPhone" href="tel:9011147755" style="font-weight:bold; color:var(--primary);">9011147755</a> <span style="font-size:12px;color:var(--muted);">(ऑर्डर व माहिती)</span></div></div>
+
+ <div class="contact-item" id="contactUpiPhoneWrap"><i class="fas fa-mobile-alt"></i> <div><a id="contactUpiPhone" href="tel:9552694772" style="font-weight:bold; color:var(--primary);">9552694772</a> <span style="font-size:12px;color:var(--muted);">(UPI / GPay / PhonePe पेमेंट नंबर)</span></div></div>
+
+ <div class="contact-item" id="contactEmailWrap" style="display:none;"><i class="fas fa-envelope"></i> <div><a id="contactEmail" href="mailto:contact@gavathishetmal.com" style="font-weight:bold; color:var(--primary);">contact@gavathishetmal.com</a></div></div>
+ 
+ <div class="social-links" id="contactSocialLinks">
+ <a id="socialFb" href="#" target="_blank" rel="noopener noreferrer" class="s-fb" style="display:none;" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+ <a id="socialIg" href="https://instagram.com/gavathishetmal" target="_blank" rel="noopener noreferrer" class="s-ig" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+ <a id="socialYt" href="https://www.youtube.com/@GavathiShetmal" target="_blank" rel="noopener noreferrer" class="s-yt" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+ </div>
+ 
+ </div>
+
+ <div class="section-card" id="enquiry">
+ <h2 class="section-title"><i class="fas fa-envelope-open-text"></i> ऑनलाइन संपर्क साधा</h2>
+ <div class="form-group">
+ <label>तुमचे नाव:</label>
+ <input type="text" id="eqName" class="form-control" placeholder="Your Name">
+ </div>
+ <div class="form-group">
+ <label>गाव / शहर:</label>
+ <input type="text" id="eqCity" class="form-control" placeholder="Your Address">
+ </div>
+ <div class="form-group">
+ <label>काय माहिती हवी आहे?:</label>
+ <textarea id="eqMsg" class="form-control" rows="3" placeholder="Your Message"></textarea>
+ </div>
+ <button class="btn-submit" onclick="sendGeneralEnquiry()"><i class="fab fa-whatsapp"></i> WhatsApp वर पाठवा</button>
+ </div>
+
+ <div class="section-card" id="faq">
+ <h2 class="section-title"><i class="fas fa-question-circle"></i> इतर महत्वाची माहिती</h2>
+ <details>
+ <summary>About Us</summary>
+ <div class="faq-content">Gavathi Shetmal is an initiative by Rasai Agro, Harpavade, led by Mr. Nitin Shivaji Malekar. We are dedicated to bringing authentic, farm-fresh produce directly from the fertile lands of Ajara, Bhudargad, Chandgad, and Gadhinglaj (Kolhapur) to your doorstep in Mumbai. Our mission is to bridge the gap between hardworking farmers and health-conscious urban consumers by providing 100% natural and high-quality vegetables, fruits, and grains.</div>
+ </details>
+ <details>
+ <summary>Terms &amp; Conditions</summary>
+ <div class="faq-content">By accessing this website, you agree to comply with our service policies.
+All products are subject to availability.
+Prices of fresh produce may fluctuate based on market conditions.
+We reserve the right to refuse service to anyone for any reason at any time.</div>
+ </details>
+ <details>
+ <summary>Privacy Policy</summary>
+ <div class="faq-content">We collect only essential information (Name, Address, Phone) required for order processing and delivery.
+Your data is strictly confidential and will never be shared with third parties for marketing purposes.
+We use secure methods to store and process your information.</div>
+ </details>
+ <details>
+ <summary>Order &amp; Cancellation Policy</summary>
+ <div class="faq-content">Orders: Orders can be placed via our website or WhatsApp.
+Cancellation: Since we deal with perishable goods (fresh vegetables/fruits), orders once dispatched cannot be cancelled.
+Modifications: Any changes to the order must be made within 2 hours of placement.</div>
+ </details>
+ <details>
+ <summary>Payment Methods</summary>
+ <div class="faq-content">We accept the following payment methods:
+UPI: Google Pay, PhonePe, Paytm on 9552694772.
+Cash on Delivery (COD): Available for select locations in Mumbai.
+Bank Transfer / Online: Details available on request.</div>
+ </details>
+ <details>
+ <summary>Shipping &amp; Delivery</summary>
+ <div class="faq-content">We deliver across Mumbai and suburban areas.
+Delivery is scheduled on specific days to ensure maximum freshness.
+Shipping charges may apply based on the order value and delivery location.</div>
+ </details>
+ <details>
+ <summary>Contact Us</summary>
+ <div class="faq-content">Admin: Mr. Nitin Shivaji Malekar
+Business Name: Rasai Agro, Harpavade
+Address: H No - 22/2, Harpavade, Ajara, Tal: Ajara, Dist: Kolhapur, Maharashtra.
+Phone Number: &#43;91 9011147755
+Website: www.gavathishetmal.com</div>
+ </details>
+ </div>
+ 
+ <div id="appInstallCard">
+ <img src="https://gavathishetmal.com/assets/img_670175.webp" class="app-icon" alt="App Icon">
+ <h2>Gavathi Shetmal ॲप इन्स्टॉल करा</h2>
+ <p>आमच्यासोबत जोडलेले राहण्यासाठी आणि ताज्या अपडेट्ससाठी आमचे अधिकृत ॲप डाऊनलोड करा.</p>
+ 
+ <div class="app-features-list">
+ <div><i class="fas fa-bolt"></i> जलद आणि सोपी ORDER प्रक्रिया</div>
+ <div><i class="fas fa-bell"></i> नवीन उत्पादनांच्या सूचना (Notifications)</div>
+ <div><i class="fas fa-mobile-alt"></i> एका क्लिकवर सर्व माहिती</div>
+ </div>
+ 
+ <div style="margin-top:10px;">
+ <button id="installBtnLarge" class="install-btn-large">
+ <i class="fas fa-download"></i> Install Our App
+ </button>
+ </div>
+ </div>
+
+ </div> 
+ 
+ <footer style="text-align: center; padding: 20px; color: #777; font-size: 13px; margin-top: 20px;">
+        &copy; 2026 Gavathi Shetmal. All Rights Reserved.
+ </footer>
+
+ <a id="floatingWaLink" href="https://wa.me/919011147755?text=%E0%A4%A8%E0%A4%AE%E0%A4%B8%E0%A5%8D%E0%A4%95%E0%A4%BE%E0%A4%B0,%20%E0%A4%AE%E0%A4%B2%E0%A4%BE%20%E0%A4%AE%E0%A4%BE%E0%A4%B9%E0%A4%BF%E0%A4%A4%E0%A5%80%20%E0%A4%B9%E0%A4%B5%E0%A5%80%20%E0%A4%86%E0%A4%B9%E0%A5%87." target="_blank" rel="noopener noreferrer" class="floating-action" aria-label="WhatsApp Chat">
+ <i class="fab fa-whatsapp"></i>
+ </a>
+
+ <!-- Offer Popup Modal -->
+ <div id="offerModal" class="popup-modal" onclick="if(event.target===this) closePopup()">
+   <div class="popup-content">
+     <span class="popup-close" onclick="closePopup()" aria-label="Close">&times;</span>
+     <div class="popup-header" id="offerPopupTitle">खास ऑफर</div>
+     <div class="popup-body" id="offerPopupBody" style="white-space:pre-wrap;"></div>
+   </div>
+ </div>
+
+ <!-- Custom Page Reader Modal (replaces broken external .html links) -->
+ <div id="customPageModal" class="popup-modal" onclick="if(event.target===this) closeCustomPage()">
+   <div class="popup-content" style="max-width:650px; text-align:left;">
+     <span class="popup-close" onclick="closeCustomPage()" aria-label="Close">&times;</span>
+     <div class="popup-header" id="cpModalTitle" style="background:linear-gradient(135deg,#18552b,#287a3d);">माहिती</div>
+     <div id="cpModalImgWrap" style="display:none;"><img id="cpModalImg" src="" alt="" style="width:100%;max-height:220px;object-fit:cover;display:block;"></div>
+     <div class="cp-modal-body" id="cpModalContent"></div>
+     <div style="padding:12px 20px; border-top:1px solid #eee; display:flex; justify-content:flex-end; gap:10px;">
+       <a id="cpModalCta" href="#products" onclick="closeCustomPage()" class="btn-submit" style="width:auto; padding:8px 18px; font-size:14px;">पुढे पहा</a>
+     </div>
+   </div>
+ </div>
+ 
+ <!-- Order Confirmation Modal -->
+ <div id="orderConfirmModal" class="popup-modal" onclick="if(event.target===this) closeOrderConfirm()">
+   <div class="popup-content" style="max-width:440px;">
+     <span class="popup-close" onclick="closeOrderConfirm()" aria-label="Close">&times;</span>
+     <div class="popup-header" style="background:linear-gradient(135deg,#18552b,#287a3d);"><i class="fas fa-check-circle"></i> ऑर्डर नोंदवली गेली!</div>
+     <div class="popup-body" id="orderConfirmBody"></div>
+   </div>
+ </div>
+
+ <div id="cartSidebarOverlay" onclick="toggleCart(false)" style="position: fixed; display: none; width: 100%; height: 100%; top: 0; left: 0; background-color: rgba(0,0,0,0.6); z-index: 2500; cursor: pointer;"></div>
+ <div id="cartSidebar" style="height: 100%; width: 100%; max-width: 400px; position: fixed; z-index: 3000; top: 0; right: -420px; background-color: white; transition: 0.3s; box-shadow: -2px 0 15px rgba(0,0,0,0.2); display: flex; flex-direction: column;">
+ <div style="padding: 18px 20px; background: var(--primary); color: white; display: flex; justify-content: space-between; align-items: center;">
+ <h3 style="margin:0; font-size: 18px;"><i class="fas fa-shopping-cart"></i> तुमची कार्ट (Shopping Cart)</h3>
+ <span onclick="toggleCart(false)" style="font-size: 24px; cursor: pointer; font-weight: bold; padding: 5px;">&times;</span>
+ </div>
+ 
+ <div id="cartItemsList" style="flex: 1; overflow-y: auto; padding: 15px;"></div>
+ 
+ <div id="checkoutFormSection" style="padding: 15px; border-top: 2px solid #eee; background: #f9f9f9; max-height: 55%; overflow-y: auto; display: none;">
+ <h4 style="margin-bottom: 12px; color: var(--text-dark); border-bottom: 1px solid #ddd; padding-bottom: 5px;"><i class="fas fa-truck"></i> डिलिव्हरीचा पत्ता आणि माहिती</h4>
+ <div class="form-group">
+ <label>ग्राहकाचे नाव:</label>
+ <input type="text" id="custName" class="form-control" placeholder="उदा. रामदास सावंत">
+ </div>
+ <div class="form-group">
+ <label>मोबाईल नंबर (10 अंकी):</label>
+ <input type="tel" id="custPhone" class="form-control" placeholder="उदा. 9876543210">
+ </div>
+ <div class="form-group">
+ <label>ईमेल आयडी (पावतीसाठी - पर्यायी):</label>
+ <input type="email" id="custEmail" class="form-control" placeholder="उदा. name@email.com">
+ </div>
+ <div class="form-group">
+ <label>संपूर्ण पत्ता (घर नं., गल्ली, गाव, तालुका):</label>
+ <textarea id="custAddress" class="form-control" rows="2" placeholder="माल पोहोचवण्याचा अचूक पत्ता लिहा"></textarea>
+ </div>
+ <div class="form-group">
+ <label>पेमेंट पर्याय:</label>
+ <select id="paymentModeSelect" class="form-control" onchange="togglePaymentDetails()">
+ <option value="COD">Cash on Delivery (COD — घरपोच रोख)</option>
+ <option value="UPI">UPI / Google Pay / PhonePe / Paytm (9552694772)</option>
+ <option value="Online">Pay Online (Card / NetBanking)</option>
+ </select>
+ </div>
+ <div id="upiPaymentBox" class="upi-box" style="display:none;">
+   <div style="font-weight:700;color:var(--primary-dark);"><i class="fas fa-mobile-alt"></i> UPI पेमेंट तपशील</div>
+   <div class="upi-apps">
+     <span class="upi-app-pill">Google Pay</span>
+     <span class="upi-app-pill">PhonePe</span>
+     <span class="upi-app-pill">Paytm</span>
+     <span class="upi-app-pill">BHIM UPI</span>
+   </div>
+   <div class="upi-num-row">
+     <div>
+       <div style="font-size:11px;color:var(--muted);">पेमेंट मोबाईल नंबर:</div>
+       <div class="upi-num-val" id="upiDisplayPhone">9552694772</div>
+     </div>
+     <button type="button" class="upi-copy-btn" onclick="copyUpiPhone()"><i class="fas fa-copy"></i> Copy</button>
+   </div>
+   <div id="upiIdRow" style="display:none;font-size:12.5px;margin-bottom:6px;">UPI ID: <b id="upiDisplayId"></b></div>
+   <div style="font-size:12.5px;margin-bottom:8px;">एकूण देय रक्कम: <b style="color:var(--primary-dark);">₹<span id="upiPayAmount">0</span></b></div>
+   <div class="form-group" style="margin-bottom:8px;">
+     <label style="font-size:12px;">पेमेंट केल्यानंतर UTR / Transaction ID टाका (पर्यायी):</label>
+     <input type="text" id="custUtr" class="form-control" style="min-height:38px;padding:8px 10px;font-size:13px;" placeholder="उदा. 432198765432 किंवा GPay Ref No.">
+   </div>
+   <div style="display:flex;gap:8px;flex-wrap:wrap;">
+     <a id="upiDeepLinkBtn" href="#" style="display:none;flex:1;text-align:center;background:var(--primary-dark);color:#fff;padding:7px 10px;border-radius:8px;font-size:12px;font-weight:700;">UPI App उघडा</a>
+     <a id="upiWaProofBtn" href="https://wa.me/919552694772" target="_blank" rel="noopener noreferrer" style="flex:1;text-align:center;background:#25D366;color:#fff;padding:7px 10px;border-radius:8px;font-size:12px;font-weight:700;"><i class="fab fa-whatsapp"></i> स्क्रीनशॉट पाठवा</a>
+   </div>
+ </div>
+ </div>
+ 
+ <div style="padding: 14px 15px; border-top: 1px solid #eee; background: white;">
+ <div id="cartCouponArea" style="display:none;">
+   <div class="coupon-box">
+     <input type="text" id="couponInput" placeholder="कूपन कोड (उदा. GAON10)">
+     <button type="button" onclick="applyCartCoupon()">लागू करा</button>
+   </div>
+   <div id="couponStatusMsg" style="font-size:12px; margin-bottom:6px; display:none;"></div>
+ </div>
+ <div id="cartDiscountRow" style="display:none; justify-content:space-between; font-size:14px; color:var(--primary-dark); margin-bottom:4px;">
+   <span>सवलत (<span id="appliedCouponCode"></span>):</span>
+   <span>-₹<span id="cartDiscountAmount">0</span></span>
+ </div>
+ <div style="display: flex; justify-content: space-between; font-weight: bold; font-size: 18px; margin-bottom: 10px; color: var(--text-dark);">
+ <span>एकूण रक्कम:</span>
+ <span>₹<span id="cartTotalAmount">0</span></span>
+ </div>
+ <button id="btnCartAction" type="button" onclick="proceedToCheckoutStep()" class="btn-submit" style="width: 100%;">
+                ऑर्डर करण्यासाठी पुढे जा <i class="fas fa-arrow-right"></i>
+ </button>
+ </div>
+ </div>
+
+ <script id="safeSiteData" type="application/json">
+        {"basicInfo":{"businessName":"गावठी शेतमाल","slogan":"शिवारातून थेट ताटात ...","whatsappNo":"9011147755","themeColor":"#28a745","logo":"https://gavathishetmal.com/assets/img_670175.webp","englishName":"Gavathi Shetmal"},"offerPopup":{"active":"no","title":"SUMMER बंपर धमाका ..","message":"सर्व उत्पादनावर 5% खास सूट ..\nत्वरा करा !!!"},"slider":["https://gavathishetmal.com/assets/img_128735.webp","https://gavathishetmal.com/assets/img_987838.webp"],"faqs":[{"q":"About Us","a":"Gavathi Shetmal is an initiative by Rasai Agro, Harpavade, led by Mr. Nitin Shivaji Malekar. We are dedicated to bringing authentic, farm-fresh produce directly from the fertile lands of Ajara, Bhudargad, Chandgad, and Gadhinglaj (Kolhapur) to your doorstep in Mumbai. Our mission is to bridge the gap between hardworking farmers and health-conscious urban consumers by providing 100% natural and high-quality vegetables, fruits, and grains."},{"q":"Terms & Conditions","a":"By accessing this website, you agree to comply with our service policies.\nAll products are subject to availability.\nPrices of fresh produce may fluctuate based on market conditions.\nWe reserve the right to refuse service to anyone for any reason at any time."},{"q":"Privacy Policy","a":"We collect only essential information (Name, Address, Phone) required for order processing and delivery.\nYour data is strictly confidential and will never be shared with third parties for marketing purposes.\nWe use secure methods to store and process your information."},{"q":"Order & Cancellation Policy","a":"Orders: Orders can be placed via our website or WhatsApp.\nCancellation: Since we deal with perishable goods (fresh vegetables/fruits), orders once dispatched cannot be cancelled.\nModifications: Any changes to the order must be made within 2 hours of placement."},{"q":"Payment Methods","a":"We accept the following payment methods:\nUPI: Google Pay, PhonePe, Paytm.\nCash on Delivery (COD): Available for select locations in Mumbai.\nBank Transfer: Details available on request."},{"q":"Shipping & Delivery","a":"We deliver across Mumbai and suburban areas.\nDelivery is scheduled on specific days to ensure maximum freshness.\nShipping charges may apply based on the order value and delivery location."},{"q":"Contact Us","a":"Admin: Mr. Nitin Shivaji Malekar\nBusiness Name: Rasai Agro, Harpavade\nAddress: H No - 22/2, Harpavade, Ajara, Tal: Ajara, Dist: Kolhapur, Maharashtra.\nPhone Number: +91 9011147755\nWebsite: www.gavathishetmal.com"}],"features":[{"icon":"fas fa-check-circle","text":"100% नैसर्गिक व अस्सल शेतमाल"},{"icon":"fas fa-check-circle","text":"थेट शेतातून ग्राहकांपर्यंत"},{"icon":"fas fa-check-circle","text":"केमिकल फ्री व नैसर्गिकरीत्या पिकवलेली फळे व भाज्या"}],"categories":[{"id":1775623994693,"name":"रानभाज्या","products":[{"name":"फांद/फांग भाजी","desc":"बांध, माळावर सपाट किंवा झुडपांवर वाढतात जुलै, ऑगस्ट दरम्यान चवदार लागतात. यात खनिजे, फॉस्फरस, तंतुमय घटक मोठ्या प्रमाणात असल्याने, भूक लागते, पोट साफ पित्तशामक असतात","price":"50 रुपये ","image":"https://gavathishetmal.com/assets/img_461594.webp"},{"name":"कर्टुले","desc":"चवीला उत्कृष्ट आणि औषधी गुणांचा खजिना असलेली ही दुर्मिळ रानभाजी शरीराची प्रतिकारशक्ती वाढवण्यासाठी सर्वोत्तम आहे!\"","price":"20 रुपये","image":"https://gavathishetmal.com/assets/img_209643.webp"},{"name":"तांदुळजा","desc":"भाजी क जीवनसत्वाचा मोठा खजिना आहे. त्वचा उजळते, तापात उपयुक्त, विष नाशक, मुळव्याधावर गुणकारी, यकृत मजबूत करते. दारूच्या व्यसनी लोकांना महत्त्वाचे औषध आहे.","price":"","image":"https://gavathishetmal.com/assets/img_483588.webp"},{"name":"पाथरी","desc":"कमी पर्जन्यमान असलेल्या पठारावर, माळरानावर सर्वत्र उपलब्ध, करडईच्या पानासारखी दिसते. कफनाशक, स्तनदा मातांना, अशक्त व्यक्तींना उपयोग","price":"","image":"https://gavathishetmal.com/assets/img_699763.webp"},{"name":"कुरडू","desc":"पित्तशामक, पाचक, त्वचा विकार, चरबी कमी करण्यासाठी, मधुमेह नियंत्रणात आणण्यासाठी उपयोग. मुतखडा या आजारावर गुणकारी. सलग आठ दहा दिवस जेवणात वाटीभर असल्यास मुतखडा विरघळवते. खाल्ल्याने लघवी जास्त प्रमाणात होते. किडनी साफ करते.","price":"","image":"https://gavathishetmal.com/assets/img_648427.webp"},{"name":"काटेरी/रान भेंडी","desc":"\"हाडांच्या आरोग्यासाठी आणि सांधेदुखीवर अत्यंत गुणकारी असणारी पावसाळ्यातील दुर्मिळ व पौष्टिक औषधी रानभाजी!\"","price":"","image":"https://gavathishetmal.com/assets/img_208428.webp"},{"name":"चाई/जाईचा मोहर","desc":"","price":"","image":"https://gavathishetmal.com/assets/img_313087.webp"}]},{"id":1775624387105,"name":"फळे","products":[{"name":"हापूस आंबा ","desc":"","price":"","image":"https://gavathishetmal.com/assets/img_114202.webp"},{"name":"काजूगर ","desc":"उत्तम प्रतीचे काजूगर ","price":"","image":"https://gavathishetmal.com/assets/img_458979.webp"},{"name":"फणस ","desc":"","price":"300 रूपये ","image":"https://gavathishetmal.com/assets/img_939729.webp"}]},{"id":1778167374083,"name":" तांदूळ (आजरा)","products":[{"name":"आजरा घनसाळ","desc":"आजरा घनसाळ हा कोल्हापूर परिसरातील प्रसिद्ध सुगंधी तांदूळ असून त्याची चव, सुगंध आणि मऊपणा यामुळे प्रत्येक जेवण खास बनते.","price":"180 रुपये (किलो)","image":"https://gavathishetmal.com/assets/img_715259.webp"},{"name":"काळ जिरगा ","desc":"काळा जिरगा तांदूळ हा पारंपरिक सुगंधी आणि बारीक दाण्याचा प्रीमियम तांदूळ आहे. उत्कृष्ट चव, नैसर्गिक सुगंध आणि मऊपणामुळे तो दैनंदिन जेवण तसेच खास पदार्थांसाठी उत्तम पर्याय आहे.","price":"180 रुपये (किलो)","image":""},{"name":"दफ्तरी ","desc":"स्वच्छ दाणे, मऊपणा आणि रोजच्या जेवणासाठी उत्तम तांदूळ.","price":"90 रुपये ","image":"https://gavathishetmal.com/assets/img_103615.webp"},{"name":"सारथी ","desc":"लांब दाणे, मऊपणा आणि उत्कृष्ट गुणवत्तेमुळे रोजच्या वापरासाठी उत्तम तांदूळ","price":"90  रुपये","image":"https://gavathishetmal.com/assets/img_853990.webp"},{"name":"आंबे मोहर ","desc":"नैसर्गिक सुगंध, मऊपणा आणि खास चवीसाठी प्रसिद्ध पारंपरिक तांदूळ.","price":"180  रुपये","image":"https://gavathishetmal.com/assets/img_155584.webp"}]},{"id":1778595371893,"name":"","products":[]},{"id":1779383002983,"name":"कडधान्य ","products":[{"name":"मूग ","desc":"\"आरोग्यासाठी अत्यंत पौष्टिक, चविष्ट आणि रोजच्या आहारात असायलाच हवेत असे अस्सल  मूग!\"","price":"160 रुपये किलो","image":"https://gavathishetmal.com/assets/img_135091.webp"},{"name":"लाल चवळी ","desc":"रोजच्या जेवणात आरोग्याची आणि उत्तम चवीची हमी देणारी अस्सल गावरान लाल चवळी!\"","price":" 160रुपये किलो ","image":"https://gavathishetmal.com/assets/img_805124.webp"},{"name":"मसूर डाळ","desc":"कमी वेळेत शिजणारी, चविष्ट आणि आरोग्यासाठी अत्यंत हलकी व पौष्टिक प्रीमियम मसूर डाळ!\"","price":"140 रुपये किलो","image":"https://gavathishetmal.com/assets/img_733606.webp"},{"name":"हिरवा वाटाणा","desc":"सकस आरोग्यासाठी आणि प्रत्येक भाजीची चव वाढवण्यासाठी नक्की खरेदी करा अस्सल हिरवा वाटाणा!\"","price":"180 रुपये","image":"https://gavathishetmal.com/assets/img_167151.webp"},{"name":"पांढरा वाटाणा ","desc":"अस्सल घरगुती चवीचा रगडा आणि चविष्ट उसळ बनवण्यासाठी आजच खरेदी करा शुद्ध पांढरा वाटाणा!\"","price":"120 रुपये किलो ","image":"https://gavathishetmal.com/assets/img_798426.webp"},{"name":"छोले ","desc":"क्वालिटी: निवडक, स्वच्छ आणि मोठ्या टपोरी आकाराचे छोले.\n\nफायदा: १००% केमिकल-मुक्त आणि प्रोटीनने परिपूर्ण.\n\nवापर: छोले भटुरे, चणा मसाला आणि उसळीसाठी एकदम परफेक्ट.","price":"180 रुपये (किलो)","image":"https://gavathishetmal.com/assets/img_225338.webp"},{"name":"मटकी ","desc":"क्वालिटी: निवडक, स्वच्छ आणि गावरान दर्जाची मटकी.\n\nफायदा: प्रोटीनने भरपूर आणि मोड (Sprouts) आणण्यासाठी सर्वोत्तम.\n\nवापर: चविष्ट मिसळ, मटकीची उसळ आणि सुकी भाजी बनवण्यासाठी परफेक्ट","price":"200 रुपये किलो","image":"https://gavathishetmal.com/assets/img_388112.webp"},{"name":"हरभरा डाळ","desc":"","price":"120 रुपये किलो","image":"https://gavathishetmal.com/assets/img_894126.webp"},{"name":"तूरडाळ ","desc":"","price":"160 रुपये किलो","image":"https://gavathishetmal.com/assets/img_779383.webp"},{"name":"ज्वारी","desc":"","price":"70 रुपये किलो","image":"https://gavathishetmal.com/assets/img_372346.webp"},{"name":"ज्वारी","desc":"","price":"80 रुपये किलो","image":"https://gavathishetmal.com/assets/img_686677.webp"},{"name":"गहू","desc":"","price":"50 रुपये किलो","image":"https://gavathishetmal.com/assets/img_476260.webp"},{"name":"गहू","desc":"","price":"40 रुपये किलो","image":"https://gavathishetmal.com/assets/img_643594.webp"},{"name":"खपली गहू","desc":"","price":"120 रुपये किलो","image":"https://gavathishetmal.com/assets/img_392938.webp"},{"name":"खपली गहू","desc":"","price":"110 रुपये किलो","image":"https://gavathishetmal.com/assets/img_118084.webp"},{"name":"नाचणी ","desc":"","price":"70 रुपये किलो","image":"https://gavathishetmal.com/assets/img_735031.webp"},{"name":"नाचणी ","desc":"","price":"80 रुपये किलो ","image":"https://gavathishetmal.com/assets/img_894469.webp"},{"name":"बाजरी ","desc":"","price":"60 रुपये किलो","image":"https://gavathishetmal.com/assets/img_688560.webp"},{"name":"बाजरी ","desc":"","price":"50 रुपये किलो","image":"https://gavathishetmal.com/assets/img_617568.webp"},{"name":"कडवे वाल ","desc":"","price":"","image":"https://gavathishetmal.com/assets/img_578236.webp"},{"name":"भरडे  मूग ","desc":"","price":"","image":"https://gavathishetmal.com/assets/img_324249.webp"},{"name":"हिरवा चना","desc":"","price":"","image":"https://gavathishetmal.com/assets/img_120898.webp"},{"name":"पापडी वाल","desc":"","price":"","image":"https://gavathishetmal.com/assets/img_990408.webp"},{"name":"उडीद डाळ","desc":"","price":"","image":"https://gavathishetmal.com/assets/img_964535.webp"}]},{"id":1779532867613,"name":"ड्राय फ्रुटस ","products":[{"name":"जर्दाळू ","desc":"","price":"600 रुपये किलो","image":"https://gavathishetmal.com/assets/img_501849.webp"},{"name":"जर्दाळू ","desc":"","price":"700 रुपये किलो","image":"https://gavathishetmal.com/assets/img_334144.webp"},{"name":"काजू ","desc":"","price":"920 रुपये किलो","image":"https://gavathishetmal.com/assets/img_345766.webp"},{"name":"काजू ","desc":"","price":"880 रुपये किलो","image":"https://gavathishetmal.com/assets/img_330367.webp"},{"name":"बदाम ","desc":"","price":"900 रुपये  किलो","image":"https://gavathishetmal.com/assets/img_748785.webp"},{"name":"भाजके बदाम","desc":"","price":"1100 रुपये किलो","image":"https://gavathishetmal.com/assets/img_146585.webp"},{"name":"भाजके बदाम","desc":"","price":"1000 रुपये किलो","image":"https://gavathishetmal.com/assets/img_615798.webp"},{"name":"अक्रोड","desc":"","price":"1800 रुपये किलो","image":"https://gavathishetmal.com/assets/img_141414.webp"},{"name":"अक्रोड ","desc":"","price":"1700 रुपये किलो","image":"https://gavathishetmal.com/assets/img_161822.webp"},{"name":"मनुका","desc":"","price":"600 रुपये किलो","image":"https://gavathishetmal.com/assets/img_871502.webp"},{"name":"काळा मनुका ","desc":"","price":"600 रुपये किलो","image":"https://gavathishetmal.com/assets/img_557957.webp"},{"name":"काजू कनी","desc":"","price":"600 रुपये किलो","image":"https://gavathishetmal.com/assets/img_291361.webp"},{"name":"काजू तुकडा","desc":"","price":"800 रुपये किलो","image":"https://gavathishetmal.com/assets/img_374101.webp"},{"name":"काजू कनी ","desc":"","price":"580 रुपये किलो ","image":"https://gavathishetmal.com/assets/img_827545.webp"},{"name":"काजू तुकडा ","desc":"","price":"840 रुपये किलो ","image":"https://gavathishetmal.com/assets/img_894074.webp"},{"name":"काजू पाकळी ","desc":"","price":"900 रुपये किलो","image":"https://gavathishetmal.com/assets/img_405828.webp"},{"name":"काजू पाकळी ","desc":"","price":"850 रुपये किलो","image":"https://gavathishetmal.com/assets/img_899971.webp"},{"name":"खारे काजू","desc":"","price":"950 रूपये किलो","image":"https://gavathishetmal.com/assets/img_468192.webp"},{"name":"खारे काजू","desc":"","price":"900 रुपये किलो ","image":"https://gavathishetmal.com/assets/img_175943.webp"},{"name":"लहान शेंगदाणे ","desc":"","price":"180 रुपये किलो","image":"https://gavathishetmal.com/assets/img_489912.webp"},{"name":"मोठे शेंगदाणे ","desc":"","price":"180 रुपये किलो","image":"https://gavathishetmal.com/assets/img_429046.webp"}]},{"id":1779532971268,"name":"","products":[]},{"id":1779532972551,"name":"","products":[]},{"id":1779770449923,"name":"मसाले ","products":[{"name":"पांढरे तीळ ","desc":"","price":"240 रूपये किलो","image":"https://gavathishetmal.com/assets/img_139968.webp"},{"name":"जिरे ","desc":"","price":"450 रुपये किलो","image":"https://gavathishetmal.com/assets/img_646424.webp"},{"name":"मोहरी","desc":"","price":"180 रुपये किलो","image":"https://gavathishetmal.com/assets/img_388038.webp"},{"name":"मोहरी","desc":"","price":"200 रुपये किलो","image":"https://gavathishetmal.com/assets/img_584990.webp"}]}],"customPages":[{"title":"सेंद्रिय शेती","slug":"organic-farming","image":"https://gavathishetmal.com/assets/img_621445.webp","youtubeUrl":"","content":"आजच्या रासायनिक युगात आपल्या कुटुंबाला शुद्ध आणि विषमुक्त अन्न देणे हे मोठे आव्हान बनले आहे. हीच गरज ओळखून 'गावठी शेतमाल' तुमच्यासाठी घेऊन आला आहे संपूर्ण सेंद्रिय (Organic) पद्धतीने पिकवलेली धान्ये, डाळी आणि पालेभाज्या.\n\n🌱 आम्ही आमचा शेतमाल कसा पिकवतो? (रासायनिक खतांना पूर्ण फाटा)\nआमच्या शेतात युरिया, फॉस्फेट किंवा इतर कोणत्याही घातक रासायनिक खतांचा आणि कीटकनाशकांचा शून्य वापर केला जातो. आम्ही पिकांच्या वाढीसाठी खालील पारंपरिक पद्धतींचा वापर करतो:\n\nनैसर्गिक खतांचा वापर: जमिनीची सुपीकता वाढवण्यासाठी फक्त शेणखत, गांडूळखत, आणि वनस्पतींपासून बनवलेले कंपोस्ट खत वापरले जाते.\n\nपारंपरिक पीक संरक्षण: पिकांवर पडणाऱ्या किडींपासून रक्षण करण्यासाठी रासायनिक औषधांऐवजी कडुनिंबाचा अर्क, दशपर्णी अर्क आणि गोमूत्र यांसारख्या पूर्णपणे जैविक पद्धतींचा वापर केला जातो.\n\nशुद्ध पाणी आणि हवा: कोल्हापूरच्या डोंगरदऱ्यांमधील शुद्ध हवेत आणि नैसर्गिक पाण्याच्या जोरावर हा शेतमाल नैसर्गिक गतीने पिकवला जातो, त्याला कृत्रिमरित्या पिकवले जात नाही.\n\n✨ सेंद्रिय (Organic) अन्नाचे महत्त्व आणि आरोग्याला होणारे फायदे:\n1. अस्सल गावरान चव: रासायनिक प्रक्रियेशिवाय नैसर्गिकरित्या पिकलेल्या अन्नाला एक वेगळाच सुवास आणि अस्सल गावरान चव असते, जी शरीराला तृप्त करते.\n2. भरपूर पोषण मूल्य (Nutrients): सेंद्रिय अन्नामध्ये व्हिटॅमिन्स, मिनरल्स आणि अँटी-ऑक्सिडंट्सचे प्रमाण जास्त असते, जे तुमच्या शरीराला ऊर्जा देतात.\n3. गंभीर आजारांपासून बचाव: केमिकल्सयुक्त अन्न खाल्ल्याने कॅन्सर, डायबिटीस आणि पोटाचे विकार वाढतात. सेंद्रिय अन्न तुमच्या कुटुंबाला या गंभीर आजारांपासून दूर ठेवते.\n4. लहान मुलांच्या वाढीसाठी उत्तम: वाढत्या वयाच्या मुलांसाठी विषमुक्त आणि नैसर्गिक अन्न मिळणे अत्यंत आवश्यक आहे, जे त्यांची रोगप्रतिकारक शक्ती मजबूत करते.\n5. जमिनीचे आणि पर्यावरणाचे रक्षण: जेव्हा तुम्ही सेंद्रिय माल खरेदी करता, तेव्हा तुम्ही अप्रत्यक्षपणे आपली माती आणि पाणी दूषित होण्यापासून वाचवत असता.\n\n\"आरोग्य हीच खरी संपत्ती आहे. आजच रासायनिक अन्नाचा त्याग करा आणि आपल्या कुटुंबाला 'गावठी शेतमाल'च्या माध्यमातून शुद्ध, ताजी आणि सेंद्रिय आरोग्याची भेट द्या!\"","btnText":"ताजा शेतमाल खरेदी करा","btnUrl":"https://gavathishetmal.com/#products"},{"title":"ॲग्रो टुरिझम","slug":"agro-tourism","image":"","youtubeUrl":"","content":"शहराच्या धकाधकीतून एक ब्रेक... निसर्गाच्या कुशीत, मातीच्या सानिध्यात!\n\nकाँक्रीटच्या जंगलात, ट्रॅफिकमध्ये आणि लॅपटॉपच्या स्क्रीनसमोर थकला आहात? तुम्हाला आणि तुमच्या मुलांना खऱ्या निसर्गाचा, मोकळ्या हवेचा आणि अस्सल गावाकडच्या जीवनाचा अनुभव द्यायचा आहे? मग 'गावठी शेतमाल' आयोजित ॲग्रो टुरिझम (कृषी पर्यटन) तुमच्या स्वागतासाठी सज्ज आहे!\n\nकोल्हापूरच्या निसर्गरम्य आजरा, भुदरगड आणि चंदगडच्या डोंगररांगांमध्ये, खळाळत्या नदीकाठी आणि हिरव्यागार शेतांमध्ये दोन दिवस घालवण्यासाठी आमच्या कृषी पर्यटन केंद्राला नक्की भेट द्या. हा फक्त एक प्रवास नाही, तर आपल्या मुळांशी पुन्हा जोडले जाण्याचा एक सुंदर अनुभव आहे.\n\n🌾 येथे तुम्हाला काय अनुभवता येईल?\nप्रत्यक्ष शेतीचा आनंद: मातीत हात घालण्याची मज्जाच वेगळी! भातलावणी, चिखल तुडवणे, थेट रानातून ताजी फळे आणि सेंद्रिय भाज्या स्वतःच्या हाताने तोडण्याचा आनंद तुम्ही घेऊ शकता.\n\nगावाकडची सफर: बैलगाडीची रपेट, ट्रॅक्टरची सफर आणि आजूबाजूच्या जंगलात सकाळची शांत रपेट (Nature Walk).\n\nमुलांसाठी खास: मोबाईल आणि टीव्हीपासून दूर, मुलांना मोकळ्या मैदानात विटी-दांडू, लपाछपी खेळू द्या. विहिरीत पोहणे आणि गाई-गुरांसोबत वेळ घालवणे हा शहरातल्या मुलांसाठी एक दुर्मिळ ठेवा ठरेल.\n\nरात्रीची शेकोटी (Campfire): रात्रीच्या वेळी निरभ्र आणि चांदण्यांनी भरलेल्या आभाळाखाली, शेकोटीभोवती बसून गाण्यांच्या भेंड्या आणि गप्पांची मैफल रंगवा.\n\n🍲 चुलीवरची अस्सल गावरान मेजवानी (Our Speciality):\nआमच्या ॲग्रो टुरिझमचे सर्वात मोठे आकर्षण म्हणजे आमचे जेवण! इथे गॅसवर नाही, तर मातीच्या चुलीवर स्वयंपाक बनतो.\n\nसकाळची न्याहारी: चुलीवरचा आलं-गवती चहा, ताज्या दुधाचे लोणी आणि गरम भाकरी.\n\nदुपारचे/रात्रीचे जेवण: आमच्याच शेतात पिकलेल्या सेंद्रिय भाज्या, झणझणीत मटकीची उसळ, पिठलं, खर्डा (ठेचा), आजऱ्याचा सुवासिक घनसाळ तांदळाचा भात. (तसेच मागणीनुसार अस्सल कोल्हापुरी तांबडा-पांढरा रस्सा आणि गावरान कोंबडीची मेजवानी!).\n\n🏡 राहण्याची सोय (Eco-friendly Stay):\nइथे फाईव्ह स्टार हॉटेलच्या भिंती नाहीत, तर निसर्गाशी एकरूप होणाऱ्या पारंपरिक कौलारू वास्तू आणि बांबूच्या कुट्या (Cottages) आहेत. जिथे सकाळी पक्षांच्या किलबिलाटाने तुमची झोप उघडेल.\n\n\"तुमचे बालपण ज्या गावात गेले, तेच गाव तुमच्या मुलांना दाखवण्याची हीच ती वेळ. पुढच्या वीकेंडला किंवा सुट्टीत कुटुंबासोबत नक्की या. 'गावठी शेतमाल' तुमची वाट पाहत आहे!\"","btnText":"अधिक माहितीसाठी संपर्क","btnUrl":"https://gavathishetmal.com/#contact"},{"title":"गावठी ट्रान्सपोर्ट","slug":"gavathi-transport","image":"","youtubeUrl":"","content":"शेतकऱ्यांचा माल, थेट शहरातल्या ग्राहकांपर्यंत!\n\nशेतकरी रात्रंदिवस घाम गाळून शेतात उत्तम माल पिकवतो, पण खऱ्या अडचणीला सुरुवात होते ती तो माल योग्य वेळी आणि सुरक्षितपणे मोठ्या शहरातल्या मार्केटपर्यंत पोहोचवताना. वाहतुकीचा वाढता खर्च, वेळेचा अपव्यय आणि मध्यस्थांची साखळी यामुळे बळीराजा अनेकदा संकटात सापडतो.\n\nआमच्या परिसरातील शेतकरी बांधवांची हीच मोठी अडचण सोडवण्यासाठी 'गावठी शेतमाल' ने सुरू केली आहे एक हक्काची आणि सुरक्षित सुविधा – 'गावठी ट्रान्सपोर्ट'!\n\n🚚 'गावठी ट्रान्सपोर्ट' ची प्रमुख वैशिष्ट्ये:\nथेट शहरी मार्केटमध्ये पोहोच: आजरा, भुदरगड, चंदगड आणि गडहिंग्लज या आमच्या परिसरातील गावातून तुमचा ताजा शेतमाल थेट मुंबई, पुणे किंवा कोल्हापूरसारख्या मोठ्या शहरांतील ग्राहकांपर्यंत किंवा मार्केटमध्ये पोहोचवला जातो.\n\nमालाची 100% सुरक्षितता: सेंद्रिय भाजीपाला, फळे, गूळ किंवा कडधान्ये वाहतुकीदरम्यान खराब होऊ नयेत आणि त्यांची ताजेपणा (Freshness) टिकून राहावा, यासाठी पॅकिंग आणि लोडिंगमध्ये विशेष काळजी घेतली जाते.\n\nपरवडणारे आणि रास्त दर: स्थानिक शेतकऱ्यांना खऱ्या अर्थाने आधार देण्यासाठी, आम्ही वाहतुकीचे दर अतिशय रास्त आणि शेतकऱ्यांना परवडतील असेच ठेवले आहेत.\n\nनियमित आणि वेळेवर सेवा: आठवड्यातील ठराविक दिवशी आमची वाहने (पिक-अप/टेम्पो) शहराकडे जातात. यामुळे शेतकऱ्यांना आपला माल कधी काढायचा आणि कसा पाठवायचा, याचे योग्य नियोजन करणे सोपे जाते.\n\n🤝 चला, एकत्र पुढे जाऊया!\nआमचा उद्देश फक्त व्यवसाय करणे हा नाही, तर आपल्या मातीत पिकणाऱ्या अस्सल आणि शुद्ध गावरान मालाला शहरात योग्य ती ओळख आणि भाव मिळवून देणे हा आहे. जर तुम्ही उत्तम दर्जाचा सेंद्रिय किंवा गावरान माल पिकवत असाल, तर ट्रान्सपोर्टची चिंता आता पूर्णपणे विसरून जा.\n\n\"तुम्ही फक्त दर्जेदार शेतमाल पिकवण्यावर लक्ष केंद्रित करा, तो सुरक्षितपणे आणि वेळेवर शहरात पोहोचवण्याची जबाबदारी आता 'गावठी ट्रान्सपोर्ट'ची!\"","btnText":"वाहतुकीसाठी संपर्क करा","btnUrl":"https://gavathishetmal.com/#contact"}],"about":{"description":"अस्सल गावरान चव, थेट शेतकऱ्याच्या बांधावरून!\n'गावठी शेतमाल' हे केवळ एक नाव नसून, कोल्हापूरच्या मातीतील शुद्धता आणि आरोग्याची ती एक खात्री आहे. आजरा, भुदरगड, चंदगड आणि गडहिंग्लज या निसर्गरम्य परिसरातील शेतकऱ्यांच्या कष्टाने पिकलेला 100% नैसर्गिक आणि ताजा शेतमाल आम्ही थेट मुंबईत तुमच्या दारापर्यंत पोहोचवतो. ","ownerName":"श्री. नितीन शिवाजी मळेकर "},"contact":{"address":"H No - 22/2, Harpavade, Ajara Tal: Ajara, Dist: Kolhapur Maharashtra","gmap":"","phone":"9011147755","email":""},"social":{"facebook":"#","instagram":"https://instagram.com/gavathishetmal","youtube":"https://www.youtube.com/@GavathiShetmal"}}    </script>
+
+<script src="gs-store.js"></script>
+<script>
+(function () {
+  'use strict';
+
+  var S = window.GSStore;
+  var esc = S ? S.escapeHtml : function (v) {
+    return String(v == null ? '' : v)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  };
+
+  var safeData = {};
+  try {
+    safeData = JSON.parse(document.getElementById('safeSiteData').textContent);
+  } catch (e) {}
+
+  var webAppUrl = "https://script.google.com/macros/s/AKfycbypJFrwUp8apm1PfGSBeN7TCbgoVy2r5u6YQppClaqNA6UGyxKGR8-9n_4od1tkOiAj/exec";
+  var razorpayKeyId = "YOUR_RAZORPAY_KEY_ID_HERE";
+
+  var cart = [];
+  var appliedCouponCode = '';
+  var selectedCategoryId = 'all';
+  var slideIndex = 0;
+  var slideCount = 0;
+  var slideTimer = null;
+
+  function getWaNumber(state) {
+    var raw = (state && state.siteContent && state.siteContent.basicInfo && state.siteContent.basicInfo.whatsappNo) || '9011147755';
+    var digits = String(raw).replace(/\D/g, '');
+    return digits.length === 10 ? '91' + digits : digits;
+  }
+
+  function formatWaUrl(state, msg) {
+    var num = getWaNumber(state);
+    return 'https://wa.me/' + num + (msg ? ('?text=' + encodeURIComponent(msg)) : '');
+  }
+
+  function showToast(message) {
+    var toast = document.getElementById('gsToast');
+    if (!toast) return;
+    toast.textContent = message;
+    toast.classList.add('show');
+    clearTimeout(window.__gsToastTimer);
+    window.__gsToastTimer = setTimeout(function () { toast.classList.remove('show'); }, 2300);
+  }
+  window.gsShowToast = showToast;
+
+  /* ================= SLIDER ================= */
+  function startSlider(count) {
+    slideCount = count;
+    slideIndex = 0;
+    if (slideTimer) clearInterval(slideTimer);
+    var slider = document.getElementById('slider');
+    if (slider) slider.style.transform = 'translateX(0%)';
+    updateDots();
+    if (count > 1) {
+      slideTimer = setInterval(function () { window.moveSlide(1); }, 3800);
+    }
+  }
+
+  function updateDots() {
+    var dots = document.getElementById('sliderDots');
+    if (!dots) return;
+    dots.querySelectorAll('.slider-dot').forEach(function (d, i) {
+      d.classList.toggle('active', i === slideIndex);
+    });
+  }
+
+  window.moveSlide = function (delta) {
+    if (slideCount <= 1) return;
+    slideIndex = (slideIndex + delta + slideCount) % slideCount;
+    var slider = document.getElementById('slider');
+    if (slider) slider.style.transform = 'translateX(-' + (slideIndex * 100) + '%)';
+    updateDots();
+  };
+
+  window.goToSlide = function (idx) {
+    if (idx < 0 || idx >= slideCount) return;
+    slideIndex = idx;
+    var slider = document.getElementById('slider');
+    if (slider) slider.style.transform = 'translateX(-' + (slideIndex * 100) + '%)';
+    updateDots();
+  };
+
+  /* ================= STOREFRONT RENDER FROM GSStore ================= */
+  function renderStorefront() {
+    if (!S) return;
+    var state = S.getState();
+    var sc = state.siteContent || {};
+    var bi = sc.basicInfo || {};
+    var ab = sc.about || {};
+    var ct = sc.contact || {};
+    var po = sc.promoOffer || {};
+    var fs = sc.featuredSection || { enabled: true, titleMr: 'खास निवडक उत्पादने' };
+
+    /* Header & Branding */
+    if (bi.businessName) {
+      var hBiz = document.getElementById('headerBizName');
+      if (hBiz) hBiz.textContent = bi.businessName;
+    }
+    if (bi.englishName) {
+      var hEng = document.getElementById('headerEngName');
+      if (hEng) hEng.textContent = bi.englishName;
+      var smTitle = document.getElementById('sideMenuTitle');
+      if (smTitle) smTitle.textContent = bi.englishName;
+    }
+    if (bi.logo) {
+      ['headerLogo', 'sideMenuLogo'].forEach(function (id) {
+        var el = document.getElementById(id);
+        if (el) el.src = bi.logo;
+      });
+    }
+    var hWa = document.getElementById('headerWaLink');
+    if (hWa) hWa.href = formatWaUrl(state);
+    var fWa = document.getElementById('floatingWaLink');
+    if (fWa) fWa.href = formatWaUrl(state, 'नमस्कार, मला माहिती हवी आहे.');
+
+    /* Promo Top Bar */
+    var promoBar = document.getElementById('promoTopBar');
+    if (promoBar) {
+      if (po.active && po.bannerText) {
+        promoBar.textContent = po.bannerText;
+        promoBar.style.display = 'block';
+      } else {
+        promoBar.style.display = 'none';
+      }
+    }
+
+    /* Slider Banners */
+    var activeBanners = (sc.banners || []).filter(function (b) { return b && b.active !== false && b.image; });
+    var sliderEl = document.getElementById('slider');
+    var dotsEl = document.getElementById('sliderDots');
+    if (sliderEl && activeBanners.length) {
+      sliderEl.innerHTML = activeBanners.map(function (b) {
+        return '<div class="slide"><img src="' + esc(b.image) + '" alt="' + esc(b.title || 'गावठी शेतमाल') + '"></div>';
+      }).join('');
+      if (dotsEl) {
+        dotsEl.innerHTML = activeBanners.length > 1 ? activeBanners.map(function (_, i) {
+          return '<button type="button" class="slider-dot' + (i === 0 ? ' active' : '') + '" onclick="goToSlide(' + i + ')" aria-label="Slide ' + (i + 1) + '"></button>';
+        }).join('') : '';
+      }
+      startSlider(activeBanners.length);
+    }
+
+    /* About & Contact */
+    var aboutDesc = document.getElementById('aboutDesc');
+    if (aboutDesc && ab.description) aboutDesc.textContent = ab.description;
+    var aboutOwner = document.getElementById('aboutOwner');
+    if (aboutOwner && ab.ownerName) aboutOwner.textContent = 'CEO : ' + ab.ownerName;
+
+    var cAddr = document.getElementById('contactAddress');
+    if (cAddr && ct.address) cAddr.textContent = ct.address;
+    var cPhone = document.getElementById('contactPhone');
+    if (cPhone && ct.phone) {
+      cPhone.textContent = ct.phone;
+      cPhone.href = 'tel:' + ct.phone.replace(/\s+/g, '');
+    }
+    var payCfg = sc.payment || { upiPhone: '9552694772', upiId: '', upiName: 'Gavathi Shetmal', codEnabled: true, upiEnabled: true, onlineEnabled: true };
+    var cUpiWrap = document.getElementById('contactUpiPhoneWrap');
+    var cUpiPhone = document.getElementById('contactUpiPhone');
+    if (cUpiWrap && cUpiPhone) {
+      if (payCfg.upiPhone) {
+        cUpiPhone.textContent = payCfg.upiPhone;
+        cUpiPhone.href = 'tel:' + String(payCfg.upiPhone).replace(/\s+/g, '');
+        cUpiWrap.style.display = 'flex';
+      } else {
+        cUpiWrap.style.display = 'none';
+      }
+    }
+    syncPaymentOptions(payCfg);
+    var cEmailWrap = document.getElementById('contactEmailWrap');
+    var cEmail = document.getElementById('contactEmail');
+    if (cEmailWrap && cEmail) {
+      if (ct.email) {
+        cEmail.textContent = ct.email;
+        cEmail.href = 'mailto:' + ct.email;
+        cEmailWrap.style.display = 'flex';
+      } else {
+        cEmailWrap.style.display = 'none';
+      }
+    }
+    var fb = document.getElementById('socialFb');
+    if (fb) {
+      if (ct.facebook && ct.facebook !== '#') { fb.href = ct.facebook; fb.style.display = 'flex'; }
+      else fb.style.display = 'none';
+    }
+    var ig = document.getElementById('socialIg');
+    if (ig) {
+      if (ct.instagram && ct.instagram !== '#') { ig.href = ct.instagram; ig.style.display = 'flex'; }
+      else ig.style.display = 'none';
+    }
+    var yt = document.getElementById('socialYt');
+    if (yt) {
+      if (ct.youtube && ct.youtube !== '#') { yt.href = ct.youtube; yt.style.display = 'flex'; }
+      else yt.style.display = 'none';
+    }
+
+    /* Categories & Products */
+    var activeCategories = (state.categories || [])
+      .filter(function (c) { return c.status !== 'Inactive' && c.showOnHome !== false && (c.nameMr || c.nameEn); })
+      .sort(function (a, b) { return (a.sortOrder || 99) - (b.sortOrder || 99); });
+
+    var activeProducts = (state.products || []).filter(function (p) { return p.status !== 'Inactive'; });
+    var catProductCounts = {};
+    activeProducts.forEach(function (p) {
+      catProductCounts[p.categoryId] = (catProductCounts[p.categoryId] || 0) + 1;
+    });
+
+    /* Category Filter Chips */
+    var catBar = document.getElementById('categoryFilterBar');
+    if (catBar) {
+      var chipsHtml = '<button type="button" class="page-chip ' + (selectedCategoryId === 'all' ? 'active' : '') + '" onclick="selectCategoryFilter(\'all\')">सर्व (' + activeProducts.length + ')</button>';
+      activeCategories.forEach(function (c) {
+        var cnt = catProductCounts[c.id] || 0;
+        if (cnt > 0) {
+          chipsHtml += '<button type="button" class="page-chip ' + (selectedCategoryId === c.id ? 'active' : '') + '" onclick="selectCategoryFilter(\'' + esc(c.id) + '\')">' + esc(c.nameMr) + ' (' + cnt + ')</button>';
+        }
+      });
+      catBar.innerHTML = chipsHtml;
+    }
+
+    function renderCardHtml(p) {
+      var eff = S.computeEffectivePrice(p);
+      var reg = Number(p.regularPrice) || 0;
+      var stk = Number(p.stock) || 0;
+      var thr = p.lowStockThreshold || (state.settings && state.settings.lowStockThreshold) || 5;
+      var isOut = stk <= 0;
+      var isLow = !isOut && stk <= thr;
+
+      var leftBadge = p.discountPercent > 0 && reg > eff
+        ? '<span class="prod-badge disc">' + p.discountPercent + '% OFF</span>'
+        : (p.featured ? '<span class="prod-badge feat">★ खास</span>' : '<span></span>');
+      var rightBadge = isOut
+        ? '<span class="prod-badge out">स्टॉक संपला</span>'
+        : (isLow ? '<span class="prod-badge low">फक्त ' + stk + ' शिल्लक</span>' : '');
+
+      var imgHtml = (p.images && p.images[0])
+        ? '<img src="' + esc(p.images[0]) + '" class="product-img" loading="lazy" alt="' + esc(p.nameMr) + '">'
+        : '<div class="product-img" style="display:flex;align-items:center;justify-content:center;color:#c2cbc2;"><i class="fas fa-seedling fa-3x"></i></div>';
+
+      var priceHtml = '';
+      if (eff > 0) {
+        var unitTxt = p.priceUnit ? (' / ' + esc(p.priceUnit)) : '';
+        priceHtml = '<div class="price-row"><span class="product-price">₹' + eff + unitTxt + '</span>' +
+          (reg > eff ? '<span class="price-old">₹' + reg + '</span>' : '') + '</div>';
+      } else {
+        priceHtml = '<div class="product-price" style="font-size:13px;color:var(--muted);">ताज्या दरासाठी संपर्क करा</div>';
+      }
+
+      var actionHtml = '';
+      if (eff > 0) {
+        if (isOut) {
+          actionHtml = '<button type="button" class="btn-add-to-cart" disabled><i class="fas fa-ban"></i> सध्या उपलब्ध नाही</button>';
+        } else {
+          actionHtml = '<button type="button" class="btn-add-to-cart" onclick="addProductToCart(\'' + esc(p.id) + '\')"><i class="fas fa-shopping-cart"></i> कार्टमध्ये जोडा</button>';
+        }
+      } else {
+        var waMsg = 'नमस्कार, मला "' + p.nameMr + '" या उत्पादनाची किंमत आणि उपलब्धतेबद्दल माहिती हवी आहे.';
+        actionHtml = '<a class="btn-enquiry-wa" href="' + esc(formatWaUrl(state, waMsg)) + '" target="_blank" rel="noopener noreferrer"><i class="fab fa-whatsapp"></i> दर विचारा</a>';
+      }
+
+      var searchBlob = [p.nameMr, p.nameEn, p.sku, p.description].join(' ').toLowerCase();
+      return '<div class="product-card" data-name="' + esc(searchBlob) + '" data-prod-id="' + esc(p.id) + '">' +
+        '<div class="product-badges">' + leftBadge + rightBadge + '</div>' +
+        imgHtml +
+        '<div class="product-info">' +
+          '<div class="product-name">' + esc(p.nameMr) + '</div>' +
+          priceHtml +
+          '<div class="product-desc">' + esc(p.description || '') + '</div>' +
+          actionHtml +
+        '</div>' +
+      '</div>';
+    }
+
+    var productsRoot = document.getElementById('products');
+    if (productsRoot) {
+      var html = '';
+
+      /* Featured Section */
+      var featuredProds = activeProducts.filter(function (p) { return p.featured; });
+      if (fs.enabled !== false && featuredProds.length > 0 && selectedCategoryId === 'all') {
+        html += '<div class="gs-cat-block">';
+        html += '<div class="category-title" style="background:linear-gradient(135deg,#b87419,#d69b38);">★ ' + esc(fs.titleMr || 'खास निवडक उत्पादने') + '</div>';
+        html += '<div class="products-grid">' + featuredProds.map(renderCardHtml).join('') + '</div>';
+        html += '</div>';
+      }
+
+      /* Category Sections */
+      activeCategories.forEach(function (cat) {
+        if (selectedCategoryId !== 'all' && selectedCategoryId !== cat.id) return;
+        var catProds = activeProducts.filter(function (p) { return p.categoryId === cat.id; });
+        if (!catProds.length) return;
+        html += '<div class="gs-cat-block">';
+        html += '<div class="category-title">' + esc(cat.nameMr) + '</div>';
+        html += '<div class="products-grid">' + catProds.map(renderCardHtml).join('') + '</div>';
+        html += '</div>';
+      });
+
+      /* Uncategorized fallback */
+      var catIds = {};
+      activeCategories.forEach(function (c) { catIds[c.id] = true; });
+      var orphanProds = activeProducts.filter(function (p) { return !catIds[p.categoryId]; });
+      if (selectedCategoryId === 'all' && orphanProds.length) {
+        html += '<div class="gs-cat-block">';
+        html += '<div class="category-title">इतर उत्पादने</div>';
+        html += '<div class="products-grid">' + orphanProds.map(renderCardHtml).join('') + '</div>';
+        html += '</div>';
+      }
+
+      html += '<div id="gsNoResults">माफ करा, या नावाचे उत्पादन सापडले नाही. दुसरा शब्द वापरून पाहा.</div>';
+      productsRoot.innerHTML = html;
+      filterProducts();
+    }
+
+    /* Offer Popup check */
+    try {
+      var safeKeyName = (bi.englishName || 'GavathiShetmal').replace(/[^a-zA-Z0-9]/g, '');
+      var modal = document.getElementById('offerModal');
+      if (modal && po.active && !sessionStorage.getItem('popup_' + safeKeyName)) {
+        document.getElementById('offerPopupTitle').textContent = po.popupTitle || 'खास ऑफर';
+        document.getElementById('offerPopupBody').textContent = po.popupMessage || '';
+        setTimeout(function () { modal.style.display = 'flex'; }, 1800);
+      }
+    } catch (e) {}
+  }
+
+  window.selectCategoryFilter = function (catId) {
+    selectedCategoryId = catId || 'all';
+    renderStorefront();
+  };
+
+  /* ================= UNIFIED SEARCH ================= */
+  function filterProducts() {
+    var searchEl = document.getElementById('searchInput');
+    var noResults = document.getElementById('gsNoResults');
+    var query = searchEl ? searchEl.value.trim().toLowerCase() : '';
+    var blocks = document.querySelectorAll('#products .gs-cat-block');
+    var totalVisible = 0;
+
+    blocks.forEach(function (block) {
+      var cards = block.querySelectorAll('.product-card');
+      var blockVisible = 0;
+      cards.forEach(function (card) {
+        var blob = (card.getAttribute('data-name') || card.textContent || '').toLowerCase();
+        var show = !query || blob.indexOf(query) !== -1;
+        card.style.display = show ? 'flex' : 'none';
+        if (show) { blockVisible++; totalVisible++; }
+      });
+      block.style.display = blockVisible > 0 ? 'block' : 'none';
+    });
+
+    if (noResults) {
+      noResults.style.display = totalVisible === 0 ? 'block' : 'none';
+    }
+  }
+  window.searchProducts = filterProducts;
+
+  /* ================= CART & CHECKOUT ================= */
+  window.toggleCart = function (show) {
+    var sidebar = document.getElementById('cartSidebar');
+    var overlay = document.getElementById('cartSidebarOverlay');
+    if (sidebar) sidebar.style.right = show ? '0' : '-420px';
+    if (overlay) overlay.style.display = show ? 'block' : 'none';
+  };
+
+  window.addProductToCart = function (prodId) {
+    if (!S) return;
+    var state = S.getState();
+    var prod = (state.products || []).find(function (p) { return p.id === prodId; });
+    if (!prod) return;
+    var price = S.computeEffectivePrice(prod);
+    if (price <= 0) {
+      showToast('या उत्पादनाच्या दरासाठी WhatsApp वर संपर्क साधा.');
+      return;
+    }
+    if ((Number(prod.stock) || 0) <= 0) {
+      showToast('हे उत्पादन सध्या स्टॉकमध्ये उपलब्ध नाही.');
+      return;
+    }
+
+    var existing = cart.find(function (it) { return it.productId === prod.id; });
+    if (existing) {
+      if (existing.qty + 1 > (Number(prod.stock) || 0)) {
+        showToast('उपलब्ध स्टॉकपेक्षा जास्त प्रमाण निवडता येणार नाही.');
+        return;
+      }
+      existing.qty++;
+    } else {
+      cart.push({
+        productId: prod.id,
+        sku: prod.sku,
+        name: prod.nameMr,
+        price: price,
+        qty: 1,
+        unit: prod.priceUnit || 'नग',
+        maxStock: Number(prod.stock) || 99
+      });
+    }
+    updateCartUI();
+    showToast(prod.nameMr + ' कार्टमध्ये जोडले!');
+    window.toggleCart(true);
+  };
+
+  /* Backward-compatible wrapper */
+  window.addToCart = function (name, priceStr) {
+    var price = parseInt(String(priceStr || '').replace(/[^0-9]/g, ''), 10) || 0;
+    if (price <= 0) { showToast('दरासाठी WhatsApp वर संपर्क साधा.'); return; }
+    var key = name + '|' + price;
+    var existing = cart.find(function (it) { return (it.productId || (it.name + '|' + it.price)) === key; });
+    if (existing) existing.qty++;
+    else cart.push({ productId: '', sku: '-', name: name, price: price, qty: 1, unit: String(priceStr || '').replace(/[0-9]/g, '').trim() || 'नग', maxStock: 99 });
+    updateCartUI();
+    window.toggleCart(true);
+  };
+
+  window.changeQty = function (index, delta) {
+    if (!cart[index]) return;
+    var next = cart[index].qty + delta;
+    if (next <= 0) {
+      cart.splice(index, 1);
+    } else if (cart[index].maxStock && next > cart[index].maxStock) {
+      showToast('फक्त ' + cart[index].maxStock + ' स्टॉक उपलब्ध आहे.');
+      return;
+    } else {
+      cart[index].qty = next;
+    }
+    updateCartUI();
+  };
+
+  window.removeFromCart = function (index) {
+    cart.splice(index, 1);
+    updateCartUI();
+  };
+
+  window.applyCartCoupon = function () {
+    var inp = document.getElementById('couponInput');
+    var msgEl = document.getElementById('couponStatusMsg');
+    if (!inp || !S) return;
+    var code = inp.value.trim().toUpperCase();
+    if (!code) {
+      appliedCouponCode = '';
+      if (msgEl) msgEl.style.display = 'none';
+      updateCartUI();
+      return;
+    }
+    var subtotal = cart.reduce(function (s, i) { return s + (i.price * i.qty); }, 0);
+    var check = S.validateCouponCode(code, subtotal);
+    if (!check.valid) {
+      appliedCouponCode = '';
+      if (msgEl) {
+        msgEl.style.display = 'block';
+        msgEl.style.color = '#c0392b';
+        msgEl.textContent = check.reason === 'MIN_ORDER'
+          ? ('हे कूपन किमान ₹' + check.minOrder + ' ऑर्डरवर लागू होते.')
+          : (check.reason === 'EXPIRED' ? 'हे कूपन कालबाह्य (Expired) झाले आहे.' : 'अवैध कूपन कोड.');
+      }
+    } else {
+      appliedCouponCode = check.coupon.code;
+      if (msgEl) {
+        msgEl.style.display = 'block';
+        msgEl.style.color = '#1e8449';
+        msgEl.textContent = 'कूपन ' + appliedCouponCode + ' लागू झाले! ₹' + check.discount + ' बचत.';
+      }
+    }
+    updateCartUI();
+  };
+
+  function updateCartUI() {
+    var cartItemsList = document.getElementById('cartItemsList');
+    var cartBadge = document.getElementById('cartBadge');
+    var cartTotalAmount = document.getElementById('cartTotalAmount');
+    var btnCartAction = document.getElementById('btnCartAction');
+    var checkoutFormSection = document.getElementById('checkoutFormSection');
+    var couponArea = document.getElementById('cartCouponArea');
+    var discountRow = document.getElementById('cartDiscountRow');
+
+    var totalItems = cart.reduce(function (s, i) { return s + i.qty; }, 0);
+    if (cartBadge) {
+      cartBadge.innerText = totalItems;
+      cartBadge.style.display = totalItems > 0 ? 'block' : 'none';
+    }
+
+    var subtotal = cart.reduce(function (s, i) { return s + (i.price * i.qty); }, 0);
+    var discount = 0;
+    if (appliedCouponCode && S && subtotal > 0) {
+      var chk = S.validateCouponCode(appliedCouponCode, subtotal);
+      if (chk.valid) discount = chk.discount;
+      else appliedCouponCode = '';
+    }
+    var finalTotal = Math.max(0, subtotal - discount);
+
+    if (discountRow) {
+      if (discount > 0) {
+        discountRow.style.display = 'flex';
+        document.getElementById('appliedCouponCode').textContent = appliedCouponCode;
+        document.getElementById('cartDiscountAmount').textContent = discount;
+      } else {
+        discountRow.style.display = 'none';
+      }
+    }
+    if (cartTotalAmount) cartTotalAmount.innerText = finalTotal;
+    var upiAmtEl = document.getElementById('upiPayAmount');
+    if (upiAmtEl) upiAmtEl.textContent = finalTotal;
+    updateUpiLinks(finalTotal);
+
+    if (cart.length === 0) {
+      appliedCouponCode = '';
+      if (couponArea) couponArea.style.display = 'none';
+      if (cartItemsList) {
+        cartItemsList.innerHTML = '<div style="text-align:center;color:#888;margin-top:40px;"><i class="fas fa-shopping-basket fa-3x" style="color:#ccc;"></i><br><br>तुमची कार्ट रिकामी आहे!</div>';
+      }
+      if (checkoutFormSection) checkoutFormSection.style.display = 'none';
+      if (btnCartAction) {
+        btnCartAction.disabled = false;
+        btnCartAction.innerHTML = 'ऑर्डर करण्यासाठी पुढे जा <i class="fas fa-arrow-right"></i>';
+        btnCartAction.setAttribute('onclick', 'proceedToCheckoutStep()');
+        btnCartAction.style.background = '';
+      }
+      return;
+    }
+
+    if (couponArea) couponArea.style.display = 'block';
+    if (cartItemsList) {
+      cartItemsList.innerHTML = cart.map(function (item, index) {
+        return '<div class="cart-item">' +
+          '<div class="cart-item-details">' +
+            '<div class="cart-item-name">' + esc(item.name) + '</div>' +
+            '<div class="cart-item-price">₹' + item.price + ' (' + esc(item.unit || 'नग') + ')</div>' +
+            '<div class="cart-item-qty-actions">' +
+              '<button type="button" class="qty-btn" onclick="changeQty(' + index + ', -1)">-</button>' +
+              '<span style="font-weight:bold;width:25px;text-align:center;">' + item.qty + '</span>' +
+              '<button type="button" class="qty-btn" onclick="changeQty(' + index + ', 1)">+</button>' +
+            '</div>' +
+          '</div>' +
+          '<div style="font-weight:bold;color:#222;margin-left:10px;">₹' + (item.price * item.qty) + '</div>' +
+          '<div class="cart-item-remove" onclick="removeFromCart(' + index + ')"><i class="fas fa-trash-alt"></i></div>' +
+        '</div>';
+      }).join('');
+    }
+  }
+
+  function syncPaymentOptions(payCfg) {
+    var sel = document.getElementById('paymentModeSelect');
+    if (!sel) return;
+    var prev = sel.value;
+    var opts = [];
+    if (payCfg.codEnabled !== false) opts.push('<option value="COD">Cash on Delivery (COD — घरपोच रोख)</option>');
+    if (payCfg.upiEnabled !== false) {
+      var num = payCfg.upiPhone || '9552694772';
+      opts.push('<option value="UPI">UPI / Google Pay / PhonePe / Paytm (' + esc(num) + ')</option>');
+    }
+    if (payCfg.onlineEnabled !== false) opts.push('<option value="Online">Pay Online (Card / NetBanking)</option>');
+    if (!opts.length) opts.push('<option value="COD">Cash on Delivery (COD)</option>');
+    sel.innerHTML = opts.join('');
+    if (prev && sel.querySelector('option[value="' + prev + '"]')) sel.value = prev;
+    var dispPhone = document.getElementById('upiDisplayPhone');
+    if (dispPhone) dispPhone.textContent = payCfg.upiPhone || '9552694772';
+    var upiIdRow = document.getElementById('upiIdRow');
+    var upiDispId = document.getElementById('upiDisplayId');
+    if (upiIdRow && upiDispId) {
+      if (payCfg.upiId) { upiDispId.textContent = payCfg.upiId; upiIdRow.style.display = 'block'; }
+      else upiIdRow.style.display = 'none';
+    }
+    window.togglePaymentDetails();
+  }
+
+  function updateUpiLinks(amount) {
+    var state = S ? S.getState() : {};
+    var payCfg = (state.siteContent && state.siteContent.payment) || { upiPhone: '9552694772', upiId: '', upiName: 'Gavathi Shetmal' };
+    var phone = String(payCfg.upiPhone || '9552694772').replace(/\D/g, '');
+    var waPhone = phone.length === 10 ? '91' + phone : phone;
+    var proofBtn = document.getElementById('upiWaProofBtn');
+    if (proofBtn) {
+      var msg = 'नमस्कार, मी गावठी शेतमाल ऑर्डरसाठी ₹' + (amount || 0) + ' चे UPI पेमेंट (' + (payCfg.upiPhone || '9552694772') + ') केले आहे. कृपया पेमेंट स्क्रीनशॉट पहा.';
+      proofBtn.href = 'https://wa.me/' + waPhone + '?text=' + encodeURIComponent(msg);
+    }
+    var deepBtn = document.getElementById('upiDeepLinkBtn');
+    if (deepBtn) {
+      if (payCfg.upiId) {
+        var url = 'upi://pay?pa=' + encodeURIComponent(payCfg.upiId) + '&pn=' + encodeURIComponent(payCfg.upiName || 'Gavathi Shetmal') + '&am=' + encodeURIComponent(String(amount || 0)) + '&cu=INR';
+        deepBtn.href = url;
+        deepBtn.style.display = 'inline-block';
+      } else {
+        deepBtn.style.display = 'none';
+      }
+    }
+  }
+
+  window.togglePaymentDetails = function () {
+    var sel = document.getElementById('paymentModeSelect');
+    var box = document.getElementById('upiPaymentBox');
+    if (!sel || !box) return;
+    box.style.display = sel.value === 'UPI' ? 'block' : 'none';
+    var totalEl = document.getElementById('cartTotalAmount');
+    updateUpiLinks(totalEl ? Number(totalEl.textContent || 0) : 0);
+  };
+
+  window.copyUpiPhone = function () {
+    var num = (document.getElementById('upiDisplayPhone') && document.getElementById('upiDisplayPhone').textContent) || '9552694772';
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(num).then(function () {
+        showToast('पेमेंट नंबर ' + num + ' कॉपी झाला!');
+      }).catch(function () { showToast('नंबर: ' + num); });
+    } else {
+      showToast('पेमेंट नंबर: ' + num);
+    }
+  };
+
+  window.proceedToCheckoutStep = function () {
+    if (!cart.length) { showToast('कृपया आधी कार्टमध्ये उत्पादने जोडा!'); return; }
+    document.getElementById('checkoutFormSection').style.display = 'block';
+    window.togglePaymentDetails();
+    var btn = document.getElementById('btnCartAction');
+    btn.innerHTML = '<i class="fas fa-check-circle"></i> ऑर्डर कन्फर्म करा';
+    btn.setAttribute('onclick', 'handleFinalCheckout()');
+    btn.style.background = '#d97706';
+  };
+
+  window.handleFinalCheckout = function () {
+    if (!cart.length) { showToast('तुमची कार्ट रिकामी आहे!'); return; }
+    var name = document.getElementById('custName').value.trim();
+    var phone = document.getElementById('custPhone').value.replace(/\D/g, '');
+    var email = document.getElementById('custEmail').value.trim();
+    var address = document.getElementById('custAddress').value.trim();
+    var paymentMode = document.getElementById('paymentModeSelect').value;
+    var utr = (document.getElementById('custUtr') && document.getElementById('custUtr').value.trim()) || '';
+
+    if (!name || !phone || !address) {
+      alert('कृपया तुमचे नाव, मोबाईल नंबर आणि संपूर्ण पत्ता अचूक भरा!');
+      return;
+    }
+    if (phone.length !== 10) {
+      alert('कृपया वैध १० अंकी मोबाईल नंबर टाका!');
+      return;
+    }
+
+    var subtotal = cart.reduce(function (s, i) { return s + (i.price * i.qty); }, 0);
+    var discountAmount = 0;
+    if (appliedCouponCode && S) {
+      var chk = S.validateCouponCode(appliedCouponCode, subtotal);
+      if (chk.valid) discountAmount = chk.discount;
+    }
+    var totalAmount = Math.max(0, subtotal - discountAmount);
+
+    var btn = document.getElementById('btnCartAction');
+    btn.disabled = true;
+    btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> प्रोसेसिंग सुरू आहे...';
+
+    function finalizeLocalAndNotify(payId, actualPayMode, customPayStatus) {
+      var payStatus = customPayStatus || ((payId && payId !== '-' && actualPayMode === 'Online') ? 'Paid' : 'Pending');
+      var localRes = S ? S.createOrder({
+        customerName: name,
+        customerPhone: phone,
+        customerEmail: email,
+        customerAddress: address,
+        items: cart.map(function (c) {
+          return { productId: c.productId, sku: c.sku, name: c.name, qty: c.qty, unitPrice: c.price };
+        }),
+        couponCode: appliedCouponCode,
+        discountAmount: discountAmount,
+        paymentMethod: actualPayMode,
+        paymentStatus: payStatus,
+        paymentId: payId || '-',
+        orderStatus: 'Pending',
+        source: 'Storefront'
+      }) : { ok: true, order: { id: 'ORD-LOCAL' } };
+
+      if (webAppUrl && webAppUrl !== 'YOUR_APPS_SCRIPT_WEB_APP_URL_HERE') {
+        try {
+          var itemsStr = cart.map(function (it) { return '- ' + it.name + ' (' + it.qty + ' Qty) = ₹' + (it.price * it.qty); }).join('\n');
+          fetch(webAppUrl, {
+            method: 'POST',
+            mode: 'no-cors',
+            cache: 'no-cache',
+            body: JSON.stringify({
+              name: name, phone: phone, email: email, address: address,
+              items: itemsStr, totalAmount: totalAmount, paymentMode: actualPayMode, paymentId: payId || '-'
+            })
+          }).catch(function () {});
+        } catch (e) {}
+      }
+
+      var orderId = (localRes && localRes.order && localRes.order.id) ? localRes.order.id : '';
+      var paidTotal = totalAmount;
+      cart = [];
+      appliedCouponCode = '';
+      var cpInp = document.getElementById('couponInput');
+      if (cpInp) cpInp.value = '';
+      var cpMsg = document.getElementById('couponStatusMsg');
+      if (cpMsg) cpMsg.style.display = 'none';
+      document.getElementById('custName').value = '';
+      document.getElementById('custPhone').value = '';
+      document.getElementById('custEmail').value = '';
+      document.getElementById('custAddress').value = '';
+      if (document.getElementById('custUtr')) document.getElementById('custUtr').value = '';
+      updateCartUI();
+      window.toggleCart(false);
+      renderStorefront();
+      showOrderConfirmationModal(orderId, paidTotal, actualPayMode, payId);
+    }
+
+    if (paymentMode === 'COD') {
+      finalizeLocalAndNotify('-', 'COD', 'Pending');
+    } else if (paymentMode === 'UPI') {
+      var state = S ? S.getState() : {};
+      var upiNum = (state.siteContent && state.siteContent.payment && state.siteContent.payment.upiPhone) || '9552694772';
+      var pid = utr ? ('UTR:' + utr) : ('UPI-' + upiNum);
+      var pst = utr ? 'Verification Pending' : 'Pending';
+      finalizeLocalAndNotify(pid, 'UPI (' + upiNum + ')', pst);
+    } else {
+      if (!razorpayKeyId || razorpayKeyId === 'YOUR_RAZORPAY_KEY_ID_HERE' || typeof Razorpay === 'undefined') {
+        alert('Razorpay Key ID सेट केलेली नाही! ही ऑर्डर COD (Cash on Delivery) म्हणून सेव्ह केली जात आहे.');
+        finalizeLocalAndNotify('-', 'COD', 'Pending');
+        return;
+      }
+      var rzp = new Razorpay({
+        key: razorpayKeyId,
+        amount: totalAmount * 100,
+        currency: 'INR',
+        name: 'गावठी शेतमाल',
+        description: 'ऑनलाईन खरेदी पेमेंट',
+        handler: function (response) {
+          finalizeLocalAndNotify(response.razorpay_payment_id, 'Online', 'Paid');
+        },
+        prefill: { name: name, email: email || 'customer@example.com', contact: phone },
+        theme: { color: '#287a3d' },
+        modal: {
+          ondismiss: function () {
+            btn.disabled = false;
+            btn.innerHTML = '<i class="fas fa-check-circle"></i> ऑर्डर कन्फर्म करा';
+          }
+        }
+      });
+      rzp.open();
+    }
+  };
+
+  function showOrderConfirmationModal(orderId, amount, payMode, payId) {
+    var modal = document.getElementById('orderConfirmModal');
+    var body = document.getElementById('orderConfirmBody');
+    if (!modal || !body) {
+      alert('🎉 धन्यवाद! तुमची ऑर्डर (' + orderId + ') यशस्वीरित्या नोंदवली गेली आहे.');
+      return;
+    }
+    var state = S ? S.getState() : {};
+    var upiNum = (state.siteContent && state.siteContent.payment && state.siteContent.payment.upiPhone) || '9552694772';
+    var upiDigits = String(upiNum).replace(/\D/g, '');
+    var waPhone = upiDigits.length === 10 ? '91' + upiDigits : upiDigits;
+    var extra = payMode.indexOf('UPI') === 0
+      ? '<div class="upi-box" style="text-align:left;margin-top:12px;"><b>UPI पेमेंट (' + esc(upiNum) + '):</b> GPay / PhonePe / Paytm ने ₹' + amount + ' पाठवा आणि खालील बटणाने स्क्रीनशॉट शेअर करा.<br><a href="https://wa.me/' + waPhone + '?text=' + encodeURIComponent('नमस्कार, माझी ऑर्डर ' + orderId + ' (₹' + amount + ') साठी पेमेंट केले आहे.') + '" target="_blank" rel="noopener noreferrer" style="display:inline-block;margin-top:8px;background:#25D366;color:#fff;padding:6px 12px;border-radius:8px;font-weight:700;font-size:12.5px;"><i class="fab fa-whatsapp"></i> पेमेंट स्क्रीनशॉट पाठवा</a></div>'
+      : '';
+    body.innerHTML = '' +
+      '<div style="font-size:16px;font-weight:700;color:var(--primary-dark);margin-bottom:6px;">धन्यवाद! तुमची ऑर्डर नोंदवली गेली आहे.</div>' +
+      '<div style="background:#f4f8f4;border:1px solid #d5e3d7;border-radius:10px;padding:12px;margin:10px 0;">' +
+        '<div style="font-size:12px;color:var(--muted);">तुमचा Order Tracking ID:</div>' +
+        '<div style="font-size:20px;font-weight:800;color:var(--primary-dark);letter-spacing:0.5px;">' + esc(orderId) + '</div>' +
+        '<div style="font-size:13px;margin-top:4px;">रक्कम: <b>₹' + amount + '</b> · ' + esc(payMode) + '</div>' +
+        (payId && payId !== '-' ? '<div style="font-size:12px;color:var(--muted);">Ref: ' + esc(payId) + '</div>' : '') +
+      '</div>' +
+      extra +
+      '<div style="display:flex;gap:10px;justify-content:center;margin-top:14px;flex-wrap:wrap;">' +
+        '<button type="button" class="btn-submit" style="width:auto;padding:10px 20px;font-size:14px;" onclick="jumpToTrackOrder(\'' + esc(orderId) + '\')"><i class="fas fa-shipping-fast"></i> ऑर्डर ट्रॅक करा</button>' +
+        '<button type="button" class="btn-enquiry-wa" style="width:auto;padding:10px 18px;font-size:14px;" onclick="closeOrderConfirm()">ठीक आहे</button>' +
+      '</div>';
+    modal.style.display = 'flex';
+  }
+
+  window.closeOrderConfirm = function () {
+    var modal = document.getElementById('orderConfirmModal');
+    if (modal) modal.style.display = 'none';
+  };
+
+  window.jumpToTrackOrder = function (orderId) {
+    window.closeOrderConfirm();
+    var inp = document.getElementById('trackOrderInput');
+    if (inp) inp.value = orderId;
+    window.handleTrackOrder(orderId);
+    var sec = document.getElementById('track-order');
+    if (sec && sec.scrollIntoView) sec.scrollIntoView({ behavior: 'smooth' });
+  };
+
+  /* ================= CUSTOMER ORDER TRACKING ================= */
+  var lastTrackedQuery = '';
+  window.handleTrackOrder = function (overrideQuery) {
+    var inp = document.getElementById('trackOrderInput');
+    var out = document.getElementById('trackOrderResults');
+    if (!out || !S) return;
+    var q = (overrideQuery != null ? String(overrideQuery) : (inp ? inp.value : '')).trim();
+    if (!q) {
+      out.innerHTML = '<div style="margin-top:12px;color:#b9770e;font-size:13.5px;font-weight:600;">कृपया Order ID (उदा. ORD-2026-1003) किंवा 10 अंकी मोबाईल नंबर टाका.</div>';
+      return;
+    }
+    lastTrackedQuery = q;
+    var matches = S.trackOrders(q);
+    if (!matches.length) {
+      out.innerHTML = '<div style="margin-top:12px;padding:14px;border-radius:10px;background:#fef5e7;color:#8a5607;font-size:13.5px;font-weight:600;">या Order ID किंवा मोबाईल नंबरवर कोणतीही ऑर्डर सापडली नाही. कृपया अचूक माहिती तपासा.</div>';
+      return;
+    }
+
+    var state = S.getState();
+    var steps = [
+      { key: 'Pending', label: 'ऑर्डर प्राप्त' },
+      { key: 'Confirmed', label: 'कन्फर्म' },
+      { key: 'Processing', label: 'पॅकिंग सुरू' },
+      { key: 'Shipped', label: 'रवाना झाली' },
+      { key: 'Delivered', label: 'पोहोचली' }
+    ];
+
+    out.innerHTML = matches.map(function (o) {
+      var isCancelled = o.orderStatus === 'Cancelled';
+      var activeIdx = steps.findIndex(function (st) { return st.key === o.orderStatus; });
+      if (activeIdx === -1) activeIdx = 0;
+
+      var statusColor = isCancelled ? 'tb-red' : (o.orderStatus === 'Delivered' ? 'tb-green' : (o.orderStatus === 'Pending' ? 'tb-amber' : 'tb-blue'));
+      var payColor = o.paymentStatus === 'Paid' ? 'tb-green' : (o.paymentStatus === 'Failed' ? 'tb-red' : 'tb-amber');
+
+      var stepperHtml = isCancelled
+        ? '<div style="background:#fdecea;color:#a93226;padding:10px 12px;border-radius:10px;font-weight:700;font-size:13.5px;margin:10px 0;"><i class="fas fa-times-circle"></i> ही ऑर्डर रद्द (Cancelled) करण्यात आली आहे.</div>'
+        : '<div class="stepper">' + steps.map(function (st, idx) {
+            var cls = idx < activeIdx ? 'done' : (idx === activeIdx ? 'current' : '');
+            var icon = idx < activeIdx ? '<i class="fas fa-check"></i>' : (idx + 1);
+            return '<div class="step-item ' + cls + '"><div class="step-dot">' + icon + '</div><div class="step-label">' + st.label + '<div style="font-size:10px;font-weight:500;">' + st.key + '</div></div></div>';
+          }).join('') + '</div>';
+
+      var itemsHtml = (o.items || []).map(function (it) {
+        return '<div style="display:flex;justify-content:space-between;font-size:13px;padding:3px 0;border-bottom:1px dashed #e6ede7;"><span>' + esc(it.name) + ' × ' + it.qty + '</span><b>₹' + (it.lineTotal || (it.unitPrice * it.qty)) + '</b></div>';
+      }).join('');
+
+      var dt = '';
+      try { dt = new Date(o.createdAt).toLocaleString('en-IN', { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' }); } catch (e) {}
+
+      var waHelpMsg = 'नमस्कार, मला माझ्या ऑर्डर #' + o.id + ' (स्थिती: ' + o.orderStatus + ') बद्दल माहिती हवी आहे.';
+
+      return '<div class="track-card">' +
+        '<div class="track-head">' +
+          '<div>' +
+            '<div style="font-size:16px;font-weight:800;color:var(--primary-dark);">#' + esc(o.id) + '</div>' +
+            '<div style="font-size:12px;color:var(--muted);">' + esc(o.customerName) + ' · ' + esc(dt) + '</div>' +
+          '</div>' +
+          '<div style="display:flex;gap:6px;flex-wrap:wrap;">' +
+            '<span class="track-badge ' + statusColor + '">' + esc(o.orderStatus) + '</span>' +
+            '<span class="track-badge ' + payColor + '">' + esc(o.paymentMethod) + ' · ' + esc(o.paymentStatus) + '</span>' +
+          '</div>' +
+        '</div>' +
+        stepperHtml +
+        '<div style="margin:10px 0;">' + itemsHtml + '</div>' +
+        '<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-top:10px;padding-top:8px;border-top:1px solid #e7eee4;">' +
+          '<div style="font-size:13px;color:var(--muted);">पत्ता: ' + esc(o.customerAddress) + (o.paymentId && o.paymentId !== '-' ? ('<br>Ref: ' + esc(o.paymentId)) : '') + '</div>' +
+          '<div style="text-align:right;">' +
+            '<div style="font-size:16px;font-weight:800;color:var(--primary-dark);">एकूण: ₹' + o.totalAmount + '</div>' +
+            '<a href="' + esc(formatWaUrl(state, waHelpMsg)) + '" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:5px;margin-top:4px;font-size:12.5px;font-weight:700;color:#1e8449;"><i class="fab fa-whatsapp"></i> ऑर्डरबद्दल मदत घ्या</a>' +
+          '</div>' +
+        '</div>' +
+      '</div>';
+    }).join('');
+  };
+
+  /* ================= NAV, CUSTOM PAGES, POPUP, ENQUIRY ================= */
+  window.openNav = function () {
+    var m = document.getElementById('sideMenu'), o = document.getElementById('menuOverlay');
+    if (m) m.style.left = '0';
+    if (o) o.style.display = 'block';
+  };
+  window.closeNav = function () {
+    var m = document.getElementById('sideMenu'), o = document.getElementById('menuOverlay');
+    if (m) m.style.left = '-260px';
+    if (o) o.style.display = 'none';
+  };
+  window.closePopup = function () {
+    var modal = document.getElementById('offerModal');
+    if (modal) modal.style.display = 'none';
+    var state = S ? S.getState() : {};
+    var eng = (state.siteContent && state.siteContent.basicInfo && state.siteContent.basicInfo.englishName) || 'GavathiShetmal';
+    sessionStorage.setItem('popup_' + eng.replace(/[^a-zA-Z0-9]/g, ''), 'true');
+  };
+
+  window.openCustomPage = function (slug) {
+    var pages = safeData.customPages || [];
+    var page = pages.find(function (p) { return p.slug === slug; });
+    if (!page) return;
+    document.getElementById('cpModalTitle').textContent = page.title || '';
+    document.getElementById('cpModalContent').textContent = page.content || '';
+    var imgWrap = document.getElementById('cpModalImgWrap');
+    var imgEl = document.getElementById('cpModalImg');
+    if (page.image) {
+      imgEl.src = page.image;
+      imgWrap.style.display = 'block';
+    } else {
+      imgWrap.style.display = 'none';
+    }
+    var cta = document.getElementById('cpModalCta');
+    cta.textContent = page.btnText || 'पुढे पहा';
+    var targetHash = (page.btnUrl && page.btnUrl.indexOf('#') !== -1) ? ('#' + page.btnUrl.split('#')[1]) : '#products';
+    cta.href = targetHash;
+    document.getElementById('customPageModal').style.display = 'flex';
+  };
+  window.closeCustomPage = function () {
+    document.getElementById('customPageModal').style.display = 'none';
+  };
+
+  window.sendGeneralEnquiry = function () {
+    var state = S ? S.getState() : {};
+    var name = (document.getElementById('eqName').value || '').trim();
+    var city = (document.getElementById('eqCity').value || '').trim();
+    var msg = (document.getElementById('eqMsg').value || '').trim();
+    if (!name || !msg) return alert('कृपया तुमचे नाव आणि मेसेज लिहा.');
+    var finalMsg = '*नवीन चौकशी*\n\n*नाव:* ' + name + '\n*गाव/शहर:* ' + city + '\n*मेसेज:* ' + msg;
+    window.open(formatWaUrl(state, finalMsg), '_blank', 'noopener,noreferrer');
+  };
+
+  /* ================= INIT ================= */
+  document.addEventListener('DOMContentLoaded', function () {
+    renderStorefront();
+    updateCartUI();
+
+    var searchEl = document.getElementById('searchInput');
+    if (searchEl) {
+      searchEl.setAttribute('aria-label', 'उत्पादन शोधा');
+      searchEl.addEventListener('input', filterProducts);
+    }
+
+    var backTop = document.createElement('button');
+    backTop.id = 'gsBackTop';
+    backTop.type = 'button';
+    backTop.setAttribute('aria-label', 'वर जा');
+    backTop.innerHTML = '<i class="fas fa-arrow-up" aria-hidden="true"></i>';
+    document.body.appendChild(backTop);
+    backTop.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); });
+    window.addEventListener('scroll', function () {
+      backTop.style.display = window.scrollY > 420 ? 'block' : 'none';
+    }, { passive: true });
+
+    var toast = document.createElement('div');
+    toast.id = 'gsToast';
+    toast.setAttribute('role', 'status');
+    toast.setAttribute('aria-live', 'polite');
+    document.body.appendChild(toast);
+
+    /* PWA install prompt */
+    try {
+      var deferredPrompt;
+      var installBanner = document.getElementById('installBanner');
+      var installBtn = document.getElementById('installBtn');
+      var appInstallCard = document.getElementById('appInstallCard');
+      var installBtnLarge = document.getElementById('installBtnLarge');
+      if (window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true) {
+        if (installBanner) installBanner.style.display = 'none';
+        if (appInstallCard) appInstallCard.style.display = 'none';
+      } else {
+        window.addEventListener('beforeinstallprompt', function (e) {
+          e.preventDefault();
+          deferredPrompt = e;
+          if (installBanner) installBanner.style.display = 'flex';
+          if (appInstallCard) appInstallCard.style.display = 'block';
+        });
+      }
+      var handleInstall = function () {
+        if (installBanner) installBanner.style.display = 'none';
+        if (appInstallCard) appInstallCard.style.display = 'none';
+        if (deferredPrompt) {
+          deferredPrompt.prompt();
+          deferredPrompt.userChoice.then(function () { deferredPrompt = null; });
+        } else {
+          alert("तुमच्या ब्राउझरच्या मेन्यूमधून (3 dots) 'Install App' किंवा 'Add to Home screen' निवडा.");
+        }
+      };
+      if (installBtn) installBtn.addEventListener('click', handleInstall);
+      if (installBtnLarge) installBtnLarge.addEventListener('click', handleInstall);
+      window.addEventListener('appinstalled', function () {
+        if (installBanner) installBanner.style.display = 'none';
+        if (appInstallCard) appInstallCard.style.display = 'none';
+      });
+    } catch (e) {}
+
+    if (S) {
+      S.subscribe(function () {
+        renderStorefront();
+        if (lastTrackedQuery) window.handleTrackOrder(lastTrackedQuery);
+      });
+    }
+  });
+})();
+</script>
+
+</body>
+</html>
