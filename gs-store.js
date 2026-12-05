@@ -1902,6 +1902,52 @@
     } catch (e) {}
   }
 
+  // Firebase product sync: local state remains the immediate UI cache; Firestore is shared source.
+  var fbDb = null, fbAuth = null, fbSyncStarted = false, fbApplyingRemote = false;
+  function initFirebaseProductSync() {
+    try {
+      if (!global.firebase || !global.GS_FIREBASE_CONFIG) return;
+      if (!global.firebase.apps.length) global.firebase.initializeApp(global.GS_FIREBASE_CONFIG);
+      fbAuth = global.firebase.auth();
+      fbDb = global.firebase.firestore();
+      if (fbSyncStarted) return;
+      fbSyncStarted = true;
+      // Existing admin session from the Stage-1 migration page is retained by Firebase Auth.
+      fbDb.collection('products').onSnapshot(function (snap) {
+        if (fbApplyingRemote) return;
+        var remote = [];
+        snap.forEach(function (doc) { var v = doc.data() || {}; v.id = v.id || doc.id; remote.push(v); });
+        if (!remote.length) return;
+        fbApplyingRemote = true;
+        try {
+          var state = getState();
+          state.products = remote;
+          saveState(state, true);
+        } finally { fbApplyingRemote = false; }
+      }, function (err) { console.warn('Firestore products read failed:', err && err.message); });
+    } catch (e) { console.warn('Firebase initialization failed:', e && e.message); }
+  }
+  function syncProductsToFirestore(state) {
+    if (!fbDb || fbApplyingRemote || !fbAuth || !fbAuth.currentUser || !state || !Array.isArray(state.products)) return;
+    var products = state.products;
+    // Chunk writes below Firestore's 500-operation batch limit.
+    for (var start = 0; start < products.length; start += 400) {
+      (function (chunk) {
+        var batch = fbDb.batch();
+        chunk.forEach(function (product) { if (product && product.id) batch.set(fbDb.collection('products').doc(String(product.id)), product, { merge: true }); });
+        batch.commit().catch(function (err) { console.warn('Firestore product sync failed:', err && err.message); });
+      })(products.slice(start, start + 400));
+    }
+  }
+  function deleteProductFromFirestore(productId) {
+    if (!fbDb || !fbAuth || !fbAuth.currentUser) return;
+    fbDb.collection('products').doc(String(productId)).delete().catch(function (err) { console.warn('Firestore product delete failed:', err && err.message); });
+  }
+  if (global.document) {
+    if (global.document.readyState === 'loading') global.document.addEventListener('DOMContentLoaded', initFirebaseProductSync);
+    else setTimeout(initFirebaseProductSync, 0);
+  }
+
   function getState() {
     try {
       var raw = localStorage.getItem(STORE_KEY);
@@ -1925,6 +1971,7 @@
   function saveState(state, silentBroadcast) {
     try {
       localStorage.setItem(STORE_KEY, JSON.stringify(state));
+      syncProductsToFirestore(state);
       if (!silentBroadcast && channel) {
         try { channel.postMessage({ type: 'updated', ts: Date.now() }); } catch (e) {}
       }
@@ -2207,6 +2254,7 @@
     var target = state.products.find(function (p) { return p.id === productId; });
     if (!target) return { ok: false, error: 'NOT_FOUND' };
     state.products = state.products.filter(function (p) { return p.id !== productId; });
+    deleteProductFromFirestore(productId);
     logActivity(state, 'product', 'उत्पादन हटवले: ' + target.nameMr, 'Deleted product: ' + target.nameEn);
     return saveState(state);
   }
